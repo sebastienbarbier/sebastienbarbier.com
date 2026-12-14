@@ -1,37 +1,33 @@
-// Variable fonts only — static weights are unused on modern browsers.
+@use "./font-fallback-ranges" as ranges;
 
-@font-face {
-  font-family: "Open Sans Variable";
-  src: url("/assets/fonts/OpenSans-Variable.woff2") format("woff2");
-  font-weight: 125 950;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
+// Use a Latin subset first, with the original variable face for other glyphs.
+// Keep this range in sync with scripts/subset-fonts.py.
+@mixin variable-font($family, $file, $style, $fallback-range, $subset: $file) {
+  @font-face {
+    font-family: $family;
+    src: url("/assets/fonts/#{$file}.woff2") format("woff2");
+    font-weight: 125 950;
+    font-stretch: 75% 125%;
+    font-style: $style;
+    font-display: swap;
+    // Do not download a full font for emoji or other glyphs it cannot render.
+    unicode-range: $fallback-range;
+  }
+
+  // The common Latin characters are served by the smaller face.
+  @font-face {
+    font-family: $family;
+    src: url("/assets/fonts/#{$subset}.latin.woff2") format("woff2");
+    font-weight: 125 950;
+    font-stretch: 75% 125%;
+    font-style: $style;
+    font-display: swap;
+    unicode-range: U+0000-024F, U+0300-036F, U+1E00-1EFF, U+2000-206F,
+      U+20A0-20CF, U+2100-214F, U+2190-21FF, U+2212, U+FEFF, U+FFFD;
+  }
 }
 
-@font-face {
-  font-family: "Open Sans Variable";
-  src: url("/assets/fonts/OpenSans-Italic-Variable.woff2") format("woff2");
-  font-weight: 125 950;
-  font-stretch: 75% 125%;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif Variable";
-  src: url("/assets/fonts/SourceSerif4-Variable.woff2") format("woff2");
-  font-weight: 125 950;
-  font-stretch: 75% 125%;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Source Serif Variable";
-  src: url("/assets/fonts/SourceSerif4-Italic-Variable.woff2") format("woff2");
-  font-weight: 125 950;
-  font-stretch: 75% 125%;
-  font-style: italic;
-  font-display: swap;
-}
+@include variable-font("Open Sans Variable", "OpenSans-Variable", normal, ranges.$OpenSans-Variable);
+@include variable-font("Open Sans Variable", "OpenSans-Italic-Variable", italic, ranges.$OpenSans-Italic-Variable);
+@include variable-font("Source Serif Variable", "SourceSerif4-Variable", normal, ranges.$SourceSerif4-Variable, "PortfolioSerif-Variable");
+@include variable-font("Source Serif Variable", "SourceSerif4-Italic-Variable", italic, ranges.$SourceSerif4-Italic-Variable, "PortfolioSerif-Italic-Variable");
