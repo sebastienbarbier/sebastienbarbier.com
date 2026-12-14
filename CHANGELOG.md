@@ -23,9 +23,24 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ## [2.8.0] - 2026-12-14
 
-- Update Angular and project dependencies within the supported Node.js and TypeScript versions.
-- Update the Angular browser test setup for current Angular and Jasmine APIs.
-- Fix an invalid animation binding on the not-found page.
+### 🛠 Improvements
+
+- Reduce preloaded font size by 51% while keeping the existing typefaces and full-font fallback.
+- Refresh the Shellui project description, screenshots, and search metadata.
+- Refine the résumé's soft-skills examples to focus on ownership and pragmatism.
+
+### 🐛 Bug Fixes
+
+- Remove an invalid animation binding from the not-found page.
+
+### 🔒 Security
+
+- Resolve eight known advisories in development dependencies while preserving browser tests and coverage reporting.
+
+### 🏗 Chore
+
+- Update Angular to 22.3, pnpm to 12.29, and other dependencies to their latest compatible versions.
+- Update the browser test setup for current Angular and Jasmine APIs.
 
 ## [2.7.3] - 2026-10-23
 
