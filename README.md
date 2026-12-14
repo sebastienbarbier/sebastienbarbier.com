@@ -37,27 +37,3 @@ Push to `main`. GitHub Actions prerenders the site and publishes it to GitHub Pa
 ## Licence
 
 [MIT Licence](https://opensource.org/licenses/MIT), please feel free to share, copy, and republish for your own use.
-
-## Inspired
-
-New:
-- https://www.adebayosegun.com/
-
-Old 2024.08:
-- https://www.justinfarrugia.com/
-- https://www.andybudd.com/
-- https://zhenyary.com/
-- https://davidhellmann.com/
-- https://www.mkosowska.com/
-- https://xpdesignsystem.com/
-
-Old:
-- https://www.giacomomottin.com/  
-- https://www.devonstank.com/  
-- https://damirkotoric.com/  
-- https://rameerez.com/
-- https://alitwotimes.com/
-
-## Helpful links
-
-- https://foxleytalent.com/blog/tips-to-secure-your-first-django-developer-job/
