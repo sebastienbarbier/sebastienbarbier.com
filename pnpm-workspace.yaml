@@ -6,3 +6,13 @@ allowBuilds:
   esbuild: true
   lmdb: true
   msgpackr-extract: true
+
+# Remove these overrides once the upstream packages use patched dependencies.
+overrides:
+  http-proxy-middleware@4.2.1: 4.2.2
+  terser@5.51.2: 5.51.4
+  'css-select>css-what@^6': 8.1.0
+  'karma@6.4.4>glob': 14.0.6
+  'karma@6.4.4>rimraf': '-'
+patchedDependencies:
+  karma@6.4.4: patches/karma@6.4.4.patch
