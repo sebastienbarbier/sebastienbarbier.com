@@ -2,13 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { MozillaComponent } from './mozilla.component';
 
+import { AppModule } from '../../app.module';
+import { ProjectsModule } from '../projects.module';
+
 describe('MozillaComponent', () => {
   let component: MozillaComponent;
   let fixture: ComponentFixture<MozillaComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ MozillaComponent ]
+      imports: [AppModule, ProjectsModule]
     })
     .compileComponents();
 

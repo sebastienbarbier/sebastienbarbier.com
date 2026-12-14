@@ -171,7 +171,7 @@ export default {
     {
       title: "Ownership",
       description:
-        "built Shellui and Seven23 end to end, from architecture and UI to CI/CD and hosting.",
+        "Built Shellui end to end, from architecture and UI to CI/CD and hosting.",
     },
     {
       title: "Collaboration",
@@ -191,7 +191,7 @@ export default {
     {
       title: "Pragmatism and quality",
       description:
-        "Simple, well-tested solutions shipped in small steps, backed by 1,000+ tests.",
+        "Favor simple solutions and deliver them in small steps.",
     },
   ],
   educations: [

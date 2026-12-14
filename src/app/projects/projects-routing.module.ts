@@ -9,7 +9,7 @@ import { ShelluiComponent } from './shellui/shellui.component';
 
 const DESCRIPTION = {
   'projects': `Projects by Sébastien Barbier, including Shellui, Seven23, FromEdwin, Chefclub, and Notes by Firefox.`,
-  'shellui': `Shellui is an open-source React and TypeScript microfrontend shell with unified auth, multi-tenant Django services, and 1,000+ tests in CI.`,
+  'shellui': `Shellui is an open-source platform that brings independently built web apps together under shared navigation, sign-in, administration, and storage.`,
   'seven23': `Seven23 is an open-source, privacy-first personal expense tracker with secure end-to-end encryption built in by design.`,
   'fromedwin': `FromEdwin.com is a learning project on asynchronous performance metrics: architecture, backend, observability, and CI/CD.`,
   'mozilla': `Freelance frontend work at Mozilla's Test Pilot team: building Notes by Firefox and validating the Firefox Sync stack.`,

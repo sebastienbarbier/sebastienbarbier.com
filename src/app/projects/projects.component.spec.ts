@@ -2,13 +2,16 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { ProjectsPageComponent } from './projects.component';
 
+import { AppModule } from '../app.module';
+import { ProjectsModule } from './projects.module';
+
 describe('ProjectsPageComponent', () => {
   let component: ProjectsPageComponent;
   let fixture: ComponentFixture<ProjectsPageComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ ProjectsPageComponent ]
+      imports: [AppModule, ProjectsModule]
     })
     .compileComponents();
   });
