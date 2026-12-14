@@ -1,18 +1,4 @@
-import { Component, OnInit, HostBinding, ChangeDetectionStrategy } from '@angular/core';
-
-import {
-  sequence,
-  trigger,
-  stagger,
-  animate,
-  style,
-  group,
-  query,
-  transition,
-  keyframes,
-  animateChild } from '@angular/animations';
-
-const pageNotFoundTransition = trigger('pageNotFoundTransition', []);
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-page-not-found',
@@ -21,10 +7,4 @@ const pageNotFoundTransition = trigger('pageNotFoundTransition', []);
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class PageNotFoundComponent {
-
-  constructor() { }
-
-  @HostBinding('@pageNotFoundTransition') '': string;
-
-}
+export class PageNotFoundComponent {}

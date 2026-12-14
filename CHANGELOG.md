@@ -21,6 +21,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [2.8.0] - 2026-12-14
+
+- Update Angular and project dependencies within the supported Node.js and TypeScript versions.
+- Update the Angular browser test setup for current Angular and Jasmine APIs.
+- Fix an invalid animation binding on the not-found page.
+
 ## [2.7.3] - 2026-10-23
 
 ### 🛠 Improvements
