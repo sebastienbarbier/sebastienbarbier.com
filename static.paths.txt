@@ -1,6 +1,8 @@
 /404
 /contact
 /legal
+/posts
+/posts/building-my-resume
 /projects
 /projects/chefclub
 /projects/fromedwin

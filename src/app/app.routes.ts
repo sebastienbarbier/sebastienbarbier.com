@@ -51,6 +51,16 @@ export const appRoutes: Routes = [
     data: { title: 'Resume', description: DESCRIPTION.resume, state: 'resume' }
   },
   {
+    path: 'posts',
+    loadComponent: () => import('./posts/posts.component').then(mod => mod.PostsComponent),
+    data: { title: 'Posts', description: 'Writing by Sébastien Barbier.', state: 'posts' },
+  },
+  {
+    path: 'posts/building-my-resume',
+    loadComponent: () => import('./posts/resume-post.component').then(mod => mod.ResumePostComponent),
+    data: { title: 'Building my résumé', description: 'A draft about generating a tailored résumé from a LaTeX repository.', state: 'resume-post' },
+  },
+  {
     path: '404',
     component: PageNotFoundComponent,
     data: {

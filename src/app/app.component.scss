@@ -91,6 +91,28 @@ header {
   }
 }
 
+header.posts-header {
+  a.logo {
+    transition: opacity 180ms ease;
+
+    &.hidden {
+      left: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 0s 180ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &, &.hidden { transition: none; }
+    }
+  }
+
+  &.over-cover {
+    a.logo svg g { fill: white; }
+    input#navigation + label span { background-color: white; }
+    a.logo, label { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45)); }
+  }
+}
+
 //
 // HAMBURGER MENU
 //

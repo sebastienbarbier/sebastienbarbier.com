@@ -1,0 +1,50 @@
+@use 'editorial';
+@use '../../assets/scss/variables' as *;
+
+.posts {
+  width: var(--column);
+  margin-inline: auto;
+  padding: clamp(8rem, 19svh, 12rem) 0 clamp(8rem, 22svh, 15rem);
+  background: transparent;
+}
+
+ul {
+  margin: clamp(2rem, 5vw, 3rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+li { border-top: 1px solid var(--rule); }
+
+a {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .4rem 1rem;
+  align-items: baseline;
+  padding-block: 1.5rem;
+  color: inherit;
+}
+
+strong {
+  @include serif;
+  & {
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
+    font-weight: 550;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+  }
+}
+
+.label, .summary { color: var(--muted); }
+.label { font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.summary { grid-column: 1 / -1; text-wrap: pretty; }
+
+a:is(:hover, :focus-visible) strong {
+  text-decoration: underline 1px;
+  text-underline-offset: .15em;
+}
+
+@media (max-width: 32rem) {
+  .label { grid-area: 1 / 1 / auto / -1; }
+  strong { grid-column: 1 / -1; }
+}

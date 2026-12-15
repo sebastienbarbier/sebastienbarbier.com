@@ -2,6 +2,7 @@ import {
   Component,
   OnInit,
   Inject,
+  inject,
   Renderer2,
   ElementRef,
   PLATFORM_ID,
@@ -16,6 +17,7 @@ import {
   RouteConfigLoadEnd,
   RouterOutlet,
 } from "@angular/router";
+import { PostHeader } from "./posts/post-header";
 import { routerTransition } from "./router.animations";
 
 import { isPlatformBrowser, DOCUMENT } from "@angular/common";
@@ -36,6 +38,7 @@ export class AppComponent implements OnInit {
    * It also include some logic regarding Angular for smooth transitions between pages.
    **/
 
+  readonly postHeader = inject(PostHeader);
   navigationMenuStatus: Boolean;
   path: string;
   headerState: string;
@@ -111,6 +114,9 @@ export class AppComponent implements OnInit {
          *
          **/
         const SCROLL_PX_TRIGGER_HEADER_ANIMATION = 40;
+        if (/^\/posts(?:[/?#]|$)/.test(event.urlAfterRedirects)) {
+          return;
+        }
         const wrappers = this._document.getElementsByClassName("wrapper");
         if (wrappers.length != 0) {
           const element = wrappers[wrappers.length - 1];
