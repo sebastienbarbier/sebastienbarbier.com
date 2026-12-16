@@ -23,6 +23,10 @@ $color-shadow: var(--sys-color-shadow);
 // General variables
 $font_size: 16px;
 
+// Left inset shared by the wordmark and post cover titles.
+$header-inset-left: 50px;
+$header-inset-left-compact: 18px;
+
 // Screen Size
 $container_width: 1200px;
 

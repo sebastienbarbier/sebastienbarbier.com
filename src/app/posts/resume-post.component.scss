@@ -1,6 +1,24 @@
 @use 'editorial';
 @use '../../assets/scss/variables' as *;
 
+.cover-frame {
+  position: relative;
+  isolation: isolate;
+
+  // A uniform opposite-tone wash improves title contrast.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transition: background-color 180ms ease;
+  }
+
+  &.overlay-dark::after { background: rgb(0 0 0 / 50%); }
+  &.overlay-light::after { background: rgb(255 255 255 / 50%); }
+}
+
 .cover {
   display: block;
   width: 100%;
@@ -12,10 +30,36 @@
   background: #555;
 }
 
+.cover-title {
+  position: absolute;
+  bottom: clamp(1.25rem, 4vw, 3rem);
+  left: $header-inset-left;
+  right: 50px;
+  max-width: var(--column-width);
+
+  @include for-tablet-landscape-down {
+    left: $header-inset-left-compact;
+    right: 20px;
+  }
+  z-index: 1;
+  color: #16161d;
+  text-wrap: balance;
+
+  &.title-white { color: #fff; }
+}
+
+article {
+  container-type: inline-size;
+}
+
 .reading-column {
-  width: var(--column);
+  width: min(46rem, 100% - var(--column-gutter));
   margin-inline: auto;
-  padding: clamp(1.75rem, 4.5svh, 3rem) 0 clamp(4rem, 10vw, 8rem);
+  padding: clamp(8rem, 16svh, 10rem) 0 clamp(4rem, 10vw, 8rem);
+}
+
+:host ::ng-deep article.has-cover .reading-column {
+  padding-top: clamp(1.75rem, 4.5svh, 3rem);
 }
 
 .byline {
@@ -28,6 +72,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+.post-intro.has-cover .byline { margin-top: 0; }
 .byline span:first-child { color: var(--sys-color-on-background); }
 
 @media (max-width: 26rem) {
@@ -40,13 +85,49 @@
   line-height: 1.6;
   text-wrap: pretty;
 
-  p { margin: 0 0 1em; }
+  ::ng-deep p { margin: 0 0 1em; }
 
-  a {
+  ::ng-deep a {
     color: inherit;
     text-decoration: underline 1px;
     text-underline-offset: .18em;
     &:hover { text-decoration-thickness: 2px; }
+  }
+
+  ::ng-deep figure,
+  ::ng-deep p:has(> img:only-child) {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(56rem, calc(100cqw - 2rem));
+    margin: 2rem 0;
+  }
+
+  ::ng-deep img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 20px solid $color-surface;
+  }
+
+  @include for-phone-only {
+    ::ng-deep figure,
+    ::ng-deep p:has(> img:only-child) {
+      box-sizing: border-box;
+      width: 100cqw;
+      padding: 20px calc(var(--column-gutter) / 2);
+      background: $color-surface;
+
+      img { border: 0; }
+    }
+  }
+
+  ::ng-deep figcaption {
+    margin-top: .625rem;
+    font-size: .8125rem;
+    color: var(--muted);
+    text-align: center;
   }
 
   .post-nav {

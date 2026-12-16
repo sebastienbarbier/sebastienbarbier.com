@@ -33,7 +33,7 @@ describe('AppComponent', () => {
     await router.navigateByUrl('/posts/building-my-resume');
     fixture.detectChanges();
     const shell: HTMLElement = fixture.nativeElement;
-    const page = shell.querySelector<HTMLElement>('article')!.parentElement!;
+    const page = shell.querySelector<HTMLElement>('app-resume-post .wrapper')!;
     const logo = shell.querySelector('.logo')!;
     page.style.height = '200px';
     page.style.overflow = 'auto';

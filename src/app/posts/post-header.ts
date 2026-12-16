@@ -1,16 +1,21 @@
-import { Directive, ElementRef, Injectable, OnDestroy, inject, signal } from '@angular/core';
+import { Directive, ElementRef, Injectable, OnDestroy, computed, inject, signal } from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class PostHeader {
   readonly atTop = signal<boolean | null>(null);
-  readonly overCover = signal(false);
+  readonly textColor = signal<'black' | 'white' | null>(null);
+  readonly backdrop = signal<'cover' | 'page' | 'footer'>('cover');
+  readonly useWhiteText = computed(() => {
+    const backdrop = this.backdrop();
+    return backdrop === 'footer' || (backdrop === 'cover' && this.textColor() === 'white');
+  });
 }
 
 // Bind directly to the scrolling element. Angular removes the listener when
 // the route leaves, even while its fade-out is still on screen.
 @Directive({
   selector: '[appPostHeader]',
-  host: { '(scroll)': 'update()' },
+  host: { '(scroll)': 'update()', '(window:resize)': 'update()' },
 })
 export class PostHeaderDirective implements OnDestroy {
   private readonly header = inject(PostHeader);
@@ -19,7 +24,7 @@ export class PostHeaderDirective implements OnDestroy {
 
   constructor() {
     this.header.atTop.set(true);
-    this.header.overCover.set(this.page.hasAttribute('data-cover'));
+    this.header.backdrop.set('cover');
   }
 
   update() {
@@ -27,12 +32,25 @@ export class PostHeaderDirective implements OnDestroy {
     // Separate thresholds prevent flickering during small trackpad movements.
     if (page.scrollTop <= 4) this.header.atTop.set(true);
     if (page.scrollTop >= 24) this.header.atTop.set(false);
-    const cover = page.querySelector<HTMLElement>('.cover');
-    this.header.overCover.set(!!cover && cover.offsetHeight - page.scrollTop > 50);
+
+    const article = page.querySelector('article');
+    const menu = page.ownerDocument.querySelector('header.posts-header label[for="navigation"]');
+    if (!article || !menu) return;
+    const { top, height } = menu.getBoundingClientRect();
+    const menuY = top + height / 2;
+    const cover = article.querySelector('.cover-frame')?.getBoundingClientRect();
+    const footer = page.querySelector('route-footer footer')?.getBoundingClientRect();
+    if (footer && footer.top <= menuY && footer.bottom > menuY) {
+      this.header.backdrop.set('footer');
+    } else if (cover && cover.top <= menuY && cover.bottom > menuY) {
+      this.header.backdrop.set('cover');
+    } else {
+      this.header.backdrop.set('page');
+    }
   }
 
   ngOnDestroy() {
     this.header.atTop.set(null);
-    this.header.overCover.set(false);
+    this.header.textColor.set(null);
   }
 }

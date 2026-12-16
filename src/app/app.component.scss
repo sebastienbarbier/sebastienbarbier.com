@@ -33,14 +33,14 @@ header {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 30px 50px;
+  padding: 30px 50px 30px $header-inset-left;
   padding-top: calc(30px + env(safe-area-inset-top));
   background: transparent;
   pointer-events: none;
   z-index: $zindex_navigation + 1;
 
   @include for-tablet-landscape-down {
-    padding: 20px 20px 20px 18px;
+    padding: 20px 20px 20px $header-inset-left-compact;
     padding-top: calc(20px + env(safe-area-inset-top));
   }
   // @include for-phone-only ...
@@ -104,12 +104,15 @@ header.posts-header {
     @media (prefers-reduced-motion: reduce) {
       &, &.hidden { transition: none; }
     }
+
+    svg g { fill: #16161d; }
   }
 
-  &.over-cover {
-    a.logo svg g { fill: white; }
-    input#navigation + label span { background-color: white; }
-    a.logo, label { filter: drop-shadow(0 1px 3px rgba(0, 0, 0, .45)); }
+  input#navigation + label span { background-color: #16161d; }
+
+  &.text-white {
+    a.logo svg g { fill: #fff; }
+    input#navigation + label span { background-color: #fff; }
   }
 }
 

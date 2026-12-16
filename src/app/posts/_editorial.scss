@@ -1,8 +1,10 @@
 :host {
   display: block;
   --muted: #625e5a;
-  --rule: rgb(32 33 36 / 16%);
-  --column: min(40rem, 100% - clamp(2.5rem, 10vw, 6rem));
+  --rule: rgb(32 33 36 / 20%);
+  --column-width: 40rem;
+  --column-gutter: clamp(2.5rem, 10vw, 6rem);
+  --column: min(var(--column-width), 100% - var(--column-gutter));
 }
 
 h1 {

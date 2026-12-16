@@ -58,7 +58,7 @@ export const appRoutes: Routes = [
   {
     path: 'posts/building-my-resume',
     loadComponent: () => import('./posts/resume-post.component').then(mod => mod.ResumePostComponent),
-    data: { title: 'Building my résumé', description: 'A draft about generating a tailored résumé from a LaTeX repository.', state: 'resume-post' },
+    data: { title: 'Building my résumé', description: 'A résumé repository, a long AGENTS.md, and a few checks that keep the agent honest.', state: 'resume-post' },
   },
   {
     path: '404',
