@@ -202,7 +202,6 @@ a {
 
     a {
       color: $color-secondary;
-      text-decoration: none;
       &:visited {
         color: $color-secondary;
       }
@@ -270,7 +269,6 @@ nav.end_page {
     padding: 30px 40px;
     text-transform: uppercase;
     color: $color-secondary;
-    text-decoration: none;
     font-size: 0.8em;
     letter-spacing: 2px;
 

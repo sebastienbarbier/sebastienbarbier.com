@@ -234,7 +234,6 @@ input#navigation + label +  nav {
       a {
         @include serif;
         & {
-          text-decoration: none;
           font-size: 3.6em;
           color: $color-on-primary;
           font-variation-settings: 'opsz' 24;

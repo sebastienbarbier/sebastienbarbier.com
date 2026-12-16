@@ -87,13 +87,6 @@ article {
 
   ::ng-deep p { margin: 0 0 1em; }
 
-  ::ng-deep a {
-    color: inherit;
-    text-decoration: underline 1px;
-    text-underline-offset: .18em;
-    &:hover { text-decoration-thickness: 2px; }
-  }
-
   ::ng-deep figure,
   ::ng-deep p:has(> img:only-child) {
     position: relative;
@@ -131,12 +124,12 @@ article {
     text-align: center;
   }
 
-  .post-nav {
-    margin: 3.5rem 0 0;
-    padding-top: 1rem;
-    border-top: 1px solid var(--rule);
-    font-size: .9375rem;
-    a { display: inline-block; padding-block: .75rem; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+}
+
+nav.end_page {
+  margin-top: 0;
+
+  @include for-phone-only {
+    a { padding-inline: 1rem; }
   }
 }

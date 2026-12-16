@@ -26,7 +26,6 @@ footer {
 
     a {
       color: $color-on-primary;
-      text-decoration: none;
       @include serif;
       & {
         font-size: 2.8em;
@@ -77,11 +76,8 @@ footer {
       text-align: center;
     }
 
-    p {
-      a {
-        color: $color-on-primary;
-        text-decoration: none;
-      }
+    p a {
+      color: $color-on-primary;
     }
   }
 }

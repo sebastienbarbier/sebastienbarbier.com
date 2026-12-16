@@ -3,10 +3,6 @@ title: Building my résumé
 date: 2026-12-15
 author: Sébastien Barbier
 draft: true
-cover: assets/images/posts/resume-studio-1200.webp
-coverTextColor: white
-coverSrcset: assets/images/posts/resume-studio-800.webp 800w, assets/images/posts/resume-studio-1200.webp 1200w
-coverAlt: Grainy black-and-white render of a résumé on a wooden desk beside a Pro Display XDR and a Shure microphone on a RØDE arm
 ---
 
 I keep my résumé in a git repository. Not the PDF in a cloud folder, but the source: a LaTeX file, a Makefile, a few scripts, and a file called AGENTS.md. The last one is the largest. It is the brief I give an AI coding agent when I ask it to prepare an application. You can read the [repository on GitHub](https://github.com/sebastienbarbier/resume).

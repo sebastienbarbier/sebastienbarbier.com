@@ -14,15 +14,12 @@ ul {
   list-style: none;
 }
 
-li { border-top: 1px solid var(--rule); }
-
 a {
   display: grid;
   grid-template-columns: 1fr auto;
   gap: .4rem 1rem;
   align-items: baseline;
   padding-block: 1.5rem;
-  color: inherit;
 }
 
 strong {
@@ -30,6 +27,7 @@ strong {
   & {
     font-size: clamp(1.5rem, 4vw, 1.875rem);
     font-weight: 550;
+    color: $color-on-background;
     letter-spacing: -.02em;
     line-height: 1.2;
   }
@@ -38,11 +36,6 @@ strong {
 .label, .summary { color: var(--muted); }
 .label { font-size: .8125rem; font-variant-numeric: tabular-nums; }
 .summary { grid-column: 1 / -1; text-wrap: pretty; }
-
-a:is(:hover, :focus-visible) strong {
-  text-decoration: underline 1px;
-  text-underline-offset: .15em;
-}
 
 @media (max-width: 32rem) {
   .label { grid-area: 1 / 1 / auto / -1; }

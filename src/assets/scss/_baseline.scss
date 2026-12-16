@@ -93,6 +93,17 @@ html {
     a {
       color: var(--sys-color-secondary);
       text-decoration: none;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+
+      &:focus-visible {
+        text-decoration-line: underline;
+      }
+    }
+
+    // Links in running text must be identifiable without relying on color.
+    :where(p:not(.email), figcaption) a[href]:not(:where(footer a, [role="button"], .btn)) {
+      text-decoration-line: underline;
     }
   }
 }
