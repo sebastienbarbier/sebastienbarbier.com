@@ -20,8 +20,8 @@ Everything starts from resume.tex. Running make produces the Swiss CV in PDF; ma
 The repository also holds a cover-letter template, an ATS and HR report template, and a build target for each. LaTeX handles the layout, and Docker is there for when I do not have pdfLaTeX installed. Nothing is written in a word processor.
 
 <figure>
-  <img src="assets/images/posts/resume-studio-1200.webp" srcset="assets/images/posts/resume-studio-800.webp 800w, assets/images/posts/resume-studio-1200.webp 1200w" sizes="(max-width: 599px) calc(100vw - max(40px, 10vw)), (max-width: 58rem) calc(100vw - 72px), 856px" width="1200" height="900" loading="lazy" alt="A printed résumé on a wooden desk beside a monitor and microphone">
-  <figcaption>A render of the printed résumé, built from the LaTeX source.</figcaption>
+  <img src="assets/images/posts/resume-public-spread-1800.webp" srcset="assets/images/posts/resume-public-spread-900.webp 900w, assets/images/posts/resume-public-spread-1800.webp 1800w" sizes="(max-width: 599px) calc(100vw - max(40px, 10vw)), (max-width: 58rem) calc(100vw - 72px), 856px" width="1800" height="1244" loading="lazy" alt="Both pages of Sébastien Barbier’s public résumé, side by side">
+  <figcaption>Both pages of the <a href="https://github.com/sebastienbarbier/resume/blob/main/resume-public.pdf">public résumé</a>, built from the LaTeX source.</figcaption>
 </figure>
 
 ## The brief lives in AGENTS.md

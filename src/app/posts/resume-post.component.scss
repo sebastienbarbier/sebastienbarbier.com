@@ -109,6 +109,7 @@ article {
     width: 100%;
     height: auto;
     border: 20px solid $color-surface;
+    background-color: $color-surface;
   }
 
   @include for-phone-only {
