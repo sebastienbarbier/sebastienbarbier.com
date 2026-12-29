@@ -1,4 +1,4 @@
-<ul class="projects" [ngClass]="{'quinconce': quinconce}">
+<ul class="projects" [ngClass]="{'quinconce': quinconce, 'thumbnails': thumbnails}">
   <li>
     <div class="thumbnail browser">
       <div class="window">
@@ -13,14 +13,18 @@
       </div>
       <img src="/assets/images/shellui/shellui_mark.svg" alt="Shellui logo" class="logo"/>
     </div>
-    <h3><span>2026 - Present</span>Shellui</h3>
-    <p>An <strong>open-source web app platform</strong> that brings independently built apps together with shared navigation, sign-in, administration, and storage.</p>
-    <ul class="badges">
-      <li>TypeScript</li>
-      <li>React</li>
-      <li>Django</li>
-    </ul>
-    <a routerLink="/projects/shellui" role="button">More about it</a>
+    @if (thumbnails) {
+      <a class="cover" routerLink="/projects/shellui" aria-label="Shellui"></a>
+    } @else {
+      <h3><span>2026 - Present</span>Shellui</h3>
+      <p>An <strong>open-source web app platform</strong> that brings independently built apps together with shared navigation, sign-in, administration, and storage.</p>
+      <ul class="badges">
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>Django</li>
+      </ul>
+      <a routerLink="/projects/shellui" role="button">More about it</a>
+    }
   </li>
   <li>
     <div class="thumbnail devices">
@@ -38,15 +42,19 @@
       </div>
       <img src="/assets/images/seven23/seven23_logo.svg" alt="Seven23 logo" class="logo"/>
     </div>
-    <h3><span>2011 - Present</span> Seven23</h3>
-    <p>Open-source, <strong>end-to-end encrypted</strong> budget app to track personal expenses with <strong>privacy by design</strong>.</p>
-    <ul class="badges">
-      <li>React</li>
-      <li>Redux</li>
-      <li>Django REST Framework</li>
-      <li>Docker</li>
-    </ul>
-    <a routerLink="/projects/seven23" role="button">More about it</a>
+    @if (thumbnails) {
+      <a class="cover" routerLink="/projects/seven23" aria-label="Seven23"></a>
+    } @else {
+      <h3><span>2011 - Present</span> Seven23</h3>
+      <p>Open-source, <strong>end-to-end encrypted</strong> budget app to track personal expenses with <strong>privacy by design</strong>.</p>
+      <ul class="badges">
+        <li>React</li>
+        <li>Redux</li>
+        <li>Django REST Framework</li>
+        <li>Docker</li>
+      </ul>
+      <a routerLink="/projects/seven23" role="button">More about it</a>
+    }
   </li>
   @if (quinconce) {
     <li>

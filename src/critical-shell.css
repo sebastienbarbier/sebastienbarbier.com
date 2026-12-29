@@ -1,6 +1,6 @@
 /**
- * Above-the-fold shell + home hero typography/colors.
- * Inlined in index.html — keep in sync when changing _tokens.scss, _baseline.scss, or theme.scss.
+ * Above-the-fold shell + home columns, typography and colors.
+ * Inlined in index.html — keep in sync when changing _tokens.scss, _baseline.scss, _columns.scss, or theme.scss.
  */
 :root {
   --sys-color-background: #f8f5f2;
@@ -9,7 +9,7 @@
   --sys-color-on-surface: #202124;
   --sys-color-primary: #1f1d1d;
   --sys-color-on-primary: #e8eaed;
-  --sys-color-secondary: #a37200;
+  --sys-color-secondary: #906200;
   --sys-color-on-secondary: #fff9eb;
   --sys-color-secondary-variant: #dbb778;
   --sys-color-on-secondary-variant: #202124;
@@ -163,4 +163,66 @@ a.btn.small {
   font-size: 0.7em;
   padding: 4px 10px;
   font-weight: 600;
+}
+
+.wrapper.pt {
+  padding-top: 130px;
+}
+
+.wrapper section.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 24px;
+  align-items: start;
+  padding: 0 max(50px, calc((100vw - 1430px) / 2));
+  margin-bottom: 6.5rem;
+}
+
+.wrapper section.row > h2 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1.6rem;
+}
+
+.wrapper section.row > .content {
+  grid-column: 2 / span 2;
+}
+
+.wrapper section.row > .content > :first-child {
+  margin-top: 0;
+}
+
+@media (max-width: 1200px) {
+  .wrapper section.row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .wrapper section.row {
+    padding-inline: 18px;
+    margin-bottom: 5rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .wrapper section.row {
+    display: block;
+    margin-bottom: 4rem;
+  }
+
+  .wrapper section.row > h2 {
+    margin-bottom: 1rem;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

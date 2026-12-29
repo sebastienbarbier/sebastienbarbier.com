@@ -33,14 +33,14 @@ header {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 30px 50px 30px $header-inset-left;
+  padding: 30px $page-inset;
   padding-top: calc(30px + env(safe-area-inset-top));
   background: transparent;
   pointer-events: none;
   z-index: $zindex_navigation + 1;
 
   @include for-tablet-landscape-down {
-    padding: 20px 20px 20px $header-inset-left-compact;
+    padding: 20px $page-inset-compact;
     padding-top: calc(20px + env(safe-area-inset-top));
   }
   // @include for-phone-only ...
@@ -61,6 +61,8 @@ header {
     user-select: none;
 
     display: inline-block;
+    // The first letter starts inside the picture: bring it to the column.
+    margin-left: -6px;
 
     z-index: $zindex_header;
     transition: visibility 0s, left 0.3s ease, opacity 0.3s ease;
@@ -152,6 +154,7 @@ input#navigation + label {
   position: relative;
   width: $navigation_button_size;
   height: $navigation_button_size;
+  margin-right: -7px; // The bars, not the click area, end on the column
   cursor: pointer;
   display: block;
 

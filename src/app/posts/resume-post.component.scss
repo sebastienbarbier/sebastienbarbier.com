@@ -33,12 +33,12 @@
 .cover-title {
   position: absolute;
   bottom: clamp(1.25rem, 4vw, 3rem);
-  left: $header-inset-left;
+  left: $page-inset;
   right: 50px;
   max-width: var(--column-width);
 
   @include for-tablet-landscape-down {
-    left: $header-inset-left-compact;
+    left: $page-inset-compact;
     right: 20px;
   }
   z-index: 1;

@@ -1,22 +1,57 @@
-<div class="wrapper">
-  <div class="container">
-    <header id="home">
-      <h1>Hi, I’m Sébastien,<br/>I am a full-stack developer with over sixteen years of work experience.</h1>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/sebbarbier/" role="button"><img src="/assets/images/logos/linkedin_logo_gold.svg" alt="Linkedin logo" /></a><li>
-        <li><a href="https://github.com/sebastienbarbier/" role="button"><img src="/assets/images/logos/github_logo_gold.svg" alt="Github logo" /></a><li>
-        <li><a href="https://x.com/SebBarbier" role="button"><img src="/assets/images/logos/x_logo.png" alt="x.com logo" /></a><li>
-        <li><a href="https://instagram.com/sebastienbarbier/" role="button"><img src="/assets/images/logos/instagram_logo_gold.svg" alt="Instagram logo" /></a><li>
-        <li><a routerLink="/contact" role="button" class="btn small">Contact me</a><li>
+<div class="wrapper pt">
+  <h1 class="visually-hidden">Sébastien Barbier, staff software engineer in Zürich</h1>
+
+  <section class="row" aria-labelledby="about">
+    <h2 id="about">About</h2>
+    <div class="content">
+      <p>I’m a staff software engineer based in Zürich, with more than sixteen years of experience taking products from first idea to production. I led the frontend of an agentic AI platform at Unique AG, and co-designed the way partners extend SAP Field Service Management.</p>
+      <p>I’m now building <a routerLink="/projects/shellui">Shellui</a>, an open-source platform that brings independently built web apps together.</p>
+      <p class="more"><a routerLink="/contact">Contact me →</a></p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="projects">
+    <h2 id="projects">Projects</h2>
+    <div class="content">
+      <app-projects thumbnails></app-projects>
+      <ul class="entries">
+        @for (project of projects; track project.name) {
+          <li>
+            <span class="date">{{ project.date }}</span>
+            <p><a [routerLink]="project.link"><strong>{{ project.name }}</strong></a> {{ project.summary }}</p>
+          </li>
+        }
       </ul>
-    </header>
+      <p class="more"><a routerLink="/projects">All projects →</a></p>
+    </div>
+  </section>
 
-    <h2>Projects</h2>
+  <section class="row" aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <div class="content">
+      <ul class="entries">
+        @for (job of experience; track job.name) {
+          <li>
+            <span class="date">{{ job.date }}</span>
+            <p><strong>{{ job.name }}</strong> {{ job.summary }}</p>
+          </li>
+        }
+      </ul>
+      <p class="more"><a routerLink="/resume">Full resume →</a></p>
+    </div>
+  </section>
 
-    <app-projects></app-projects>
+  <section class="row" aria-labelledby="posts">
+    <h2 id="posts">Posts</h2>
+    <div class="content">
+      <ul class="entries">
+        <li>
+          <span class="date"><time datetime="2026-12-15">Dec 2026</time></span>
+          <p><a routerLink="/posts/building-my-resume"><strong>Building my résumé</strong></a> A résumé repository, a long AGENTS.md, and a few checks that keep the agent honest. <span class="date">Draft</span></p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-    <a routerLink="/projects" role="button" class="btn centered mt mb">See more projects</a>
-  </div>
-  <app-logos></app-logos>
   <route-footer></route-footer>
 </div>

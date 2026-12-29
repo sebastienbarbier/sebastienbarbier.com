@@ -23,12 +23,15 @@ $color-shadow: var(--sys-color-shadow);
 // General variables
 $font_size: 16px;
 
-// Left inset shared by the wordmark and post cover titles.
-$header-inset-left: 50px;
-$header-inset-left-compact: 18px;
-
 // Screen Size
 $container_width: 1200px;
+$columns_width: 1430px;
+
+// Side margins shared by the wordmark, the menu button, the columns, the footer
+// and the post cover titles, so they all start on the same line.
+$page-inset: max(50px, calc((100vw - #{$columns_width}) / 2));
+$page-inset-compact: 18px;
+$column-gap: 24px;
 
 // z-index
 $zindex_wrapper: 1;

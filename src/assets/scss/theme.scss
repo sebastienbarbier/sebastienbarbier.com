@@ -1,6 +1,7 @@
 @use './_variables' as *;
 @use './print' as *;
 @use './baseline';
+@use './columns';
 
 html {
   font-size: $font_size;

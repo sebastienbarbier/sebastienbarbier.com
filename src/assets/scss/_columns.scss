@@ -1,0 +1,101 @@
+@use './variables' as *;
+
+/*
+  Four equal columns: the title in the first, the content in the second and third.
+  Tablets lose the empty fourth column. Phones put the title above the content.
+*/
+.wrapper section.row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: $column-gap;
+  align-items: start;
+  padding: 0 $page-inset;
+  margin-bottom: 6.5rem;
+  background: transparent;
+
+  @include for-desktop-down {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include for-tablet-landscape-down {
+    padding-inline: $page-inset-compact;
+    margin-bottom: 5rem;
+  }
+
+  @include for-phone-only {
+    display: block;
+    margin-bottom: 4rem;
+  }
+
+  > h2 {
+    margin: 0;
+    padding: 0;
+    font-size: 1.25rem;
+    line-height: 1.6rem;
+
+    @include for-phone-only {
+      margin-bottom: 1rem;
+    }
+  }
+
+  > .content {
+    grid-column: 2 / span 2;
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+  }
+
+  .more {
+    margin-top: 2rem;
+
+    a { text-decoration: none; }
+    a:focus-visible { text-decoration: underline; }
+  }
+}
+
+// A dated list, used in the content of a row.
+ul.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    column-gap: $column-gap;
+
+    & + li { margin-top: 1.5rem; }
+
+    @include for-phone-only { display: block; }
+  }
+
+  .date {
+    color: var(--sys-color-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  p {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  strong { font-weight: 600; }
+
+  p a[href] {
+    color: $color-on-background;
+    text-decoration: none;
+
+    &:hover { color: $color-secondary; }
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

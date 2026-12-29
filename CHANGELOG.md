@@ -26,9 +26,11 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### ✨ Feature
 
 - Add a Posts section, with a link in the menu and a first article about the résumé (draft).
+- New home page on four columns, with About, Projects, Experience, and Posts. It replaces the full-screen introduction.
 
 ### 🛠 Improvements
 
+- Align the header, the home page, and the footer on the same columns.
 - Use one link style across the site, with a gold that is easier to read.
 
 ## [2.8.0] - 2026-12-14

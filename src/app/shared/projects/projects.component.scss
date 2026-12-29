@@ -18,6 +18,32 @@ ul.projects {
     }
   }
 
+  &.thumbnails {
+    margin-top: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: $column-gap;
+
+    @include for-tablet-landscape-down {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    & > li {
+      width: auto;
+      margin: 0;
+      padding: 0;
+    }
+
+    .cover {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      margin: 0;
+
+      &:focus-visible { outline: 2px solid $color-secondary; }
+    }
+  }
+
   & > li {
     width: 100%;
     @include for-tablet-landscape-up {
