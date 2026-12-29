@@ -21,6 +21,16 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [Unreleased] - 3.0.0
+
+### ✨ Feature
+
+- Add a Posts section, with a link in the menu and a first article about the résumé (draft).
+
+### 🛠 Improvements
+
+- Use one link style across the site, with a gold that is easier to read.
+
 ## [2.8.0] - 2026-12-14
 
 ### 🛠 Improvements
