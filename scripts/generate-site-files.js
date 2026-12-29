@@ -16,6 +16,16 @@ const APP_ROUTES = path.join(APP_DIR, 'app.routes.ts');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
+// Pages removed in version 3. Also listed in the Angular routes.
+const REMOVED_PAGES = {
+  '/contact': '/#contact',
+  '/projects/fromedwin': '/projects',
+  '/projects/mozilla': '/projects',
+  '/projects/chefclub': '/projects',
+  '/works/fromedwin': '/projects',
+  '/works/mozilla': '/projects',
+  '/works/chefclub': '/projects',
+};
 
 function read(file) {
   return fs.readFileSync(file, 'utf8');
@@ -139,8 +149,12 @@ function writeDistRedirects(routes) {
   const projectRoutes = routes.filter(
     (route) => route === '/projects' || route.startsWith('/projects/'),
   );
-  for (const dest of projectRoutes) {
-    const from = dest.replace(/^\/projects/, '/works');
+  const redirects = projectRoutes.map((dest) => [
+    dest.replace(/^\/projects/, '/works'),
+    dest,
+  ]);
+  redirects.push(...Object.entries(REMOVED_PAGES));
+  for (const [from, dest] of redirects) {
     const dir = path.join(distEn, ...from.slice(1).split('/'));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
@@ -150,7 +164,7 @@ function writeDistRedirects(routes) {
 <head>
   <meta charset="utf-8">
   <title>Redirecting…</title>
-  <link rel="canonical" href="${SITE_ORIGIN}${dest}">
+  <link rel="canonical" href="${SITE_ORIGIN}${dest.split('#')[0]}">
   <meta http-equiv="refresh" content="0; url=${dest}">
   <script>location.replace(${JSON.stringify(dest)} + location.search + location.hash);</script>
 </head>
@@ -161,7 +175,7 @@ function writeDistRedirects(routes) {
 `,
     );
   }
-  console.log(`Wrote ${projectRoutes.length} /works → /projects redirects in dist/en`);
+  console.log(`Wrote ${redirects.length} redirects in dist/en`);
 }
 
 function writeDist404Page() {

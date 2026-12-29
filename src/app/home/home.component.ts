@@ -1,4 +1,8 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
+import { POSTS } from '../posts/posts.data';
+import { PROJECTS } from '../shared/projects/projects.data';
 
 @Component({
   selector: 'app-home',
@@ -8,26 +12,8 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   standalone: false
 })
 export class HomeComponent {
-  readonly projects = [
-    {
-      name: 'Shellui',
-      date: 'Since 2026',
-      link: '/projects/shellui',
-      summary: 'An open-source platform with shared navigation, sign-in, administration, and storage for your web apps.',
-    },
-    {
-      name: 'Seven23',
-      date: 'Since 2011',
-      link: '/projects/seven23',
-      summary: 'An open-source, end-to-end encrypted budget app to track personal expenses.',
-    },
-    {
-      name: 'FromEdwin',
-      date: '2022 to 2024',
-      link: '/projects/fromedwin',
-      summary: 'An opinionated, no-code monitoring tool for web projects.',
-    },
-  ];
+  readonly projects = PROJECTS;
+  readonly posts = POSTS;
 
   // A short selection. The resume page has every position.
   readonly experience = [
@@ -37,19 +23,36 @@ export class HomeComponent {
       summary: 'Staff Frontend Engineer. Led the frontend of an agentic AI chat platform used by financial services clients.',
     },
     {
+      name: 'Private investor',
+      date: '2021 to 2023',
+      summary: 'Liquidity Provider in decentralized finance (DeFi), with my own capital. It fully funded my living costs for more than two years.',
+    },
+    {
       name: 'SAP',
       date: '2020 to 2021',
       summary: 'Associate Development Architect. Co-designed how third parties extend Field Service Management securely.',
     },
-    {
-      name: 'Freelance',
-      date: '2016 to 2020',
-      summary: 'Web consultant and developer for clients including Mozilla, Chefclub, and Mila AG.',
-    },
-    {
-      name: 'Fluance AG',
-      date: '2014 to 2016',
-      summary: 'Front-end Developer and Technical Lead on a cross-platform interface for patient data.',
-    },
   ];
+
+  readonly contacts = [
+    { label: 'Email', name: 'hello@sebastienbarbier.com', url: 'mailto:hello@sebastienbarbier.com' },
+    { label: 'LinkedIn', name: 'sebbarbier', url: 'https://www.linkedin.com/in/sebbarbier/' },
+    { label: 'X', name: 'SebBarbier', url: 'https://x.com/SebBarbier/' },
+    { label: 'GitHub', name: 'sebastienbarbier', url: 'https://github.com/sebastienbarbier/' },
+    { label: 'Instagram', name: 'sebastienbarbier', url: 'https://instagram.com/sebastienbarbier/' },
+    { label: 'Stack Overflow', name: 'sebastienbarbier', url: 'https://stackoverflow.com/users/4762763/sebastienbarbier' },
+    { label: 'Nomads', name: 'sebastienbarbier', url: 'https://nomads.com/@sebastienbarbier' },
+    { label: 'Web3', name: 'sebastienbarbier.eth', url: 'https://app.ens.domains/name/sebastienbarbier.eth/details' },
+  ];
+
+  constructor() {
+    // Links such as /#contact. The router only scrolls the window, and pages scroll
+    // inside their wrapper.
+    const page = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const fragment = toSignal(inject(ActivatedRoute).fragment);
+    afterRenderEffect(() => {
+      const id = fragment();
+      if (id) page.querySelector(`[id="${CSS.escape(id)}"]`)?.scrollIntoView();
+    });
+  }
 }

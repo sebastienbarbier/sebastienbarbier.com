@@ -1,24 +1,28 @@
 <div class="wrapper pt">
+  <route-header></route-header>
   <h1 class="visually-hidden">Sébastien Barbier, staff software engineer in Zürich</h1>
 
   <section class="row" aria-labelledby="about">
     <h2 id="about">About</h2>
     <div class="content">
-      <p>I’m a staff software engineer based in Zürich, with more than sixteen years of experience taking products from first idea to production. I led the frontend of an agentic AI platform at Unique AG, and co-designed the way partners extend SAP Field Service Management.</p>
+      <p>I’m a staff software engineer with more than sixteen years of experience taking products from first idea to production. I led the frontend of an agentic AI platform at Unique AG, and co-designed the way partners extend SAP Field Service Management.</p>
       <p>I’m now building <a routerLink="/projects/shellui">Shellui</a>, an open-source platform that brings independently built web apps together.</p>
-      <p class="more"><a routerLink="/contact">Contact me →</a></p>
+      <p>I’m based in Zürich<app-clock></app-clock>.</p>
     </div>
   </section>
 
   <section class="row" aria-labelledby="projects">
     <h2 id="projects">Projects</h2>
     <div class="content">
-      <app-projects thumbnails></app-projects>
-      <ul class="entries">
-        @for (project of projects; track project.name) {
+      <div class="thumbnails">
+        @for (project of projects; track project.slug) {
+          <a [routerLink]="'/projects/' + project.slug" [attr.aria-label]="project.name"><app-project-thumbnail [slug]="project.slug"></app-project-thumbnail></a>
+        }
+      </div>
+      <ul class="entries projects">
+        @for (project of projects; track project.slug) {
           <li>
-            <span class="date">{{ project.date }}</span>
-            <p><a [routerLink]="project.link"><strong>{{ project.name }}</strong></a> {{ project.summary }}</p>
+            <p><a [routerLink]="'/projects/' + project.slug"><strong>{{ project.name }}</strong></a> {{ project.summary }}</p>
           </li>
         }
       </ul>
@@ -32,7 +36,7 @@
       <ul class="entries">
         @for (job of experience; track job.name) {
           <li>
-            <span class="date">{{ job.date }}</span>
+            <span class="label">{{ job.date }}</span>
             <p><strong>{{ job.name }}</strong> {{ job.summary }}</p>
           </li>
         }
@@ -45,10 +49,27 @@
     <h2 id="posts">Posts</h2>
     <div class="content">
       <ul class="entries">
-        <li>
-          <span class="date"><time datetime="2026-12-15">Dec 2026</time></span>
-          <p><a routerLink="/posts/building-my-resume"><strong>Building my résumé</strong></a> A résumé repository, a long AGENTS.md, and a few checks that keep the agent honest. <span class="date">Draft</span></p>
-        </li>
+        @for (post of posts; track post.slug) {
+          <li>
+            <span class="label"><time [attr.datetime]="post.date">{{ post.dateLabel }}</time></span>
+            <p><a [routerLink]="'/posts/' + post.slug"><strong>{{ post.title }}</strong></a> {{ post.summary }} @if (post.draft) {<span class="label">Draft</span>}</p>
+          </li>
+        }
+      </ul>
+      <p class="more"><a routerLink="/posts">All posts →</a></p>
+    </div>
+  </section>
+
+  <section class="row" aria-labelledby="contact">
+    <h2 id="contact">Contact</h2>
+    <div class="content">
+      <ul class="entries contact">
+        @for (contact of contacts; track contact.label) {
+          <li>
+            <span class="label">{{ contact.label }}</span>
+            <a [href]="contact.url">{{ contact.name }}</a>
+          </li>
+        }
       </ul>
     </div>
   </section>

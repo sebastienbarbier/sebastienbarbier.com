@@ -8,15 +8,10 @@ $color-on-background: var(--sys-color-on-background);
 // Darker Brown
 $color-surface: var(--sys-color-surface);
 $color-on-surface: var(--sys-color-on-surface);
-// Dark brown
-$color-primary: var(--sys-color-primary);
-$color-on-primary: var(--sys-color-on-primary);
 // Gold
 $color-secondary: var(--sys-color-secondary);
 $color-on-secondary: var(--sys-color-on-secondary);
 
-$color-secondary-variant: var(--sys-color-secondary-variant);
-$color-on-secondary-variant: var(--sys-color-on-secondary-variant);
 
 $color-shadow: var(--sys-color-shadow);
 
@@ -24,20 +19,16 @@ $color-shadow: var(--sys-color-shadow);
 $font_size: 16px;
 
 // Screen Size
-$container_width: 1200px;
 $columns_width: 1430px;
 
-// Side margins shared by the wordmark, the menu button, the columns, the footer
-// and the post cover titles, so they all start on the same line.
+// Side margins shared by the wordmark, the columns, the footer and the post cover
+// titles, so they all start on the same line.
 $page-inset: max(50px, calc((100vw - #{$columns_width}) / 2));
 $page-inset-compact: 18px;
 $column-gap: 24px;
 
 // z-index
 $zindex_wrapper: 1;
-$zindex_header: 10;
-$zindex_modal: 500;
-$zindex_navigation: 100;
 
 // Mixins used in the project
 @mixin sansserif {
@@ -88,22 +79,50 @@ $zindex_navigation: 100;
   @media (min-width: 1800px) { @content; }
 }
 
-// Light device shells (Seven23), matching the browser chrome beige
+// An element of the text (four columns) that takes six. One column and its gap are a
+// quarter of the text width. See _columns.scss.
+@mixin wide {
+  margin-inline: calc((100% + #{$column-gap}) / -4);
+
+  // The text ends on the last column: both columns are on the left
+  @include for-desktop-down {
+    margin-inline: calc((100% + #{$column-gap}) / -2) 0;
+  }
+
+  @include for-phone-only {
+    margin-inline: 0;
+  }
+}
+
+// Its caption stays under the text.
+@mixin wide-caption {
+  margin-inline: calc((100% + #{$column-gap}) / 6);
+
+  @include for-desktop-down {
+    margin-inline: calc((100% + #{$column-gap}) / 3) 0;
+  }
+
+  @include for-phone-only {
+    margin-inline: 0;
+  }
+}
+
+// Device shells (Seven23), matching the browser chrome
 @mixin device-shell {
   position: relative;
   box-sizing: border-box;
   overflow: visible;
-  background: #c6bdb3;
-  border: 1px solid rgba(22, 22, 29, 0.16);
+  background: var(--comp-frame-color);
+  border: 1px solid var(--comp-frame-border-color);
   box-shadow:
-    inset 0 0.5px 0 rgba(255, 255, 255, 0.45),
+    inset 0 0.5px 0 var(--comp-frame-highlight-color),
     0 10px 28px rgba(22, 22, 29, 0.1);
 
   &::before,
   &::after {
     content: '';
     position: absolute;
-    background: #a89f95;
+    background: var(--comp-frame-detail-color);
     pointer-events: none;
   }
 }
@@ -117,11 +136,11 @@ $zindex_navigation: 100;
     border-radius: 2px 0 0 2px;
     background: linear-gradient(
       to bottom,
-      #a89f95 0 11%,
+      var(--comp-frame-detail-color) 0 11%,
       transparent 11% 24%,
-      #a89f95 24% 52%,
+      var(--comp-frame-detail-color) 24% 52%,
       transparent 52% 60%,
-      #a89f95 60% 88%,
+      var(--comp-frame-detail-color) 60% 88%,
       transparent 88% 100%
     );
   }
@@ -144,9 +163,9 @@ $zindex_navigation: 100;
     border-radius: 2px 0 0 2px;
     background: linear-gradient(
       to bottom,
-      #a89f95 0 42%,
+      var(--comp-frame-detail-color) 0 42%,
       transparent 42% 54%,
-      #a89f95 54% 96%,
+      var(--comp-frame-detail-color) 54% 96%,
       transparent 96% 100%
     );
   }

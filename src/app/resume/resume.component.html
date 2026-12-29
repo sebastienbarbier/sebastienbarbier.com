@@ -1,286 +1,92 @@
 <div class="wrapper pt">
-  <div class="container pb">
-    <h1 class="center"><span>My resume</span> Staff Software Engineer</h1>
+  <route-header></route-header>
+  <div class="row">
+    <div class="content">
+      <h1>Resume</h1>
+      <p class="meta">Staff Software Engineer, {{ age }} years old, French, in Zurich, Switzerland</p>
+      <p>
+        Staff-level software engineer with 16+ years of experience shipping
+        products from first idea to production. Led frontend for an agentic AI
+        platform at Unique AG and co-designed SAP FSM's extensibility concept.
+        Improving my German beyond B1.
+      </p>
+      <p>
+        I am currently building
+        <a routerLink="/projects/shellui">Shellui</a>, an open-source
+        microfrontend shell and CLI (TypeScript, React, Python/Django).
+      </p>
 
-    <div class="presentation">
-      <dl>
-        <dt>Age</dt>
-        <dd>{{ age }} years old</dd>
-      </dl>
-      <dl>
-        <dt>Nationality</dt>
-        <dd>French</dd>
-      </dl>
-      <dl>
-        <dt>Location</dt>
-        <dd>Zurich, Switzerland</dd>
-      </dl>
-      <dl>
-        <dt>Languages</dt>
-        <dd>
-          French <em>(native)</em>, English <em>(fluent)</em>, and<br />
-          German <em>(B1, Goethe-Zertifikat, July 2026)</em>
-        </dd>
-      </dl>
-    </div>
+      <h2>Skills</h2>
+      <ul class="items">
+        <li><strong>AI</strong> Agentic AI, Autonomous systems, LLMs, Streaming responses, Structured outputs, Tool calling, RAG, MCP, AI-assisted engineering</li>
+        <li><strong>Frontend</strong> TypeScript, JavaScript, React, Next.js, Angular, Tailwind CSS, PWA, Accessibility, UX/UI, Microfrontends, Redux, MUI, D3, Streaming chat UI, React Native</li>
+        <li><strong>Backend and architecture</strong> Python, Django REST Framework, Java, REST APIs, GraphQL, OpenAPI, SSO, Celery, PostgreSQL, Supabase, Multi-tenant SaaS, Event-driven services, Signed webhooks, Redis</li>
+        <li><strong>Delivery and ops</strong> CI/CD, GitHub Actions, Docker, Cypress, Unit and E2E testing, Sentry, Prometheus, Grafana, Git, Linux server admin, Tauri desktop builds</li>
+      </ul>
 
-    <h2>About me</h2>
-
-    <p>
-      Staff-level software engineer with 16+ years of experience shipping
-      products from first idea to production. Led frontend for an agentic AI
-      platform at Unique AG and co-designed SAP FSM's extensibility concept.
-      Improving my German beyond B1.
-    </p>
-    <p>
-      I am currently building
-      <a routerLink="/projects/shellui">Shellui</a>, an open-source
-      microfrontend shell and CLI (TypeScript, React, Python/Django).
-    </p>
-
-    <h2 class="relevantSkills">Relevant skills</h2>
-
-    <div>
-      <div>
-        <h3>AI</h3>
-        <ul class="badges">
-          <li>Agentic AI</li>
-          <li>Autonomous systems</li>
-          <li>LLMs</li>
-          <li>Streaming responses</li>
-          <li>Structured outputs</li>
-          <li>Tool calling</li>
-          <li>RAG</li>
-          <li>MCP</li>
-          <li>AI-assisted engineering</li>
-        </ul>
-
-        <h3>Frontend</h3>
-        <ul class="badges">
-          <li>TypeScript</li>
-          <li>JavaScript</li>
-          <li>React</li>
-          <li>Next.js</li>
-          <li>Angular</li>
-          <li>Tailwind CSS</li>
-          <li>PWA</li>
-          <li>Accessibility</li>
-          <li>UX/UI</li>
-          <li>Microfrontends</li>
-          <li>Redux</li>
-          <li>MUI</li>
-          <li>D3</li>
-          <li>Streaming chat UI</li>
-          <li>React Native</li>
-        </ul>
-
-        <h3>Backend and architecture</h3>
-        <ul class="badges">
-          <li>Python</li>
-          <li>Django REST Framework</li>
-          <li>Java</li>
-          <li>REST APIs</li>
-          <li>GraphQL</li>
-          <li>OpenAPI</li>
-          <li>SSO</li>
-          <li>Celery</li>
-          <li>PostgreSQL</li>
-          <li>Supabase</li>
-          <li>Multi-tenant SaaS</li>
-          <li>Event-driven services</li>
-          <li>Signed webhooks</li>
-          <li>Redis</li>
-        </ul>
-
-        <h3>Delivery and ops</h3>
-        <ul class="badges">
-          <li>CI/CD</li>
-          <li>GitHub Actions</li>
-          <li>Docker</li>
-          <li>Cypress</li>
-          <li>Unit and E2E testing</li>
-          <li>Sentry</li>
-          <li>Prometheus</li>
-          <li>Grafana</li>
-          <li>Git</li>
-          <li>Linux server admin</li>
-          <li>Tauri desktop builds</li>
-        </ul>
-
-      </div>
-    </div>
-
-    <h2>Work experience</h2>
-    <ul class="experiences">
-      @for (experience of experiences; track experience) {
-        <li class="experience">
-          <aside>
-            <img
-              [src]="experience.logo"
-              alt="Logo from {{ experience.company }}"
-              />
-          </aside>
-          <div>
-            @if (experience.positions.length == 1) {
-              <p>
-                <strong>{{ experience.positions[0].title }}</strong
-                  ><br />
-                  {{ experience.name }}@if (experience.promotionNote) {
-                  <span
-                    >; <em>{{ experience.promotionNote }}</em></span
-                  >
-                  } • {{ experience.type }}
-                </p>
-                @if (experience.positions[0].date.end) {
-                  <p
-                    class="date_and_location"
-                    >
-                    {{ experience.positions[0].date.start | date: "MMMM y" }} -
-                    {{ experience.positions[0].date.end | date: "MMMM y" }} •
-                    {{ experience.positions[0] | duration }}<br />
-                    {{ experience.location }}
-                  </p>
-                }
-                @if (!experience.positions[0].date.end) {
-                  <p
-                    class="date_and_location"
-                    >
-                    {{ experience.positions[0].date.start | date: "MMMM y" }} -
-                    Present • {{ experience.positions[0] | duration }}<br />
-                    {{ experience.location }}
-                  </p>
-                }
-                <div class="description" markdown>
-                  {{ experience.positions[0].description }}
-                </div>
-                @if (experience.positions[0].images) {
-                  <ul class="images">
-                    @for (image of experience.positions[0].images; track image) {
-                      <li>
-                        <img src="{{ image.src }}" alt="{{ image.alt }}" />
-                      </li>
-                    }
-                  </ul>
-                }
-              }
-              @if (experience.positions.length > 1) {
-                <p>
-                  <strong>{{ experience.name }} </strong>
-                </p>
-                <p class="date_and_location">
-                  {{ experience.type }} • {{ experience.positions | duration
-                  }}<br />{{ experience.location }}
-                </p>
-                <ul class="experience">
-                  @for (position of experience.positions; track position) {
-                    <li class="dot">
-                      <p>
-                        <strong>{{ position.title }}</strong>
-                      </p>
-                      @if (position.date.end) {
-                        <p class="date_and_location">
-                          {{ position.date.start | date: "MMMM y" }} -
-                          {{ position.date.end | date: "MMMM y" }} •
-                          {{ position | duration }}
-                        </p>
-                      }
-                      @if (!position.date.end) {
-                        <p class="date_and_location">
-                          {{ position.date.start | date: "MMMM y" }} - Present •
-                          {{ position | duration }}
-                        </p>
-                      }
-                      <div class="description" markdown>
-                        {{ position.description }}
-                      </div>
-                      @if (position.images) {
-                        <ul class="images">
-                          @for (image of experience.positions[0].images; track image) {
-                            <li>
-                              <img src="{{ image.src }}" alt="{{ image.alt }}" />
-                            </li>
-                          }
-                        </ul>
-                      }
-                    </li>
-                  }
-                </ul>
-              }
-            </div>
-          </li>
+      <h2>Experience</h2>
+      <ul class="items">
+        @for (experience of experiences; track experience) {
+          @for (position of experience.positions; track position) {
+            <li>
+              <h3>{{ position.title }}</h3>
+              <p>{{ experience.name }}@if (experience.promotionNote) {, {{ experience.promotionNote }}}</p>
+              <p class="meta">
+                {{ position.date.start | date: "MMMM y" }} to
+                {{ position.date.end ? (position.date.end | date: "MMMM y") : "now" }}
+                ({{ position | duration }})<br />
+                {{ experience.type }}, {{ experience.location }}
+              </p>
+              <div class="description" markdown>
+                {{ position.description }}
+              </div>
+            </li>
+          }
         }
       </ul>
 
       <h2>Soft skills</h2>
-      <div class="soft-skills">
+      <ul class="items">
         @for (skill of softSkills; track skill) {
-          <p>
-            <strong>{{ skill.title }}:</strong> {{ skill.description }}
-          </p>
+          <li><strong>{{ skill.title }}</strong> {{ skill.description }}</li>
         }
-      </div>
+      </ul>
 
       <h2>Education</h2>
-      <ul class="education">
+      <ul class="items">
         @for (education of educations; track education) {
           <li>
-            <p class="year">{{ education.year }}</p>
-            <div>
-              <header>
-                <strong>{{ education.title }}</strong
-                  >@if (education.grade) {
-                  <span> - {{ education.grade }}</span
-                    >
-                    }<br />
-                    {{ education.university }} -
-                    <span class="location">{{ education.location }}</span>
-                  </header>
-                  @if (education.internship) {
-                    <p class="internship">
-                      Internship: <strong>{{ education.internship.company }}</strong> -
-                      <span class="location">{{ education.internship.location }}</span>
-                      - {{ education.internship.duration_in_months }} months.<br />{{
-                      education.internship.description
-                      }}
-                    </p>
-                  }
-                </div>
-              </li>
+            <h3>{{ education.title }}@if (education.grade) {, {{ education.grade }}}</h3>
+            <p>{{ education.university }}</p>
+            <p class="meta">{{ education.year }}, {{ education.location }}</p>
+            @if (education.internship) {
+              <p>
+                Internship at {{ education.internship.company }}, {{ education.internship.location }},
+                {{ education.internship.duration_in_months }} months.
+                {{ education.internship.description }}
+              </p>
             }
-          </ul>
+          </li>
+        }
+      </ul>
 
-          <h2>Attending conferences</h2>
-          <p>Here's a list of the conferences I attended in the past years:</p>
+      <h2>Languages</h2>
+      <p>French (native), English (fluent), and German (B1, Goethe-Zertifikat, July 2026)</p>
 
-          <table class="conferences">
-            <tr>
-              <th>Year</th>
-              <th>Conference's name</th>
-              <th>Location</th>
-            </tr>
-            @for (year of years; track year) {
-              @for (confs of conferences[year]; track confs; let loopcounter = $index) {
-                <tr>
-                  @if (loopcounter == 0) {
-                    <td
-                      class="year"
-                      [attr.rowspan]="conferences[year].length"
-                      >
-                      {{ year }}
-                    </td>
-                  }
-                  <td class="name">{{ confs.name }}</td>
-                  <td class="location">{{ confs.location }}</td>
-                </tr>
-              }
-            }
-          </table>
-        </div>
-        <nav class="end_page">
-          <a routerLink="/projects" class="back" role="button"
-            >Explore recent projects</a
-            >
-            <a routerLink="/contact" class="back" role="button">Contact me</a>
-          </nav>
-          <route-footer></route-footer>
-        </div>
+      <h2>Conferences attended</h2>
+      <ul class="conferences">
+        @for (conference of conferences; track conference) {
+          <li>{{ conference.name }} <span>{{ conference.location }}, {{ conference.date | date: "y" }}</span></li>
+        }
+      </ul>
+    </div>
+  </div>
+
+  <nav class="row" aria-label="Go further">
+    <div class="content">
+      <a routerLink="/projects">Projects →</a>
+      <a routerLink="/" fragment="contact">Contact me →</a>
+    </div>
+  </nav>
+  <route-footer></route-footer>
+</div>

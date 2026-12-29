@@ -3,16 +3,13 @@
  * Inlined in index.html — keep in sync when changing _tokens.scss, _baseline.scss, _columns.scss, or theme.scss.
  */
 :root {
+  color-scheme: light;
   --sys-color-background: #f8f5f2;
   --sys-color-on-background: #202124;
   --sys-color-surface: #f2edea;
   --sys-color-on-surface: #202124;
-  --sys-color-primary: #1f1d1d;
-  --sys-color-on-primary: #e8eaed;
   --sys-color-secondary: #906200;
   --sys-color-on-secondary: #fff9eb;
-  --sys-color-secondary-variant: #dbb778;
-  --sys-color-on-secondary-variant: #202124;
   --sys-color-shadow: #16161d;
   --sys-typeface-serif-variable: "Source Serif Variable", "Source Serif", Arial, serif;
   --sys-typeface-sans-variable: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
@@ -22,6 +19,23 @@
   --comp-title-font-family: "Source Serif Variable", "Source Serif", Arial, serif;
   --comp-title-headline-color: #202124;
   --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
+  --sys-color-muted: #625e5a;
+}
+
+@media not print {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --sys-color-background: #0f0e0c;
+    --sys-color-on-background: #e6e1db;
+    --sys-color-surface: #1c1917;
+    --sys-color-on-surface: #e6e1db;
+    --sys-color-secondary: #dbb778;
+    --sys-color-on-secondary: #0f0e0c;
+    --sys-color-shadow: #000;
+    --sys-color-muted: #a59d94;
+    --comp-title-color: #f1ede8;
+    --comp-title-headline-color: #f1ede8;
+  }
 }
 
 html {
@@ -112,107 +126,67 @@ h2 {
   flex-direction: column;
 }
 
-.wrapper > .container {
-  flex: 1 1 auto;
-}
-
 .wrapper route-footer {
   margin-top: auto;
   flex-shrink: 0;
-}
-
-.wrapper .container {
-  max-width: 1200px;
-  margin: auto;
-  padding-right: env(safe-area-inset-right);
-  padding-left: env(safe-area-inset-left);
-}
-
-@media (min-width: 900px) {
-  .wrapper .container {
-    padding-left: 80px;
-    padding-right: 80px;
-  }
-}
-
-@media (max-width: 899px) {
-  .wrapper .container {
-    padding-left: 50px;
-    padding-right: 50px;
-  }
-}
-
-@media (max-width: 599px) {
-  .wrapper .container {
-    padding-left: 20px;
-    padding-right: 20px;
-  }
-}
-
-a.btn {
-  display: flex;
-  justify-content: center;
-  color: var(--sys-color-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 16px 40px;
-}
-
-a.btn.small {
-  letter-spacing: 1px;
-  font-size: 0.7em;
-  padding: 4px 10px;
-  font-weight: 600;
 }
 
 .wrapper.pt {
   padding-top: 130px;
 }
 
-.wrapper section.row {
+.wrapper .row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   column-gap: 24px;
   align-items: start;
   padding: 0 max(50px, calc((100vw - 1430px) / 2));
   margin-bottom: 6.5rem;
 }
 
-.wrapper section.row > h2 {
+.wrapper .row > h2 {
+  grid-column: span 2;
   margin: 0;
   padding: 0;
-  font-size: 1.25rem;
-  line-height: 1.6rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
-.wrapper section.row > .content {
-  grid-column: 2 / span 2;
+.wrapper .row > .content {
+  grid-column: 3 / span 4;
 }
 
-.wrapper section.row > .content > :first-child {
+.wrapper .row > .content h1 {
+  margin: 0 0 1rem;
+  padding: 0;
+  font-size: 2rem;
+}
+
+.wrapper .row > .content > :first-child {
   margin-top: 0;
 }
 
 @media (max-width: 1200px) {
-  .wrapper section.row {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .wrapper .row {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 899px) {
-  .wrapper section.row {
+  .wrapper .row {
     padding-inline: 18px;
     margin-bottom: 5rem;
   }
 }
 
 @media (max-width: 599px) {
-  .wrapper section.row {
+  .wrapper .row {
     display: block;
     margin-bottom: 4rem;
   }
 
-  .wrapper section.row > h2 {
+  .wrapper .row > h2 {
     margin-bottom: 1rem;
   }
 }

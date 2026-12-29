@@ -1,0 +1,34 @@
+@switch (slug) {
+  @case ('shellui') {
+    <div class="thumbnail browser">
+      <div class="window">
+        <div class="chrome" aria-hidden="true">
+          <span class="dots"><i></i><i></i><i></i></span>
+          <span class="url">shellui.com</span>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="/assets/images/shellui/website.webp" />
+          <img src="/assets/images/shellui/website.png" width="1400" height="875" loading="lazy" alt="shellui.com homepage"/>
+        </picture>
+      </div>
+      <img src="/assets/images/shellui/shellui_mark.svg" alt="" class="logo"/>
+    </div>
+  }
+  @case ('seven23') {
+    <div class="thumbnail devices">
+      <div class="device phone">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/seven23/screens/iphone-transactions.webp" />
+          <img src="/assets/images/seven23/screens/iphone-transactions.png" width="1179" height="2556" loading="lazy" alt="Seven23 transactions on iPhone"/>
+        </picture>
+      </div>
+      <div class="device tablet">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/seven23/screens/ipad-dashboard.webp" />
+          <img src="/assets/images/seven23/screens/ipad-dashboard.png" width="2388" height="1668" loading="lazy" alt="Seven23 dashboard on iPad"/>
+        </picture>
+      </div>
+      <img src="/assets/images/seven23/seven23_logo.svg" alt="" class="logo"/>
+    </div>
+  }
+}

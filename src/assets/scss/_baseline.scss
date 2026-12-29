@@ -1,37 +1,5 @@
 @use './tokens';
 
-.badge {
-  display: inline-block;
-  padding: 4px 8px;
-  background: var(--comp-badge-background-color);
-  color: var(--comp-badge-color);
-  font-family: var(--comp-badge-font-family);
-  font-size: var(--comp-badge-font-size);
-  border-radius: 3px;
-}
-
-ul.badges {
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-
-  li {
-    display: inline-block;
-    padding: 4px 8px;
-    background: var(--comp-badge-background-color);
-    color: var(--comp-badge-color);
-    font-family: var(--comp-badge-font-family);
-    font-size: var(--comp-badge-font-size);
-    border-radius: 3px;
-  }
-
-  &.right {
-    justify-content: flex-end;
-  }
-}
-
 h1,
 h2,
 h3,
@@ -102,7 +70,7 @@ html {
     }
 
     // Links in running text must be identifiable without relying on color.
-    :where(p:not(.email), figcaption) a[href]:not(:where(footer a, [role="button"], .btn)) {
+    :where(p:not(.email), figcaption) a[href]:not(:where(footer a, [role="button"])) {
       text-decoration-line: underline;
     }
   }

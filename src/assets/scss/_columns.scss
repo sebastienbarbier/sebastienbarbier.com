@@ -1,12 +1,14 @@
 @use './variables' as *;
 
 /*
-  Four equal columns: the title in the first, the content in the second and third.
-  Tablets lose the empty fourth column. Phones put the title above the content.
+  Eight columns, with the text in the middle four. On the home page, the titles of
+  its short sections are in the first two; other pages have theirs above the text.
+  Pictures, graphs and other illustrations can be .wide: the middle six columns.
+  Tablets lose the last two columns, phones have a single one.
 */
-.wrapper section.row {
+.wrapper .row {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(8, minmax(0, 1fr));
   column-gap: $column-gap;
   align-items: start;
   padding: 0 $page-inset;
@@ -14,7 +16,7 @@
   background: transparent;
 
   @include for-desktop-down {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
   }
 
   @include for-tablet-landscape-down {
@@ -28,10 +30,13 @@
   }
 
   > h2 {
+    grid-column: span 2;
     margin: 0;
     padding: 0;
-    font-size: 1.25rem;
-    line-height: 1.6rem;
+    font-family: inherit;
+    font-size: 1rem;
+    line-height: 1.6;
+    scroll-margin-top: 2rem;
 
     @include for-phone-only {
       margin-bottom: 1rem;
@@ -39,10 +44,46 @@
   }
 
   > .content {
-    grid-column: 2 / span 2;
+    grid-column: 3 / span 4;
 
     > :first-child { margin-top: 0; }
     > :last-child { margin-bottom: 0; }
+
+    h1 {
+      margin: 0 0 1rem;
+      padding: 0;
+      font-size: 2rem;
+      text-wrap: balance;
+
+      &:has(+ .meta) { margin-bottom: .25rem; }
+    }
+
+    h2 {
+      margin: 3.5rem 0 1rem;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1.6rem;
+
+      &:has(+ .meta) { margin-bottom: 0; }
+    }
+
+    h3 {
+      margin: 2rem 0 .5rem;
+      padding: 0;
+      font-family: inherit;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .items > li > h3 { margin: 0; }
+
+    // The titles that lead to a page
+    h2 a,
+    h3 a {
+      color: inherit;
+
+      &:hover { color: $color-secondary; }
+    }
   }
 
   .more {
@@ -53,13 +94,71 @@
   }
 }
 
-// A dated list, used in the content of a row.
+.wide {
+  @include wide;
+
+  > figcaption { @include wide-caption; }
+}
+
+// The links at the end of a page.
+.wrapper nav.row .content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem $column-gap;
+}
+
+// Dates, places and other facts, under a title.
+.meta {
+  margin: 0 0 1rem;
+  color: var(--sys-color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+// Entries one under the other, with their facts in a .meta line.
+ul.items {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-wrap: pretty;
+
+  > li {
+    & + li { margin-top: 1rem; }
+    &:has(> h3) + li { margin-top: 2.5rem; }
+
+    > p { margin: 0; }
+    > .meta + p { margin-top: .5rem; }
+  }
+
+  // The label of an entry without a title
+  > li > strong {
+    display: block;
+    font-weight: 600;
+  }
+}
+
+// Screenshots, one under the other.
+.gallery {
+  display: grid;
+  gap: $column-gap;
+  margin-top: 2rem;
+
+  img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 8px solid $color-surface;
+  }
+}
+
+// A list with a date or a label on the left, for the home page.
 ul.entries {
   margin: 0;
   padding: 0;
   list-style: none;
 
-  li {
+  > li {
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
     column-gap: $column-gap;
@@ -69,7 +168,7 @@ ul.entries {
     @include for-phone-only { display: block; }
   }
 
-  .date {
+  .label {
     color: var(--sys-color-muted);
     font-variant-numeric: tabular-nums;
   }
@@ -81,7 +180,8 @@ ul.entries {
 
   strong { font-weight: 600; }
 
-  p a[href] {
+  // The name of the entry
+  a[href]:has(> strong) {
     color: $color-on-background;
     text-decoration: none;
 

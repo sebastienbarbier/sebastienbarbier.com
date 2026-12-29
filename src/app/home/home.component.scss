@@ -1,4 +1,24 @@
-app-projects {
-  display: block;
+@use '../../assets/scss/_variables' as *;
+
+.thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $column-gap;
   margin-bottom: 2rem;
+
+  @include for-tablet-landscape-down {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// No dates here, so no side column
+.projects li { display: block; }
+
+.contact {
+  li + li { margin-top: .5rem; }
+
+  @include for-phone-only {
+    li + li { margin-top: 1rem; }
+    a { display: block; }
+  }
 }

@@ -1,15 +1,18 @@
-<div class="wrapper" appPostHeader>
-  <section class="posts" aria-labelledby="posts-title">
-    <h1 id="posts-title">Posts</h1>
-    <ul>
-      <li>
-        <a routerLink="/posts/building-my-resume">
-          <strong>Building my résumé</strong>
-          <span class="label"><time datetime="2026-12-15">15 Dec 2026</time> · Draft</span>
-          <span class="summary">A résumé repository, a long AGENTS.md, and a few checks that keep the agent honest.</span>
-        </a>
-      </li>
-    </ul>
-  </section>
+<div class="wrapper pt">
+  <route-header></route-header>
+  <div class="row">
+    <div class="content">
+      <h1>Posts</h1>
+      <ul class="items">
+        @for (post of posts; track post.slug) {
+          <li>
+            <h3><a [routerLink]="'/posts/' + post.slug">{{ post.title }}</a></h3>
+            <p>{{ post.summary }}</p>
+            <p class="meta"><time [attr.datetime]="post.date">{{ post.dateLabel }}</time>@if (post.draft) {, draft}</p>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
   <route-footer></route-footer>
 </div>

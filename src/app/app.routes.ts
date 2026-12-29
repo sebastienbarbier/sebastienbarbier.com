@@ -1,11 +1,11 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
 
 const DESCRIPTION = {
   'home': `Sébastien Barbier is a staff software engineer in Zürich and founder of Shellui. Portfolio spanning agentic AI at Unique AG, SAP FSM extensibility, Mozilla, and open-source projects.`,
   'resume': `Resume of Sébastien Barbier, staff software engineer in Zürich: TypeScript, React, and Python skills, work experience, education, and conferences.`,
-  'contact': `Get in touch with Sébastien Barbier by email, or find him on X, GitHub, LinkedIn, Instagram, and other social networks.`,
   'resources': `Photos, logos, and brand assets you can download when sharing or writing about Sébastien Barbier online.`,
   'legal': `Legal information for sebastienbarbier.com, covering copyright, MIT licence terms, and site hosting details.`,
 };
@@ -31,9 +31,9 @@ export const appRoutes: Routes = [
     redirectTo: '/projects/:project',
   },
   {
+    // Now a section of the home page. Also listed in scripts/generate-site-files.js.
     path: 'contact',
-    loadChildren: () => import('./contact/contact.module').then(mod => mod.ContactModule),
-    data: { title: 'Contact', description: DESCRIPTION.contact, state: 'contact' }
+    redirectTo: () => inject(Router).createUrlTree(['/'], { fragment: 'contact' }),
   },
   {
     path: 'resources',
@@ -65,7 +65,7 @@ export const appRoutes: Routes = [
     component: PageNotFoundComponent,
     data: {
       title: 'Page not found',
-      description: 'This page does not exist on sebastienbarbier.com. Try the home page, projects, or contact.',
+      description: 'This page does not exist on sebastienbarbier.com. Try the home page or the projects.',
       state: '404',
     },
   },
@@ -74,7 +74,7 @@ export const appRoutes: Routes = [
     component: PageNotFoundComponent,
     data: {
       title: 'Page not found',
-      description: 'This page does not exist on sebastienbarbier.com. Try the home page, projects, or contact.',
+      description: 'This page does not exist on sebastienbarbier.com. Try the home page or the projects.',
       state: '404',
     },
   },

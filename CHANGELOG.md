@@ -25,13 +25,28 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### ✨ Feature
 
-- Add a Posts section, with a link in the menu and a first article about the résumé (draft).
-- New home page on four columns, with About, Projects, Experience, and Posts. It replaces the full-screen introduction.
+- Add a Posts section, with a first article about the résumé (draft).
+- New home page on four columns, with About, Projects, Experience, Posts, and Contact. It replaces the full-screen introduction.
+- Show the current time in Zürich on the home page.
+- Give each new selection of text the next of three colors.
+- Add a dark theme. It follows the system at first, then the button at the top right.
 
 ### 🛠 Improvements
 
-- Align the header, the home page, and the footer on the same columns.
+- Use eight columns on every page, with the text on four and the pictures of the articles on six. The home page has its titles on the left, the other pages have them above the text.
+- Give the résumé a single column, with the dates under each position.
+- Make the wordmark smaller, closer to the size of the text, and a plain part of each page. It no longer hides and shows on scroll.
+- Set the titles of the home page in Open Sans, at the size of the text.
+- Give the footer the color of the page, with links to the main pages.
+- Show skills and technologies as plain text instead of badges.
 - Use one link style across the site, with a gold that is easier to read.
+
+### 🗑 Removed
+
+- Remove the menu. The home page links to every page.
+- Remove the Contact page, now a section of the home page. Its address leads there.
+- List only current projects. FromEdwin, Notes by Firefox, and Chefclub are gone, and their addresses lead to the Projects page.
+- Remove the client logos from the Projects page.
 
 ## [2.8.0] - 2026-12-14
 

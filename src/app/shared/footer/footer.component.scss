@@ -1,76 +1,33 @@
 @use '../../../assets/scss/_variables' as *;
 
+// One small line, not on the columns of the page
 footer {
-  background: $color-primary;
-  color: $color-on-primary;
-  padding-bottom: env(safe-area-inset-bottom);
-}
-
-// Same columns as the rows of the pages. See _columns.scss.
-.columns {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  column-gap: $column-gap;
-  padding: 5rem $page-inset 3rem;
-
-  @include for-desktop-down {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  padding: 0 $page-inset calc(2.5rem + env(safe-area-inset-bottom));
+  font-size: .8125rem;
+  color: var(--sys-color-muted);
 
   @include for-tablet-landscape-down {
-    padding: 4rem $page-inset-compact 2rem;
-  }
-
-  @include for-phone-only {
-    display: block;
+    padding-inline: $page-inset-compact;
   }
 }
 
-.content {
-  grid-column: 2 / span 2;
-}
-
-h2 {
-  margin: 0;
-  padding: 0;
-  color: $color-on-primary;
-  font-size: 1.25rem;
-  line-height: 1.6rem;
-
-  @include for-phone-only {
-    margin-bottom: 1rem;
-  }
-}
-
-a {
-  color: $color-on-primary;
-}
-
-.email {
-  @include serif;
-  & {
-    display: inline-block;
-    font-size: clamp(1.4rem, 2.6vw, 2.2rem);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-}
+p { margin: 0; }
 
 ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .5rem 1.5rem;
-  margin: 1.5rem 0 0;
+  gap: .5rem 1.25rem;
+  margin: 0;
   padding: 0;
   list-style: none;
-
-  a { color: $color-secondary-variant; }
 }
 
-p {
-  margin: 4rem 0 0;
-  font-size: .8125rem;
-  color: #a5a19d;
+a {
+  color: inherit;
 
-  a { margin-left: .75rem; }
+  &:hover { color: $color-on-background; }
 }
