@@ -3,7 +3,7 @@ import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 
 export type Theme = 'light' | 'dark';
 
-const BACKGROUND: Record<Theme, string> = { light: '#f8f5f2', dark: '#16161d' };
+const BACKGROUND: Record<Theme, string> = { light: '#f8f5f2', dark: '#1f1d1d' };
 
 /**
  * Light and dark theme. The script in index.html sets it before the first paint, from

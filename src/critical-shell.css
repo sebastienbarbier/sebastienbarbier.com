@@ -32,21 +32,21 @@
 @media not print {
   html[data-theme="dark"] {
     color-scheme: dark;
-    --sys-color-background: #16161d;
-    --sys-color-on-background: #e4e3e6;
-    --sys-color-surface: #1f1f28;
-    --sys-color-on-surface: #e4e3e6;
-    --sys-color-primary: #0e0e13;
-    --sys-color-on-primary: #e4e3e6;
+    --sys-color-background: #1f1d1d;
+    --sys-color-on-background: #e8e4e1;
+    --sys-color-surface: #2a2726;
+    --sys-color-on-surface: #e8e4e1;
+    --sys-color-primary: #161414;
+    --sys-color-on-primary: #e8e4e1;
     --sys-color-secondary: #dbb778;
-    --sys-color-on-secondary: #16161d;
+    --sys-color-on-secondary: #1f1d1d;
     --sys-color-shadow: #000;
-    --sys-color-muted: #a2a0a8;
-    --sys-color-line: #e4e3e6;
-    --sys-color-line-soft: #45454f;
-    --comp-logo-color: #f0eff2;
-    --comp-title-color: #f0eff2;
-    --comp-title-headline-color: #f0eff2;
+    --sys-color-muted: #aba49e;
+    --sys-color-line: #e8e4e1;
+    --sys-color-line-soft: #4d4845;
+    --comp-logo-color: #f3f0ed;
+    --comp-title-color: #f3f0ed;
+    --comp-title-headline-color: #f3f0ed;
   }
 }
 

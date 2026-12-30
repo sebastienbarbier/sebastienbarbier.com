@@ -138,24 +138,25 @@ button.theme {
   place-items: center;
   width: 46px;
   height: 46px;
-  margin-left: auto;
+  // Less space on the smallest phones, where the logo is close
+  margin: 0 clamp(0px, (100vw - 320px) / 4, 16px) 0 auto;
   padding: 0;
   border: 0;
   background: none;
   color: $color-line;
   cursor: pointer;
-  opacity: .5;
+  transition: opacity .2s ease;
   -webkit-tap-highlight-color: transparent;
 
   &:hover,
-  &:focus-visible { opacity: 1; }
+  &:focus-visible { opacity: .6; }
 
   // Over the open menu, dark in both themes
   &.open { color: $menu-open-color !important; }
 
   svg {
-    width: 20px;
-    height: 20px;
+    width: 22px;
+    height: 22px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;

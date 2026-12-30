@@ -4,6 +4,30 @@ header {
   padding-top: clamp(1rem, 6vh, 4rem);
   margin-bottom: 6rem;
 
+  // The photo comes first on phones, and on the right of the text otherwise
+  @include for-tablet-portrait-up {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 31%;
+    column-gap: 2.5rem;
+    align-items: start;
+
+    picture { order: 1; }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    // In line with the top of the capital letters
+    margin-top: 1.1rem;
+    border-radius: 3px;
+
+    @include for-phone-only {
+      width: 128px;
+      margin: 0 0 1.5rem;
+    }
+  }
+
   h1 {
     max-width: 14em;
     margin: 0 0 .6em;
