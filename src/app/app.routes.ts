@@ -51,6 +51,10 @@ export const appRoutes: Routes = [
     data: { title: 'Resume', description: DESCRIPTION.resume, state: 'resume' }
   },
   {
+    path: 'photos',
+    loadChildren: () => import('./photos/photos.routes').then(mod => mod.photosRoutes),
+  },
+  {
     path: '404',
     component: PageNotFoundComponent,
     data: {

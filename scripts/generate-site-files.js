@@ -13,6 +13,7 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const APP_DIR = path.join(ROOT, 'src', 'app');
 const APP_ROUTES = path.join(APP_DIR, 'app.routes.ts');
+const PHOTOS_FILE = path.join(APP_DIR, 'photos', 'photos.json');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
@@ -78,6 +79,10 @@ function collectRoutes() {
 
     const parent = joinUrl(route.path);
     urls.add(parent);
+
+    if (route.path === 'photos') {
+      for (const { slug } of JSON.parse(read(PHOTOS_FILE))) urls.add(joinUrl(parent, slug));
+    }
 
     if (!route.loadChildren) {
       continue;

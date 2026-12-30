@@ -135,6 +135,47 @@ h2 { margin: 0; }
   }
 }
 
+.photos-title {
+  margin-top: 6rem;
+
+  @include for-tablet-landscape-down { margin-top: 4rem; }
+}
+
+// Uncropped photos of the same height, together as wide as the page
+.photos {
+  --gap: clamp(.75rem, 1.8vw, 1.5rem);
+
+  display: flex;
+  gap: var(--gap);
+  margin-top: 2.5rem;
+
+  > div { display: contents; }
+
+  a {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+    border-radius: 3px;
+    transition: opacity .2s ease;
+
+    &:hover { opacity: .88; }
+
+    &:focus-visible {
+      outline: 2px solid $color-line;
+      outline-offset: 3px;
+    }
+  }
+
+  @include for-phone-only {
+    flex-direction: column;
+
+    > div {
+      display: flex;
+      gap: var(--gap);
+    }
+  }
+}
+
 .more {
   margin: 2.5rem 0 0;
 

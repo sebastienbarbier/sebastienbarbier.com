@@ -1,0 +1,36 @@
+<div class="wrapper pt">
+  <div class="container pb">
+    <figure [style.--ratio]="photo().width / photo().height">
+      <!-- A new element for each photo, so that the previous one never stays under the next name -->
+      @for (current of [photo()]; track current.slug) {
+        <app-photo-image [photo]="current" [eager]="true" sizes="(min-width: 1360px) 1200px, 92vw" />
+      }
+      <figcaption>
+        <div>
+          <h1>{{ photo().title }}</h1>
+          @if (photo().place) {
+            <p>{{ photo().place }}</p>
+          }
+        </div>
+        <nav aria-label="Photos">
+          <a class="all" routerLink="/photos">All photos</a>
+          @if (newer(); as target) {
+            <a class="arrow" [routerLink]="['/photos', target.slug]" replaceUrl aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6" /></svg>
+            </a>
+          } @else {
+            <span class="arrow"></span>
+          }
+          @if (older(); as target) {
+            <a class="arrow" [routerLink]="['/photos', target.slug]" replaceUrl aria-label="Next photo">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+            </a>
+          } @else {
+            <span class="arrow"></span>
+          }
+        </nav>
+      </figcaption>
+    </figure>
+  </div>
+  <route-footer></route-footer>
+</div>

@@ -1,0 +1,55 @@
+@use '../../assets/scss/_variables' as *;
+
+figure { margin: 0; }
+
+// As large as possible, with the title still on the screen
+app-photo-image {
+  width: min(100%, max(100svh - 270px, 320px) * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+  margin-inline: auto;
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+
+  @include for-phone-only { flex-direction: column; }
+}
+
+h1 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.75rem;
+}
+
+p {
+  margin: .15rem 0 0;
+  color: var(--sys-color-muted);
+  font-size: .9rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+
+  @include for-phone-only { width: 100%; }
+}
+
+.all { @include soft-button; }
+
+.arrow {
+  @include soft-button;
+  & { padding: .55rem .8rem; min-height: 1.45rem; }
+
+  svg { transform: none !important; }
+}
+
+.all { margin-right: auto; }
+
+// Keeps the other arrow in its place on the first and last photos
+span.arrow { visibility: hidden; width: 15px; }

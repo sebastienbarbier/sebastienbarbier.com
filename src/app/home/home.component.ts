@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
+import latestPhotos from '../photos/latest.json';
+import { Photo } from '../photos/photo';
 
 @Component({
   selector: 'app-home',
@@ -8,6 +10,9 @@ import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/
   standalone: false
 })
 export class HomeComponent implements OnDestroy {
+  // The four latest, two by two: phones show two rows
+  readonly photos: Photo[][] = [latestPhotos.slice(0, 2), latestPhotos.slice(2, 4)];
+
   // The photo hides an older one, shown after a second. As a clue, the cursor glitches
   // just before: a new one every 100ms.
   readonly kid = signal(false);

@@ -125,7 +125,8 @@ export class AppComponent implements OnInit {
 
           if (element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION) {
             setTimeout(() => {
-              this.contentIsScrolledTop = true;
+              // Coming back to the photos restores the position meanwhile
+              this.contentIsScrolledTop = element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION;
             }, 400);
           }
 

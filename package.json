@@ -5,10 +5,11 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve --host 0.0.0.0",
+    "photos": "node scripts/generate-photos.js",
     "generate:placeholders": "node scripts/generate-image-placeholders.js",
     "generate:site": "node scripts/generate-site-files.js",
-    "prestart": "node scripts/generate-image-placeholders.js && node scripts/generate-site-files.js",
-    "prebuild": "node scripts/sync-critical-shell.js && node scripts/generate-image-placeholders.js && node scripts/generate-site-files.js",
+    "prestart": "node scripts/generate-image-placeholders.js && node scripts/generate-photos.js && node scripts/generate-site-files.js",
+    "prebuild": "node scripts/sync-critical-shell.js && node scripts/generate-image-placeholders.js && node scripts/generate-photos.js && node scripts/generate-site-files.js",
     "preprerender": "node scripts/generate-site-files.js",
     "optimize:images": "node scripts/optimize-images.js",
     "build": "NG_BUILD_MAX_WORKERS=1 ng run sebastienbarbier:prerender && node scripts/generate-site-files.js --dist-redirects",

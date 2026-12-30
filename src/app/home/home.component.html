@@ -47,6 +47,20 @@
         <p class="more"><a routerLink="/resume">Full resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a></p>
       </div>
     </div>
+
+    <h2 class="photos-title">Photos</h2>
+    <div class="photos">
+      @for (pair of photos; track $index) {
+        <div>
+          @for (photo of pair; track photo.slug) {
+            <a [routerLink]="['/photos', photo.slug]" [style.--ratio]="photo.width / photo.height">
+              <app-photo-image [photo]="photo" sizes="(min-width: 600px) 38vw, 60vw" />
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <p class="more"><a routerLink="/photos">All photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a></p>
   </div>
   <route-footer></route-footer>
 </div>
