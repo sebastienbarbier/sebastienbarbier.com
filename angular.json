@@ -25,7 +25,9 @@
                   "**/*.full.jpg",
                   "**/*.full.jpeg",
                   "**/*.full.png",
-                  "**/shotsnapp-*.png"
+                  "**/shotsnapp-*.png",
+                  "posts/**",
+                  "images/posts/**"
                 ]
               },
               {

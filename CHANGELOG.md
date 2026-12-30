@@ -30,13 +30,14 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### 🚨 Changed
 
-- Rework the home page: a photo, a short introduction with the time in Zürich, then projects, experience and posts.
+- Rework the home page: a photo, a short introduction with the time in Zürich, then projects and experience.
 - Align the pages on eight columns, with the same maximum width. Pictures in articles now take all of it.
 - Add Shellui to the work experience on the résumé, and links to the website, paper and video of the 2009 augmented reality internship.
 
 ### 🗑 Removed
 
 - Remove the "We worked together" logos from the home and Projects pages.
+- Hide the posts until the first article is ready.
 
 ## [2.8.0] - 2026-12-14
 

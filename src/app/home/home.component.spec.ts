@@ -27,7 +27,7 @@ describe('HomeComponent', () => {
   });
 
   it('leads to the main pages', () => {
-    for (const page of ['projects', 'projects/shellui', 'projects/seven23', 'resume', 'posts', 'contact']) {
+    for (const page of ['projects', 'projects/shellui', 'projects/seven23', 'resume', 'contact']) {
       expect(fixture.nativeElement.querySelector(`a[href="/${page}"]`)).withContext(page).not.toBeNull();
     }
   });
