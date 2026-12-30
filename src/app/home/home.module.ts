@@ -1,7 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { ClockComponent } from './clock.component';
 import { HomeComponent } from './home.component';
 import { HomeRoutingModule } from './home-routing.module';
 import { SharedModule } from '../shared/shared.module';
@@ -11,7 +10,6 @@ import { SharedModule } from '../shared/shared.module';
     HomeComponent,
   ],
   imports: [
-    ClockComponent,
     CommonModule,
     HomeRoutingModule,
     SharedModule,

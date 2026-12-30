@@ -22,6 +22,7 @@ const shelluiTransition = trigger('shelluiTransition', [
 @Component({
   selector: 'app-shellui',
   templateUrl: './shellui.component.html',
+  styleUrls: ['./shellui.component.scss'],
   animations: [ shelluiTransition ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false

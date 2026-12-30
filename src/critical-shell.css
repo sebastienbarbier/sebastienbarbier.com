@@ -1,6 +1,6 @@
 /**
- * Above-the-fold shell + home columns, typography and colors.
- * Inlined in index.html — keep in sync when changing _tokens.scss, _baseline.scss, _columns.scss, or theme.scss.
+ * Above-the-fold shell + home hero typography/colors.
+ * Inlined in index.html — keep in sync when changing _tokens.scss, _baseline.scss, or theme.scss.
  */
 :root {
   color-scheme: light;
@@ -8,9 +8,17 @@
   --sys-color-on-background: #202124;
   --sys-color-surface: #f2edea;
   --sys-color-on-surface: #202124;
-  --sys-color-secondary: #906200;
+  --sys-color-primary: #1f1d1d;
+  --sys-color-on-primary: #e8eaed;
+  --sys-color-secondary: #a37200;
   --sys-color-on-secondary: #fff9eb;
+  --sys-color-secondary-variant: #dbb778;
+  --sys-color-on-secondary-variant: #202124;
   --sys-color-shadow: #16161d;
+  --sys-color-muted: #625e5a;
+  --sys-color-line: #1f1d1d;
+  --sys-color-line-soft: #bbb;
+  --comp-logo-color: #16161d;
   --sys-typeface-serif-variable: "Source Serif Variable", "Source Serif", Arial, serif;
   --sys-typeface-sans-variable: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
   --sys-typeface-serif: "Source Serif", Arial, serif;
@@ -19,7 +27,6 @@
   --comp-title-font-family: "Source Serif Variable", "Source Serif", Arial, serif;
   --comp-title-headline-color: #202124;
   --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
-  --sys-color-muted: #625e5a;
 }
 
 @media not print {
@@ -29,10 +36,15 @@
     --sys-color-on-background: #e4e3e6;
     --sys-color-surface: #1f1f28;
     --sys-color-on-surface: #e4e3e6;
+    --sys-color-primary: #0e0e13;
+    --sys-color-on-primary: #e4e3e6;
     --sys-color-secondary: #dbb778;
     --sys-color-on-secondary: #16161d;
     --sys-color-shadow: #000;
     --sys-color-muted: #a2a0a8;
+    --sys-color-line: #e4e3e6;
+    --sys-color-line-soft: #45454f;
+    --comp-logo-color: #f0eff2;
     --comp-title-color: #f0eff2;
     --comp-title-headline-color: #f0eff2;
   }
@@ -126,77 +138,55 @@ h2 {
   flex-direction: column;
 }
 
+.wrapper > .container {
+  flex: 1 1 auto;
+}
+
 .wrapper route-footer {
   margin-top: auto;
   flex-shrink: 0;
 }
 
-.wrapper.pt {
-  padding-top: 130px;
+.wrapper .container {
+  max-width: 1200px;
+  margin: auto;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
 }
 
-.wrapper .row {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  column-gap: 24px;
-  align-items: start;
-  padding: 0 max(50px, calc((100vw - 1430px) / 2));
-  margin-bottom: 6.5rem;
-}
-
-.wrapper .row > h2 {
-  grid-column: span 2;
-  margin: 0;
-  padding: 0;
-  font-family: inherit;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.wrapper .row > .content {
-  grid-column: 3 / span 4;
-}
-
-.wrapper .row > .content h1 {
-  margin: 0 0 1rem;
-  padding: 0;
-  font-size: 2rem;
-}
-
-.wrapper .row > .content > :first-child {
-  margin-top: 0;
-}
-
-@media (max-width: 1200px) {
-  .wrapper .row {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+@media (min-width: 900px) {
+  .wrapper .container {
+    padding-left: 80px;
+    padding-right: 80px;
   }
 }
 
 @media (max-width: 899px) {
-  .wrapper .row {
-    padding-inline: 18px;
-    margin-bottom: 5rem;
+  .wrapper .container {
+    padding-left: 50px;
+    padding-right: 50px;
   }
 }
 
 @media (max-width: 599px) {
-  .wrapper .row {
-    display: block;
-    margin-bottom: 4rem;
-  }
-
-  .wrapper .row > h2 {
-    margin-bottom: 1rem;
+  .wrapper .container {
+    padding-left: 20px;
+    padding-right: 20px;
   }
 }
 
-.visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+a.btn {
+  display: flex;
+  justify-content: center;
+  color: var(--sys-color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  padding: 16px 40px;
+}
+
+a.btn.small {
+  letter-spacing: 1px;
+  font-size: 0.7em;
+  padding: 4px 10px;
+  font-weight: 600;
 }

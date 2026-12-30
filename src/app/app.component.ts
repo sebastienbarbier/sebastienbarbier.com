@@ -2,6 +2,7 @@ import {
   Component,
   OnInit,
   Inject,
+  inject,
   Renderer2,
   ElementRef,
   PLATFORM_ID,
@@ -10,9 +11,14 @@ import {
 } from "@angular/core";
 import {
   Router,
+  NavigationStart,
   NavigationEnd,
+  RouteConfigLoadStart,
+  RouteConfigLoadEnd,
   RouterOutlet,
 } from "@angular/router";
+import { PostHeader } from "./posts/post-header";
+import { ThemeService } from "./shared/theme.service";
 import { routerTransition } from "./router.animations";
 
 import { isPlatformBrowser, DOCUMENT } from "@angular/common";
@@ -29,12 +35,18 @@ import { Title, Meta } from "@angular/platform-browser";
 export class AppComponent implements OnInit {
   /**
    * AppComponent define the general layout common to all pages.
-   * Header and footer are part of each page.
+   * It include header, navigation, and footer.
    * It also include some logic regarding Angular for smooth transitions between pages.
    **/
 
+  readonly postHeader = inject(PostHeader);
+  readonly themes = inject(ThemeService);
+  navigationMenuStatus: Boolean;
   path: string;
   headerState: string;
+  hideMenuAnimation: Boolean;
+  // Boolean to toggle the logo opacity effect
+  contentIsScrolledTop: Boolean;
 
   // Skip enter animations on first paint / hydration so prerendered HTML does not flash.
   @HostBinding("@.disabled")
@@ -52,20 +64,79 @@ export class AppComponent implements OnInit {
     @Inject(PLATFORM_ID) private platformId: Object,
     @Inject(DOCUMENT) private _document: Document,
   ) {
+    this.navigationMenuStatus = false;
+    this.hideMenuAnimation = true;
+    this.contentIsScrolledTop = false;
+
     this.path = "";
     this.headerState = "";
   }
 
+  closeNavigation() {
+    this.navigationMenuStatus = false;
+  }
+
   ngOnInit() {
     this.router.events.subscribe((event) => {
+      // Main instanceof event:
+      // NavigationStart, NavigationEnd, NavigationCancel, NavigationError, RoutesRecognized
+      if (event instanceof NavigationStart) {
+        // On page change, we close navigation menu
+        if (this.navigationMenuStatus === true) {
+          this.navigationMenuStatus = !this.navigationMenuStatus;
+        }
+      }
+      // Start loading animation on menu icon
+      if (event instanceof RouteConfigLoadStart && !this.hideMenuAnimation) {
+        this._document
+          .getElementById("navigation__button")
+          ?.classList.add("isLoading");
+      }
+      // Stop loading animation on menu icon
+      if (event instanceof RouteConfigLoadEnd && !this.hideMenuAnimation) {
+        this._document
+          .getElementById("navigation__button")
+          ?.classList.remove("isLoading");
+      }
       if (event instanceof NavigationEnd) {
         this.path = event.url;
         // We enable overflow on body if fullscreen action had disabled it
         this._document.body.style.overflow = "auto";
 
-        // Re-enable route/page animations after the first paint.
-        if (isPlatformBrowser(this.platformId)) {
-          this.animationsDisabled = false;
+        if (this.hideMenuAnimation) {
+          this.hideMenuAnimation = false;
+          // Re-enable route/page animations after the first paint.
+          if (isPlatformBrowser(this.platformId)) {
+            this.animationsDisabled = false;
+          }
+        }
+
+        /**
+         * Handle header animation on scroll to avoid overlapping content together
+         *
+         **/
+        const SCROLL_PX_TRIGGER_HEADER_ANIMATION = 40;
+        if (/^\/posts(?:[/?#]|$)/.test(event.urlAfterRedirects)) {
+          return;
+        }
+        const wrappers = this._document.getElementsByClassName("wrapper");
+        if (wrappers.length != 0) {
+          const element = wrappers[wrappers.length - 1];
+
+          if (element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION) {
+            setTimeout(() => {
+              this.contentIsScrolledTop = true;
+            }, 400);
+          }
+
+          // Add listenner to hider with opacity te header logo
+          element.addEventListener("scroll", (event) => {
+            if (element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION) {
+              this.contentIsScrolledTop = true;
+            } else {
+              this.contentIsScrolledTop = false;
+            }
+          });
         }
       }
     });

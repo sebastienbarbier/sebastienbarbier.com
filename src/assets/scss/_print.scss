@@ -8,4 +8,14 @@
   .wrapper {
     position: relative !important;
   }
+
+  header a.logo {
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+
+  button.theme,
+  input#navigation + label {
+    display: none !important;
+  }
 }

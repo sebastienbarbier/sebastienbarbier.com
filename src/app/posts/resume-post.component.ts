@@ -5,6 +5,7 @@ import {
   DestroyRef,
   ElementRef,
   PLATFORM_ID,
+  OnDestroy,
   OnInit,
   effect,
   inject,
@@ -14,6 +15,7 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { marked } from 'marked';
+import { PostHeader, PostHeaderDirective } from './post-header';
 import { POST_MARKDOWN_LOADER, PostDocument, parsePostMarkdown } from './post-markdown';
 import { SharedModule } from '../shared/shared.module';
 
@@ -21,13 +23,14 @@ type TextColor = 'black' | 'white';
 
 @Component({
   selector: 'app-resume-post',
-  imports: [RouterLink, SharedModule],
+  imports: [RouterLink, SharedModule, PostHeaderDirective],
   templateUrl: './resume-post.component.html',
   styleUrl: './resume-post.component.scss',
 })
-export class ResumePostComponent implements OnInit {
+export class ResumePostComponent implements OnInit, OnDestroy {
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
+  private readonly postHeader = inject(PostHeader);
   private readonly destroyRef = inject(DestroyRef);
   private readonly markdownLoader = inject(POST_MARKDOWN_LOADER, { optional: true });
   private readonly coverImage = viewChild<ElementRef<HTMLImageElement>>('coverImage');
@@ -35,7 +38,6 @@ export class ResumePostComponent implements OnInit {
   readonly post = signal<PostDocument | null>(null);
   readonly content = signal('');
   readonly titleColor = signal<TextColor | null>(null);
-  readonly headerColor = signal<TextColor | null>(null);
 
   constructor() {
     effect(() => {
@@ -66,20 +68,24 @@ export class ResumePostComponent implements OnInit {
       });
   }
 
+  ngOnDestroy() {
+    this.postHeader.textColor.set(null);
+  }
+
   private setPost(source: string) {
     const post = parsePostMarkdown(source);
     this.post.set(post);
     this.content.set(marked.parse(post.body, { async: false }) as string);
     const coverColor = post.cover ? post.coverTextColor ?? null : null;
     this.titleColor.set(coverColor);
-    this.headerColor.set(coverColor);
+    this.postHeader.textColor.set(coverColor);
   }
 
   private readCoverColors(image: HTMLImageElement) {
     if (this.post()?.coverTextColor) return;
     const colors = detectCoverColors(image);
     if (!colors) return;
-    this.headerColor.set(colors.header);
+    this.postHeader.textColor.set(colors.header);
     this.titleColor.set(colors.title);
   }
 }

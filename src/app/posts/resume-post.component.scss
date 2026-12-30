@@ -1,3 +1,4 @@
+@use 'editorial';
 @use '../../assets/scss/variables' as *;
 
 .cover-frame {
@@ -32,12 +33,12 @@
 .cover-title {
   position: absolute;
   bottom: clamp(1.25rem, 4vw, 3rem);
-  left: $page-inset;
+  left: $header-inset-left;
   right: 50px;
-  max-width: 40rem;
+  max-width: var(--column-width);
 
   @include for-tablet-landscape-down {
-    left: $page-inset-compact;
+    left: $header-inset-left-compact;
     right: 20px;
   }
   z-index: 1;
@@ -47,62 +48,88 @@
   &.title-white { color: #fff; }
 }
 
-.row {
-  padding-top: 130px;
-
-  &.after-cover { padding-top: clamp(1.75rem, 4.5svh, 3rem); }
+article {
+  container-type: inline-size;
 }
 
-nav.row { padding-top: 0; }
+.reading-column {
+  width: min(46rem, 100% - var(--column-gutter));
+  margin-inline: auto;
+  padding: clamp(8rem, 16svh, 10rem) 0 clamp(4rem, 10vw, 8rem);
+}
+
+:host ::ng-deep article.has-cover .reading-column {
+  padding-top: clamp(1.75rem, 4.5svh, 3rem);
+}
 
 .byline {
   display: flex;
   flex-wrap: wrap;
-  column-gap: .75rem;
-  margin-bottom: 2rem;
+  gap: .15rem .75rem;
+  margin: .875rem 0 0;
+  font-size: .8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.post-intro.has-cover .byline { margin-top: 0; }
+.byline span:first-child { color: var(--sys-color-on-background); }
+
+@media (max-width: 26rem) {
+  .byline span:first-child { flex-basis: 100%; }
 }
 
 .article-copy {
+  margin-top: clamp(2rem, 5vw, 3.25rem);
+  font-size: 1rem;
+  line-height: 1.6;
   text-wrap: pretty;
 
-  ::ng-deep {
-    > :first-child { margin-top: 0; }
-    > :last-child { margin-bottom: 0; }
+  ::ng-deep p { margin: 0 0 1em; }
 
-    p { margin: 0 0 1em; }
-
-    figure,
-    p:has(> img:only-child) {
-      margin-block: 2.5rem;
-      @include wide;
-    }
-
-    img {
-      display: block;
-      box-sizing: border-box;
-      width: 100%;
-      height: auto;
-      border: 20px solid $color-surface;
-      background-color: $color-surface;
-    }
-
-    figcaption {
-      margin-top: .625rem;
-      @include wide-caption;
-      font-size: .8125rem;
-      color: var(--sys-color-muted);
-    }
+  ::ng-deep figure,
+  ::ng-deep p:has(> img:only-child) {
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(56rem, calc(100cqw - 2rem));
+    margin: 2rem 0;
   }
 
-  // Phones: a full-width band, with the picture as wide as the text.
+  ::ng-deep img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    border: 20px solid $color-surface;
+    background-color: $color-surface;
+  }
+
   @include for-phone-only {
     ::ng-deep figure,
     ::ng-deep p:has(> img:only-child) {
-      margin-inline: -$page-inset-compact;
-      padding: 20px $page-inset-compact;
+      box-sizing: border-box;
+      width: 100cqw;
+      padding: 20px calc(var(--column-gutter) / 2);
       background: $color-surface;
 
       img { border: 0; }
     }
+  }
+
+  ::ng-deep figcaption {
+    margin-top: .625rem;
+    font-size: .8125rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+}
+
+nav.end_page {
+  margin-top: 0;
+
+  @include for-phone-only {
+    a { padding-inline: 1rem; }
   }
 }

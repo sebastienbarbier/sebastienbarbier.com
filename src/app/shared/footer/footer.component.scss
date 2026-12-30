@@ -1,33 +1,83 @@
 @use '../../../assets/scss/_variables' as *;
 
-// One small line, not on the columns of the page
 footer {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .5rem 2rem;
-  padding: 0 $page-inset calc(2.5rem + env(safe-area-inset-bottom));
-  font-size: .8125rem;
-  color: var(--sys-color-muted);
+  width: 100%;
+  background: $color-primary;
+  color: $color-on-primary;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+  padding-bottom: env(safe-area-inset-bottom);
 
-  @include for-tablet-landscape-down {
-    padding-inline: $page-inset-compact;
+  .getintouch {
+    padding-top: 6rem;
+    padding-bottom: 6rem;
+
+    @include for-tablet-landscape-down {
+      text-align: center;
+    }
+
+    h2 {
+      color: $color-on-primary;
+      font-weight: 400;
+      font-size: 0.9em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    a {
+      color: $color-on-primary;
+      @include serif;
+      & {
+        font-size: 2.8em;
+      }
+
+      @include for-tablet-landscape-down {
+        text-align: center;
+        font-size: 1.5em;
+      }
+    }
+
+    ul {
+      display: flex;
+      flex-direction: row;
+      padding: 0;
+
+
+      @include for-tablet-landscape-down {
+        justify-content: center;
+      }
+
+      li {
+        margin: 0;
+
+        padding-right: 24px;
+        &:last-child{
+          padding-right: 0px;
+        }
+        list-style: none;
+        a {
+          text-transform: uppercase;
+          color: $color-secondary-variant;
+          font-size: 0.8em;
+          font-weight: 500;
+          @include sansserif;
+        }
+      }
+    }
   }
-}
 
-p { margin: 0; }
+  .links {
+    padding-top: 1em;
+    padding-bottom: 10px;
+    font-size: 0.8em;
+    text-align: right;
 
-ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
+    @include for-tablet-landscape-down {
+      text-align: center;
+    }
 
-a {
-  color: inherit;
-
-  &:hover { color: $color-on-background; }
+    p a {
+      color: $color-on-primary;
+    }
+  }
 }

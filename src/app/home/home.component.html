@@ -1,78 +1,22 @@
-<div class="wrapper pt">
-  <route-header></route-header>
-  <h1 class="visually-hidden">Sébastien Barbier, staff software engineer in Zürich</h1>
-
-  <section class="row" aria-labelledby="about">
-    <h2 id="about">About</h2>
-    <div class="content">
-      <p>I’m a staff software engineer with more than sixteen years of experience taking products from first idea to production. I led the frontend of an agentic AI platform at Unique AG, and co-designed the way partners extend SAP Field Service Management.</p>
-      <p>I’m now building <a routerLink="/projects/shellui">Shellui</a>, an open-source platform that brings independently built web apps together.</p>
-      <p>I’m based in Zürich<app-clock></app-clock>.</p>
-    </div>
-  </section>
-
-  <section class="row" aria-labelledby="projects">
-    <h2 id="projects">Projects</h2>
-    <div class="content">
-      <div class="thumbnails">
-        @for (project of projects; track project.slug) {
-          <a [routerLink]="'/projects/' + project.slug" [attr.aria-label]="project.name"><app-project-thumbnail [slug]="project.slug"></app-project-thumbnail></a>
-        }
-      </div>
-      <ul class="entries projects">
-        @for (project of projects; track project.slug) {
-          <li>
-            <p><a [routerLink]="'/projects/' + project.slug"><strong>{{ project.name }}</strong></a> {{ project.summary }}</p>
-          </li>
-        }
+<div class="wrapper">
+  <div class="container">
+    <header id="home">
+      <h1>Hi, I’m Sébastien,<br/>I am a full-stack developer with over sixteen years of work experience.</h1>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/sebbarbier/" role="button"><img class="black-icon" src="/assets/images/logos/linkedin_logo_gold.svg" alt="Linkedin logo" /></a><li>
+        <li><a href="https://github.com/sebastienbarbier/" role="button"><img class="black-icon" src="/assets/images/logos/github_logo_gold.svg" alt="Github logo" /></a><li>
+        <li><a href="https://x.com/SebBarbier" role="button"><img class="black-icon" src="/assets/images/logos/x_logo.png" alt="x.com logo" /></a><li>
+        <li><a href="https://instagram.com/sebastienbarbier/" role="button"><img class="black-icon" src="/assets/images/logos/instagram_logo_gold.svg" alt="Instagram logo" /></a><li>
+        <li><a routerLink="/contact" role="button" class="btn small">Contact me</a><li>
       </ul>
-      <p class="more"><a routerLink="/projects">All projects →</a></p>
-    </div>
-  </section>
+    </header>
 
-  <section class="row" aria-labelledby="experience">
-    <h2 id="experience">Experience</h2>
-    <div class="content">
-      <ul class="entries">
-        @for (job of experience; track job.name) {
-          <li>
-            <span class="label">{{ job.date }}</span>
-            <p><strong>{{ job.name }}</strong> {{ job.summary }}</p>
-          </li>
-        }
-      </ul>
-      <p class="more"><a routerLink="/resume">Full resume →</a></p>
-    </div>
-  </section>
+    <h2>Projects</h2>
 
-  <section class="row" aria-labelledby="posts">
-    <h2 id="posts">Posts</h2>
-    <div class="content">
-      <ul class="entries">
-        @for (post of posts; track post.slug) {
-          <li>
-            <span class="label"><time [attr.datetime]="post.date">{{ post.dateLabel }}</time></span>
-            <p><a [routerLink]="'/posts/' + post.slug"><strong>{{ post.title }}</strong></a> {{ post.summary }} @if (post.draft) {<span class="label">Draft</span>}</p>
-          </li>
-        }
-      </ul>
-      <p class="more"><a routerLink="/posts">All posts →</a></p>
-    </div>
-  </section>
+    <app-projects></app-projects>
 
-  <section class="row" aria-labelledby="contact">
-    <h2 id="contact">Contact</h2>
-    <div class="content">
-      <ul class="entries contact">
-        @for (contact of contacts; track contact.label) {
-          <li>
-            <span class="label">{{ contact.label }}</span>
-            <a [href]="contact.url">{{ contact.name }}</a>
-          </li>
-        }
-      </ul>
-    </div>
-  </section>
-
+    <a routerLink="/projects" role="button" class="btn centered mt mb">See more projects</a>
+  </div>
+  <app-logos></app-logos>
   <route-footer></route-footer>
 </div>

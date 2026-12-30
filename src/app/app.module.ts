@@ -8,6 +8,7 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { RouterModule } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { FormsModule } from '@angular/forms';
 
 import { AppComponent } from './app.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
@@ -55,6 +56,7 @@ if (environment.production) {
     CommonModule,
     HttpClientModule,
     BrowserAnimationsModule,
+    FormsModule,
     RouterModule.forRoot(appRoutes, { onSameUrlNavigation: 'ignore' }),
     SharedModule.forRoot(),
   ],

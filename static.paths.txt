@@ -1,8 +1,12 @@
 /404
+/contact
 /legal
 /posts
 /posts/building-my-resume
 /projects
+/projects/chefclub
+/projects/fromedwin
+/projects/mozilla
 /projects/seven23
 /projects/shellui
 /resources

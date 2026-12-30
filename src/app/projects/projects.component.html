@@ -1,17 +1,9 @@
 <div class="wrapper pt">
-  <route-header></route-header>
-  <div class="row">
-    <div class="content">
-      <h1>Projects</h1>
-      <p>The open-source projects I currently work on.</p>
+  <div class="container pb">
+    <h1 class="center"><span>On the side</span>Projects</h1>
 
-      @for (project of projects; track project.slug) {
-        <h2><a [routerLink]="'/projects/' + project.slug">{{ project.name }}</a></h2>
-        <p class="meta">{{ project.date }}</p>
-        <a [routerLink]="'/projects/' + project.slug" [attr.aria-label]="project.name"><app-project-thumbnail [slug]="project.slug"></app-project-thumbnail></a>
-        <p>{{ project.summary }} <a class="more-about" [routerLink]="'/projects/' + project.slug" [attr.aria-label]="'More about ' + project.name">Read more →</a></p>
-      }
-    </div>
+    <app-projects quinconce></app-projects>
   </div>
+  <app-logos></app-logos>
   <route-footer></route-footer>
 </div>

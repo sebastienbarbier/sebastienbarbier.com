@@ -8,27 +8,34 @@ $color-on-background: var(--sys-color-on-background);
 // Darker Brown
 $color-surface: var(--sys-color-surface);
 $color-on-surface: var(--sys-color-on-surface);
+// Dark brown
+$color-primary: var(--sys-color-primary);
+$color-on-primary: var(--sys-color-on-primary);
 // Gold
 $color-secondary: var(--sys-color-secondary);
 $color-on-secondary: var(--sys-color-on-secondary);
 
+$color-secondary-variant: var(--sys-color-secondary-variant);
+$color-on-secondary-variant: var(--sys-color-on-secondary-variant);
 
 $color-shadow: var(--sys-color-shadow);
+$color-line: var(--sys-color-line);
 
 // General variables
 $font_size: 16px;
 
-// Screen Size
-$columns_width: 1430px;
+// Left inset shared by the wordmark and post cover titles.
+$header-inset-left: 50px;
+$header-inset-left-compact: 18px;
 
-// Side margins shared by the wordmark, the columns, the footer and the post cover
-// titles, so they all start on the same line.
-$page-inset: max(50px, calc((100vw - #{$columns_width}) / 2));
-$page-inset-compact: 18px;
-$column-gap: 24px;
+// Screen Size
+$container_width: 1200px;
 
 // z-index
 $zindex_wrapper: 1;
+$zindex_header: 10;
+$zindex_modal: 500;
+$zindex_navigation: 100;
 
 // Mixins used in the project
 @mixin sansserif {
@@ -79,35 +86,7 @@ $zindex_wrapper: 1;
   @media (min-width: 1800px) { @content; }
 }
 
-// An element of the text (four columns) that takes six. One column and its gap are a
-// quarter of the text width. See _columns.scss.
-@mixin wide {
-  margin-inline: calc((100% + #{$column-gap}) / -4);
-
-  // The text ends on the last column: both columns are on the left
-  @include for-desktop-down {
-    margin-inline: calc((100% + #{$column-gap}) / -2) 0;
-  }
-
-  @include for-phone-only {
-    margin-inline: 0;
-  }
-}
-
-// Its caption stays under the text.
-@mixin wide-caption {
-  margin-inline: calc((100% + #{$column-gap}) / 6);
-
-  @include for-desktop-down {
-    margin-inline: calc((100% + #{$column-gap}) / 3) 0;
-  }
-
-  @include for-phone-only {
-    margin-inline: 0;
-  }
-}
-
-// Device shells (Seven23), matching the browser chrome
+// Light device shells (Seven23), matching the browser chrome beige
 @mixin device-shell {
   position: relative;
   box-sizing: border-box;

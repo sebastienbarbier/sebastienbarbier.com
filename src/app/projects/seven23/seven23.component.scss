@@ -1,3 +1,4 @@
+@use '../projects.include.component' as *;
 @use '../../../assets/scss/_variables' as *;
 
 span.censored {
@@ -29,9 +30,10 @@ span.censored {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: $column-gap 0;
-  margin-top: 2rem;
+  justify-content: space-around;
+  gap: 48px 0;
+  width: 100%;
+  margin-top: 40px;
 }
 
 .device {
@@ -78,12 +80,11 @@ span.censored {
   }
 
   @include for-phone-only {
+    &.tablet {
+      width: 100%;
+    }
     &.phone {
-      padding: 3px;
-      border-radius: 14px;
-
-      picture,
-      img { border-radius: 11px; }
+      width: 52%;
     }
   }
 }
