@@ -33,7 +33,8 @@ footer {
 
       @include for-tablet-landscape-down {
         text-align: center;
-        font-size: 1.5em;
+        // Narrower on the smallest phones, to keep the address on the screen
+        font-size: min(1.5em, 6.2vw);
       }
     }
 

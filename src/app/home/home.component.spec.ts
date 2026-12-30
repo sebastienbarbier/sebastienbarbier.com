@@ -25,4 +25,10 @@ describe('HomeComponent', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
   });
+
+  it('leads to the main pages', () => {
+    for (const page of ['projects', 'projects/shellui', 'projects/seven23', 'resume', 'posts', 'contact']) {
+      expect(fixture.nativeElement.querySelector(`a[href="/${page}"]`)).withContext(page).not.toBeNull();
+    }
+  });
 });

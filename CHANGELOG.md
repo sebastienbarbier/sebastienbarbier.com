@@ -27,6 +27,14 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
 
+### 🚨 Changed
+
+- Rework the home page: a short introduction with the time in Zürich, then projects, experience and posts.
+
+### 🗑 Removed
+
+- Remove the "We worked together" logos from the home and Projects pages.
+
 ## [2.8.0] - 2026-12-14
 
 ### 🛠 Improvements

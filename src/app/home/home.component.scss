@@ -1,79 +1,99 @@
 @use '../../assets/scss/_variables' as *;
 
 header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-
-  // Keep a definite viewport height. max-height: -webkit-fill-available
-  // collapses to 0 in Safari because this block's parent height depends on it.
-  height: 100vh;
-  height: 100dvh;
-
-  @include for-tablet-landscape-down {
-    justify-content: flex-end;
-  }
+  padding-top: clamp(1rem, 6vh, 4rem);
+  margin-bottom: 6rem;
 
   h1 {
-    padding-bottom: 0;
-
-    @include for-desktop-down {
-      font-size: 3.5em;
-    }
-
-    @include for-tablet-landscape-down {
-      font-size: 2.8em;
-    }
-
-    @include for-phone-only {
-      font-size: 2.2em;
-    }
+    max-width: 14em;
+    margin: 0 0 .6em;
+    text-wrap: balance;
   }
 
-  ul {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 0;
+  p {
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
 
-    &:before {
-      content:  '';
-      width: 30px;
-      border-top: solid 1px $color-line;
-      margin-right: 10px;
-    }
+  @include for-phone-only {
+    padding-top: 0;
+    margin-bottom: 4rem;
 
-    @include for-tablet-landscape-up {
-      justify-content: flex-start;
-
-      &:before {
-        content:  '';
-        width: 200px;
-        border-top: solid 1px $color-line;
-        margin-right: 20px;
-      }
-    }
-
-    @include for-tablet-landscape-down {
-      padding-bottom: 40px;
-    }
-
-    @include for-phone-only {
-      padding-bottom: 10px;
-    }
-
-    li {
-      list-style: none;
-      padding: 2px 4px;
-      img {
-        height: 1.6em;
-        opacity: 0.7;
-        transition: opacity ease 0.2s;
-        &:hover {
-          opacity: 1;
-        }
-      }
-    }
+    h1 { font-size: 2.4em; }
   }
 }
 
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 { margin: 0; }
+
+// The title under the first project, the list under the second one
+.split {
+  margin-top: 6rem;
+
+  @include for-tablet-landscape-up {
+    display: grid;
+    grid-template-columns: 45% 45%;
+    justify-content: space-between;
+    align-items: first baseline;
+  }
+
+  @include for-tablet-landscape-down {
+    margin-top: 4rem;
+
+    > h2 { margin-bottom: 1.5rem; }
+  }
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+    align-items: baseline;
+
+    & + li { margin-top: 2rem; }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+
+    a { color: inherit !important; }
+    a:hover { color: $color-secondary !important; }
+  }
+
+  .date {
+    color: var(--sys-color-muted);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: .25rem 0 0;
+    text-wrap: pretty;
+  }
+}
+
+.more {
+  margin: 2rem 0 0;
+
+  // The projects already leave space below them
+  &.projects { margin-top: 0; }
+
+  a:not(:focus-visible) { text-decoration-line: none !important; }
+}
+
+.container.pb { padding-bottom: 7rem !important; }

@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 
 import { FooterComponent } from './footer/footer.component';
-import { LogosComponent } from './logos/logos.component';
 import { ProjectsComponent } from './projects/projects.component';
 
 export const providers = [
@@ -13,7 +12,6 @@ export const providers = [
 @NgModule({
   declarations: [
     FooterComponent,
-    LogosComponent,
     ProjectsComponent,
   ],
   imports: [
@@ -22,7 +20,6 @@ export const providers = [
   ],
   exports: [
     FooterComponent,
-    LogosComponent,
     ProjectsComponent,
   ]
 })

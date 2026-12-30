@@ -138,6 +138,10 @@ h2 {
   flex-direction: column;
 }
 
+.wrapper.pt {
+  padding-top: 130px;
+}
+
 .wrapper > .container {
   flex: 1 1 auto;
 }
