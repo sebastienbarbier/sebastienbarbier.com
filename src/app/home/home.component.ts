@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, signal } from '@angular/core';
 
 @Component({
   selector: 'app-home',
@@ -7,7 +7,51 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: false
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
+  // The photo hides an older one, shown after a second. As a clue, the cursor glitches
+  // just before: a new one every 100ms.
+  readonly kid = signal(false);
+  readonly cursor = signal('');
+  private readonly glitch = ['wait', 'crosshair', 'not-allowed', 'text', 'help', 'move'];
+  private timers: ReturnType<typeof setTimeout>[] = [];
+
+  onPhotoEnter(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
+    this.resetPhoto();
+    this.timers = [
+      ...this.glitch.map((cursor, i) => setTimeout(() => this.cursor.set(cursor), 400 + i * 100)),
+      setTimeout(() => this.showKid(), 1000),
+    ];
+  }
+
+  onPhotoLeave(event: PointerEvent) {
+    if (event.pointerType !== 'touch') this.resetPhoto();
+  }
+
+  // Touch screens have no hover: a tap shows the older photo, another one hides it
+  onPhotoTap(event: PointerEvent) {
+    if (event.pointerType !== 'touch') return;
+    const shown = this.kid();
+    this.resetPhoto();
+    if (!shown) this.timers = [setTimeout(() => this.showKid(), 1000)];
+  }
+
+  ngOnDestroy() {
+    this.resetPhoto();
+  }
+
+  private showKid() {
+    this.cursor.set('');
+    this.kid.set(true);
+  }
+
+  private resetPhoto() {
+    this.timers.forEach(clearTimeout);
+    this.timers = [];
+    this.cursor.set('');
+    this.kid.set(false);
+  }
+
   // A short selection. The resume page has every position.
   readonly experience = [
     {

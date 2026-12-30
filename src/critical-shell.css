@@ -153,6 +153,7 @@ h2 {
 
 .wrapper .container {
   max-width: 1200px;
+  /* The full width from the start, not the width of the content loaded so far */
   margin: auto;
   padding-right: env(safe-area-inset-right);
   padding-left: env(safe-area-inset-left);
@@ -160,6 +161,7 @@ h2 {
 
 @media (min-width: 900px) {
   .wrapper .container {
+    width: calc(100% - 160px);
     padding-left: 80px;
     padding-right: 80px;
   }
@@ -167,6 +169,7 @@ h2 {
 
 @media (max-width: 899px) {
   .wrapper .container {
+    width: calc(100% - 100px);
     padding-left: 50px;
     padding-right: 50px;
   }
@@ -174,6 +177,7 @@ h2 {
 
 @media (max-width: 599px) {
   .wrapper .container {
+    width: calc(100% - 40px);
     padding-left: 20px;
     padding-right: 20px;
   }

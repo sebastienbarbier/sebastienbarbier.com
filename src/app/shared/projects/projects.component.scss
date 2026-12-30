@@ -259,6 +259,36 @@ ul.projects.detailed {
       .thumbnail.devices .phone { width: 19%; max-width: none; }
     }
 
-    .text a + a { margin-top: .5rem; }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      margin-top: 1.75rem;
+    }
+
+    .more { @include soft-button; }
+
+    // The way out of the site: quiet, with an arrow pointing outside
+    .website {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      color: var(--sys-color-muted) !important;
+      font-size: .9rem;
+
+      &:hover,
+      &:focus-visible { color: $color-on-background !important; }
+
+      svg {
+        width: 13px;
+        height: 13px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    }
   }
 }

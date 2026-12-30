@@ -21,9 +21,13 @@
         <li>React</li>
         <li>Django</li>
       </ul>
-      <a routerLink="/projects/shellui" role="button">More about it</a>
       @if (detailed) {
-        <a href="https://shellui.com">shellui.com</a>
+        <div class="links">
+          <a class="more" routerLink="/projects/shellui">More about Shellui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+          <a class="website" href="https://shellui.com">shellui.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        </div>
+      } @else {
+        <a routerLink="/projects/shellui" role="button">More about it</a>
       }
     </div>
   </li>
@@ -52,9 +56,13 @@
         <li>Django REST Framework</li>
         <li>Docker</li>
       </ul>
-      <a routerLink="/projects/seven23" role="button">More about it</a>
       @if (detailed) {
-        <a href="https://seven23.io">seven23.io</a>
+        <div class="links">
+          <a class="more" routerLink="/projects/seven23">More about Seven23 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+          <a class="website" href="https://seven23.io">seven23.io <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        </div>
+      } @else {
+        <a routerLink="/projects/seven23" role="button">More about it</a>
       }
     </div>
   </li>

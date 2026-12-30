@@ -16,6 +16,8 @@ img {
     & {
       row-gap: 10px;
       align-items: center;
+      // Rows would otherwise spread over the window while the page loads
+      align-content: start;
     }
 
     h1 {

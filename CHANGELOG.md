@@ -27,6 +27,11 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
 - Give each new selection of text the next of three colors, starting with gold.
+- Add a surprise on the home page photo.
+
+### 🛠 Improvements
+
+- Show a blurry inline SVG while photos and screenshots load, and keep the exact space of every image and logo so that pages do not move.
 
 ### 🚨 Changed
 

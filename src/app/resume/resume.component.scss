@@ -113,12 +113,12 @@ ul.experiences {
         justify-content: start;
       }
       img {
-        max-width: $asideWidth;
-        max-height: 3em;
+        // The proportions come from _placeholders.scss, known before the logo arrives
+        width: min(#{$asideWidth}, 3em * var(--ratio));
+        height: auto;
         filter: var(--comp-logo-filter);
         @include for-phone-only {
-          max-width: $asideWidth * 2;
-          max-height: auto;
+          width: min(#{$asideWidth * 2}, 3em * var(--ratio));
         }
       }
     }

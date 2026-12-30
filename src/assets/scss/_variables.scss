@@ -96,6 +96,48 @@ $zindex_navigation: 100;
   @media (min-width: 1800px) { @content; }
 }
 
+// Discreet button with a small arrow, in the soft background of the pictures and tags
+@mixin soft-button {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .55rem 1.1rem;
+  background: $color-surface;
+  border-radius: 3px;
+  color: $color-on-surface !important;
+  font-size: .9rem;
+  text-decoration-line: none !important;
+  transition: background-color .2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: color-mix(in srgb, #{$color-surface}, #{$color-line} 7%);
+
+    svg { transform: translateX(3px); }
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-line;
+    outline-offset: 3px;
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    opacity: .6;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, svg { transition: none; }
+  }
+}
+
 // Light device shells (Seven23), matching the browser chrome beige
 @mixin device-shell {
   position: relative;
