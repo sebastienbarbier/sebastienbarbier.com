@@ -145,11 +145,22 @@ button.theme {
   background: none;
   color: $color-line;
   cursor: pointer;
-  transition: opacity .2s ease;
+  transition: opacity .3s ease;
   -webkit-tap-highlight-color: transparent;
 
   &:hover,
   &:focus-visible { opacity: .6; }
+
+  // Leaves with the logo on scroll, so it never covers the text. The open menu shows it.
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s .3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &.hidden { transition: none; }
+  }
 
   // Over the open menu, dark in both themes
   &.open { color: $menu-open-color !important; }
