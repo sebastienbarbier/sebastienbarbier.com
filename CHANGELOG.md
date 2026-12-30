@@ -30,6 +30,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### 🚨 Changed
 
 - Rework the home page: a photo, a short introduction with the time in Zürich, then projects, experience and posts.
+- Add Shellui to the work experience on the résumé.
 
 ### 🗑 Removed
 

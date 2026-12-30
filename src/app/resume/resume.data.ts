@@ -1,6 +1,27 @@
 export default {
   experiences: [
     {
+      name: "Shellui",
+      company: "Shellui",
+      url: "shellui.com",
+      location: "Zürich, Switzerland",
+      type: "Self-directed",
+      logo: "/assets/images/shellui/shellui_mark.svg",
+      positions: [
+        {
+          title: "Solo Maker",
+          date: {
+            start: new Date("January 01, 2026"),
+            end: null,
+          },
+          description: `- Design and build Shellui, an open-source platform that brings independently built web apps together, with shared navigation, themes, settings, and sign-in.
+- Develop the shell, CLI, and SDK in TypeScript and React, with support for Tauri desktop builds.
+- Build the self-hosted services for identity and storage (Python, Django), email, and preview deployments.
+- Give AI agents access to these services through MCP.`,
+        },
+      ],
+    },
+    {
       name: "Unique AG",
       company: "sebastienbarbier",
       location: "Zürich, Switzerland / Remote",
