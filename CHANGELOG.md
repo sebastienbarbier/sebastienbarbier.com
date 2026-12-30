@@ -26,10 +26,12 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### ✨ Feature
 
 - Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
+- Give each new selection of text the next of three colors, starting with gold.
 
 ### 🚨 Changed
 
 - Rework the home page: a photo, a short introduction with the time in Zürich, then projects, experience and posts.
+- Align the pages on eight columns, with the same maximum width. Pictures in articles now take all of it.
 - Add Shellui to the work experience on the résumé, and links to the website, paper and video of the 2009 augmented reality internship.
 
 ### 🗑 Removed

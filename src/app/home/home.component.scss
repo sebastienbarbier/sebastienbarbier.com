@@ -6,12 +6,16 @@ header {
 
   // The photo comes first on phones, and on the right of the text otherwise
   @include for-tablet-portrait-up {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 31%;
-    column-gap: 2.5rem;
-    align-items: start;
+    @include columns;
+    & { align-items: start; }
 
-    picture { order: 1; }
+    // Three columns looked too big and two too small: in between, along the right edge
+    picture {
+      grid-area: 1 / 6 / auto / span 3;
+      width: 80%;
+      justify-self: end;
+    }
+    > div { grid-area: 1 / 1 / auto / span 5; }
   }
 
   img {
@@ -20,7 +24,7 @@ header {
     height: auto;
     // In line with the top of the capital letters
     margin-top: 1.1rem;
-    border-radius: 3px;
+    border-radius: 8px;
 
     @include for-phone-only {
       width: 128px;
@@ -32,6 +36,9 @@ header {
     max-width: 14em;
     margin: 0 0 .6em;
     text-wrap: balance;
+
+    // Three lines beside the photo on laptops too
+    @include for-tablet-landscape-up { font-size: min(4.2em, 4.85vw); }
   }
 
   p {
@@ -58,15 +65,16 @@ header {
 
 h2 { margin: 0; }
 
-// One third for the title, two thirds for the list
+// Three columns for the title, five for the list
 .split {
   margin-top: 6rem;
 
   @include for-tablet-landscape-up {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-    column-gap: 2.5rem;
-    align-items: first baseline;
+    @include columns;
+    & { align-items: first baseline; }
+
+    > h2 { grid-column: span 3; }
+    > div { grid-column: span 5; }
   }
 
   @include for-tablet-landscape-down {

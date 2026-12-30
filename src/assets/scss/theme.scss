@@ -196,7 +196,7 @@ a {
     }
 
     &.centered {
-      max-width: 700px;
+      max-width: $reading-width;
       margin: auto;
     }
 
@@ -245,16 +245,13 @@ ul.skills {
 }
 
 *::selection {
-  color: $color_on_secondary_variant;
-  background-color: $color_secondary_variant;
+  color: var(--sys-color-on-selection);
+  background-color: var(--selection, var(--sys-color-selection-0));
 }
 
 @media not print {
   html[data-theme="dark"] .black-icon { filter: invert(1); }
 }
-
-// Not fully opaque: Safari would make it see-through, and the text too dark to read
-html[data-theme="dark"] *::selection { background-color: #c9a05cfc; }
 
 // A change of theme opens in a circle from the button. See theme.service.ts.
 ::view-transition-old(root),

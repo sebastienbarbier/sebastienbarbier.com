@@ -1,7 +1,14 @@
 @use '../../assets/scss/_variables' as *;
 
 .presentation {
-  display: flex;
+  // Two columns for each fact
+  @include for-tablet-landscape-up {
+    @include columns;
+
+    dl { grid-column: span 2; }
+  }
+
+  @include for-tablet-landscape-down { display: flex; }
   width: 100%;
   justify-content: space-between;
   flex-wrap: wrap;

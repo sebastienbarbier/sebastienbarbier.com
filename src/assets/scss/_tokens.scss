@@ -20,6 +20,12 @@
   --sys-color-line-soft: #bbb;
   --comp-logo-color: #16161d;
 
+  // Selected text: main.ts takes the next one at each selection, gold first
+  --sys-color-selection-0: #dbb778;
+  --sys-color-selection-1: #e2ad8f;
+  --sys-color-selection-2: #bfc794;
+  --sys-color-on-selection: #202124;
+
   // Frames drawn around the screenshots
   --comp-frame-color: #c6bdb3;
   --comp-frame-detail-color: #a89f95;
@@ -52,8 +58,6 @@
   --comp-title-fontSizeH4: 2em;
   --comp-title-fontSizeH5: 1.8em;
   --comp-title-fontSizeH6: 1.6em;
-  --comp-title-selection-backgroundColor: #dbb778;
-  --comp-title-selection-color: #202124;
   --comp-title-headline-color: #202124;
   --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
   --comp-title-headline-font-size: 0.8em;
@@ -77,6 +81,10 @@
     --sys-color-line: #e8e4e1;
     --sys-color-line-soft: #4d4845;
     --comp-logo-color: #f3f0ed;
+    // Not fully opaque: Safari would make them see-through, and the text too dark to read
+    --sys-color-selection-0: #c9a05cfc;
+    --sys-color-selection-1: #c98d6bfc;
+    --sys-color-selection-2: #a3ab72fc;
     --comp-title-color: #f3f0ed;
     --comp-title-headline-color: #f3f0ed;
     --comp-badge-background-color: #353130;

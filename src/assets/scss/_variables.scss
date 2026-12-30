@@ -31,6 +31,16 @@ $header-inset-left-compact: 18px;
 // Screen Size
 $container_width: 1200px;
 
+// The page has eight columns inside the container. Long texts take five of them.
+$column-gap: clamp(1.5rem, 3.2vw, 2.5rem);
+$reading-width: 46rem;
+
+@mixin columns {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: $column-gap;
+}
+
 // z-index
 $zindex_wrapper: 1;
 $zindex_header: 10;

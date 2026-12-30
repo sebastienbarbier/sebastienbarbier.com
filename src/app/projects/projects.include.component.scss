@@ -12,35 +12,37 @@ img {
 
 @include for-tablet-landscape-up {
   .container {
-    display: grid;
-    gap: 10px;
-    align-items: center;
+    @include columns;
+    & {
+      row-gap: 10px;
+      align-items: center;
+    }
 
     h1 {
-      grid-column: 1 / span 4;
+      grid-column: 1 / -1;
       grid-row: 1;
     }
 
     h1 + div {
-      grid-column: 2 / span 3;
+      grid-column: 4 / span 5;
       grid-row: 2;
       margin: 0;
     }
 
-    p + dl {
-      grid-column: 1 / span 1;
-      grid-row: 2 / span 2;
+    h1 + div + dl {
+      grid-column: 1 / span 3;
+      grid-row: 2;
     }
 
     div.two_tablets_two_mobiles,
     div.devices {
       grid-row: 3;
-      grid-column: 1 / span 4;
+      grid-column: 1 / -1;
     }
 
     div.full_stack {
       grid-row: 5;
-      grid-column: 1 / span 4;
+      grid-column: 1 / -1;
 
       display: grid;
       min-width: 600px;
@@ -51,7 +53,7 @@ img {
 }
 
 dl {
-  margin-right: 80px;
+  @include for-tablet-landscape-down { margin-right: 80px; }
 
   dt {
     font-weight: bold;

@@ -53,7 +53,7 @@ article {
 }
 
 .reading-column {
-  width: min(46rem, 100% - var(--column-gutter));
+  width: var(--column);
   margin-inline: auto;
   padding: clamp(8rem, 16svh, 10rem) 0 clamp(4rem, 10vw, 8rem);
 }
@@ -92,7 +92,8 @@ article {
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    width: min(56rem, calc(100cqw - 2rem));
+    // All eight columns, wider than the text. The margins shrink on tablets to keep it so.
+    width: min($container_width, 100cqw - clamp(2rem, (100cqw - 800px) / 3, 160px));
     margin: 2rem 0;
   }
 

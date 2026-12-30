@@ -4,10 +4,7 @@ ul.projects {
   margin: 40px 0 0 0;
   padding: 0;
 
-  display: flex;
-  flex-wrap: wrap;
-  flex-direction: row;
-  justify-content: space-between;
+  @include for-tablet-landscape-up { @include columns; }
 
   // ul.projects has ngClass for quinconce attributs to add spacing on top of one column
   &.quinconce {
@@ -19,10 +16,7 @@ ul.projects {
   }
 
   & > li {
-    width: 100%;
-    @include for-tablet-landscape-up {
-      width: 45%;
-    }
+    grid-column: span 4;
     & {
       position: relative;
       list-style: none;
