@@ -58,14 +58,14 @@ header {
 
 h2 { margin: 0; }
 
-// The title under the first project, the list under the second one
+// One third for the title, two thirds for the list
 .split {
   margin-top: 6rem;
 
   @include for-tablet-landscape-up {
     display: grid;
-    grid-template-columns: 45% 45%;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 2.5rem;
     align-items: first baseline;
   }
 
@@ -112,12 +112,55 @@ h2 { margin: 0; }
 }
 
 .more {
-  margin: 2rem 0 0;
+  margin: 2.5rem 0 0;
 
   // The projects already leave space below them
-  &.projects { margin-top: 0; }
+  &.projects {
+    margin-top: 0;
+    text-align: center;
+  }
 
-  a:not(:focus-visible) { text-decoration-line: none !important; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem 1.1rem;
+    // The soft background of the project pictures and tags
+    background: $color-surface;
+    border-radius: 3px;
+    color: $color-on-surface !important;
+    font-size: .9rem;
+    text-decoration-line: none !important;
+    transition: background-color .2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: color-mix(in srgb, #{$color-surface}, #{$color-line} 7%);
+
+      svg { transform: translateX(3px); }
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-line;
+      outline-offset: 3px;
+    }
+  }
+
+  svg {
+    width: 15px;
+    height: 15px;
+    opacity: .6;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform .2s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a, svg { transition: none; }
+  }
 }
 
 .container.pb { padding-bottom: 7rem !important; }
