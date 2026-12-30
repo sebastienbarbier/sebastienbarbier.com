@@ -242,6 +242,11 @@ export default {
         location: "Adelaide, Australia",
         description:
           "Joined a research team developing an augmented reality application using Python.",
+        links: [
+          { name: "Website", label: "Website of the lab", url: "https://www.magicvisionlab.com" },
+          { name: "PDF", label: "PDF of the research paper", url: "https://www.magicvisionlab.com/pub/sandor_ismar09/paper.pdf" },
+          { name: "Video", label: "Video of the research project", url: "https://www.youtube.com/watch?v=LoD6vhR3Ff4" },
+        ],
         duration_in_months: 3,
       },
     },

@@ -242,6 +242,13 @@
                       - {{ education.internship.duration_in_months }} months.<br />{{
                       education.internship.description
                       }}
+                      @if (education.internship.links) {
+                        <span class="links">
+                          @for (link of education.internship.links; track link.url) {
+                            <a [href]="link.url" [attr.aria-label]="link.label">{{ link.name }}</a>
+                          }
+                        </span>
+                      }
                     </p>
                   }
                 </div>
