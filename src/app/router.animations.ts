@@ -1,38 +1,11 @@
-/**
- * Code is from https://medium.com/google-developer-experts/
- * angular-supercharge-your-router-transitions-using-new-animation-features-v4-3-3eb341ede6c8
- */
-import {
-  sequence,
-  trigger,
-  stagger,
-  animate,
-  style,
-  group,
-  query,
-  transition,
-  keyframes,
-  animateChild } from '@angular/animations';
+import { animate, query, style, transition, trigger } from '@angular/animations';
 
+/**
+ * Keeps the old page while its blocks leave, and fades what is not a block. The blocks of both
+ * pages are animated in page-motion.service.ts.
+ */
 export const routerTransition = trigger('routerTransition', [
   transition('* => *', [
-    query(':enter, :leave', style({}), {optional: true}),
-    query(':enter', style({ opacity: 0 }), {optional: true}),
-    sequence([
-      query(':leave', animateChild(), {optional: true}),
-      group([
-        query(':leave', [
-          style({ opacity: 1 }),
-          animate('200ms ease-out',
-          style({ opacity: 0 }))
-        ], {optional: true}),
-        query(':enter', [
-          style({ opacity: 0 }),
-          animate('200ms 50ms ease-in',
-          style({ opacity: 1 }))
-        ], {optional: true}),
-      ]),
-      query(':enter', animateChild(), {optional: true})
-    ])
-  ])
+    query(':leave', [style({ opacity: 1 }), animate('180ms ease-in', style({ opacity: 0 }))], { optional: true }),
+  ]),
 ]);

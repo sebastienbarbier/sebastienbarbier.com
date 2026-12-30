@@ -36,6 +36,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ### 🚨 Changed
 
+- Animate the visible blocks of both pages, out and in, when changing page, and move an opened photo between the wall and its page.
 - Rework the home page: a photo, a short introduction with the time in Zürich, then projects and experience.
 - Align the pages on eight columns, with the same maximum width. Pictures in articles now take all of it.
 - Add Shellui to the work experience on the résumé, and links to the website, paper and video of the 2009 augmented reality internship.

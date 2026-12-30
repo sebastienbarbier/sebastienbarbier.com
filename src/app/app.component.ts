@@ -18,6 +18,7 @@ import {
   RouterOutlet,
 } from "@angular/router";
 import { PostHeader } from "./posts/post-header";
+import { PageMotion } from "./shared/page-motion.service";
 import { ThemeService } from "./shared/theme.service";
 import { routerTransition } from "./router.animations";
 
@@ -41,6 +42,7 @@ export class AppComponent implements OnInit {
 
   readonly postHeader = inject(PostHeader);
   readonly themes = inject(ThemeService);
+  private readonly motion = inject(PageMotion);
   navigationMenuStatus: Boolean;
   path: string;
   headerState: string;
@@ -77,6 +79,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) this.motion.start();
     this.router.events.subscribe((event) => {
       // Main instanceof event:
       // NavigationStart, NavigationEnd, NavigationCancel, NavigationError, RoutesRecognized
