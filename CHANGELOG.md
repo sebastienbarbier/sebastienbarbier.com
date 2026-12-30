@@ -37,6 +37,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### 🗑 Removed
 
 - Remove the "We worked together" logos from the home and Projects pages.
+- Hide FromEdwin, Chefclub and Notes by Firefox. Their addresses lead to the Projects page, which now shows only current projects, one per row.
 - Hide the posts until the first article is ready.
 
 ## [2.8.0] - 2026-12-14

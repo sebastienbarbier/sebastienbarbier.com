@@ -9,10 +9,11 @@ import { Component, OnInit, Attribute, ChangeDetectionStrategy } from '@angular/
 })
 export class ProjectsComponent implements OnInit {
 
-  quinconce: Boolean;
+  // The Projects page shows one project per row, the home page both side by side
+  readonly detailed: boolean;
 
-  constructor(@Attribute('quinconce') public q: string) {
-    this.quinconce = q == '' ? true : false;
+  constructor(@Attribute('detailed') detailed: string | null) {
+    this.detailed = detailed !== null;
   }
 
   ngOnInit() {

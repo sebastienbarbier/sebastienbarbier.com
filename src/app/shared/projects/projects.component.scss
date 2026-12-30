@@ -6,15 +6,6 @@ ul.projects {
 
   @include for-tablet-landscape-up { @include columns; }
 
-  // ul.projects has ngClass for quinconce attributs to add spacing on top of one column
-  &.quinconce {
-    & > li:nth-of-type(even) {
-      @include for-tablet-landscape-up {
-        margin-top: 100px;
-      }
-    }
-  }
-
   & > li {
     grid-column: span 4;
     & {
@@ -237,5 +228,37 @@ ul.projects {
     ul {
       margin-bottom: 1.4em;
     }
+  }
+}
+
+// Projects page: the picture on five columns, the text on three
+ul.projects.detailed {
+  margin-top: 4rem;
+
+  > li {
+    grid-column: 1 / -1;
+    margin-bottom: 4rem;
+
+    @include for-tablet-landscape-up {
+      @include columns;
+      & { align-items: center; }
+
+      .thumbnail { grid-column: span 5; }
+      .text { grid-column: span 3; }
+      h3, p, a, ul { margin-left: 0; margin-right: 0; }
+      h3 { margin-top: 0; }
+
+      .thumbnail.browser,
+      .thumbnail.devices {
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
+
+      .thumbnail.browser .window { width: 78%; max-width: none; }
+      .thumbnail.devices .tablet { width: 64%; max-width: none; }
+      .thumbnail.devices .phone { width: 19%; max-width: none; }
+    }
+
+    .text a + a { margin-top: .5rem; }
   }
 }

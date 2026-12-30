@@ -16,6 +16,8 @@ const APP_ROUTES = path.join(APP_DIR, 'app.routes.ts');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
+// Hidden projects, sent to the Projects page. Also listed in projects-routing.module.ts.
+const HIDDEN_PROJECTS = ['fromedwin', 'mozilla', 'chefclub'];
 
 function read(file) {
   return fs.readFileSync(file, 'utf8');
@@ -139,8 +141,11 @@ function writeDistRedirects(routes) {
   const projectRoutes = routes.filter(
     (route) => route === '/projects' || route.startsWith('/projects/'),
   );
-  for (const dest of projectRoutes) {
-    const from = dest.replace(/^\/projects/, '/works');
+  const redirects = projectRoutes.map((dest) => [dest.replace(/^\/projects/, '/works'), dest]);
+  for (const name of HIDDEN_PROJECTS) {
+    redirects.push([`/projects/${name}`, '/projects'], [`/works/${name}`, '/projects']);
+  }
+  for (const [from, dest] of redirects) {
     const dir = path.join(distEn, ...from.slice(1).split('/'));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
@@ -161,7 +166,7 @@ function writeDistRedirects(routes) {
 `,
     );
   }
-  console.log(`Wrote ${projectRoutes.length} /works → /projects redirects in dist/en`);
+  console.log(`Wrote ${redirects.length} redirects in dist/en`);
 }
 
 function writeDist404Page() {
