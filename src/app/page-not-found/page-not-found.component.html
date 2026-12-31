@@ -1,6 +1,12 @@
 <div class="wrapper pt">
   <div class="container pb centered">
     <h1>Page not found</h1>
+    <p>There is nothing at this address. The page may have moved, or the link has a typo.</p>
+    <p class="links">
+      @for (link of links; track link.url) {
+        <a [routerLink]="link.url">{{ link.name }} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+      }
+    </p>
   </div>
   <route-footer></route-footer>
 </div>

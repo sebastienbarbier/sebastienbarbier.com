@@ -7,4 +7,10 @@ import { ChangeDetectionStrategy, Component } from '@angular/core';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class PageNotFoundComponent {}
+export class PageNotFoundComponent {
+  readonly links = [
+    { name: 'Home', url: '/' },
+    { name: 'Projects', url: '/projects' },
+    { name: 'Photos', url: '/photos' },
+  ];
+}

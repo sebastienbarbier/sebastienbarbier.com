@@ -293,8 +293,6 @@ table {
   }
 }
 
-// Radar graph with revelevant skills
-
 h2 {
   clear: both;
   margin-bottom: 1.2em;
@@ -308,32 +306,5 @@ h2.relevantSkills {
   margin-bottom: 0.4em;
 }
 
-h2.relevantSkills + div {
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 40px;
-
-  @include for-desktop-down {
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
-  }
-
-  .radarGraph {
-    width: 50%;
-    aspect-ratio: 16 / 9;
-    margin-bottom: 30px;
-    @include for-desktop-down {
-      width: 100%;
-      max-height: 280px;
-      margin-bottom: 0px;
-    }
-    @include for-phone-only {
-      max-height: 320px;
-      margin-bottom: 0px;
-    }
-  }
-}
-
+// Keeps the space above its first title
+h2.relevantSkills + div { display: flow-root; }

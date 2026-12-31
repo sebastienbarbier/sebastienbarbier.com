@@ -10,7 +10,7 @@
   --sys-color-on-surface: #202124;
   --sys-color-primary: #1f1d1d;
   --sys-color-on-primary: #e8eaed;
-  --sys-color-secondary: #a37200;
+  --sys-color-secondary: #906200;
   --sys-color-on-secondary: #fff9eb;
   --sys-color-secondary-variant: #dbb778;
   --sys-color-on-secondary-variant: #202124;
@@ -181,20 +181,4 @@ h2 {
     padding-left: 20px;
     padding-right: 20px;
   }
-}
-
-a.btn {
-  display: flex;
-  justify-content: center;
-  color: var(--sys-color-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 16px 40px;
-}
-
-a.btn.small {
-  letter-spacing: 1px;
-  font-size: 0.7em;
-  padding: 4px 10px;
-  font-weight: 600;
 }

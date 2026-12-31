@@ -21,6 +21,25 @@ describe('AppComponent', () => {
     expect(shell.querySelector('router-outlet')).not.toBeNull();
   });
 
+  it('opens the menu with a button, and closes it with Escape', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const shell: HTMLElement = fixture.nativeElement;
+    const button = shell.querySelector<HTMLButtonElement>('button.menu')!;
+    expect(getComputedStyle(shell.querySelector('nav')!).visibility).toBe('hidden');
+
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(shell.querySelector('main')!.hasAttribute('inert')).toBeTrue();
+    expect(getComputedStyle(shell.querySelector('nav')!).visibility).toBe('visible');
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    expect(shell.querySelector('main')!.hasAttribute('inert')).toBeFalse();
+  });
+
   it('does not link to the posts while they are hidden', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();

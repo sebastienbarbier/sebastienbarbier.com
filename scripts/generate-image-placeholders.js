@@ -18,13 +18,10 @@ const ROOT = path.resolve(__dirname, '..');
 const APP_DIR = path.join(ROOT, 'src', 'app');
 const OUTPUT = path.join(ROOT, 'src', 'assets', 'scss', '_placeholders.scss');
 
-// Hidden from the site for now, see generate-site-files.js
-const HIDDEN = /^projects\/(fromedwin|mozilla|chefclub)\//;
-
 function findImages() {
   const found = new Set();
   for (const file of fs.readdirSync(APP_DIR, { recursive: true })) {
-    if (!/(\.html|\.data\.ts)$/.test(file) || HIDDEN.test(file)) continue;
+    if (!/(\.html|\.data\.ts)$/.test(file)) continue;
     const source = fs.readFileSync(path.join(APP_DIR, file), 'utf8');
     for (const [, src] of source.matchAll(/\b(?:src|logo)(?:=|: )"(\/assets\/images\/[^"{]+)"/g)) {
       found.add(src);

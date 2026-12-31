@@ -13,10 +13,6 @@ html {
   }
 }
 
-p.centered {
-  text-align: center;
-}
-
 $h1_size: 4.2em;
 $h2_size: $h1_size - 1.4em;
 $h3_size: $h2_size - 0.6em;
@@ -26,11 +22,6 @@ $h6_size: $h5_size - 0.2em;
 
 h1 {
   font-size: $h1_size;
-  small {
-    font-size: 0.2em;
-    top: -3.5em;
-  }
-
   @include for-tablet-landscape-down {
     font-size: $h1_size - 1;
   }
@@ -94,47 +85,6 @@ h6  {
     font-size: $h6_size - 0.6;
   }
 }
-
-a {
-  &.btn {
-    display: flex;
-    justify-content: center;
-    color: $color-secondary;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    padding: 16px 40px;
-
-    &.centered {
-      display: flex;
-      justify-content: center;
-    }
-
-    &.mt {
-      margin-bottom: 40px;
-    }
-
-    &.mb {
-      margin-bottom: 40px;
-    }
-
-    &.small {
-      letter-spacing: 1px;
-      font-size: 0.7em;
-      padding: 4px 10px;
-      font-weight: 600;
-    }
-  }
-
-}
-
-.serif {
-  @include serif;
-}
-
-.sansserif {
-  @include sansserif;
-}
-
 
 // Wrapper for angular router view to animate smoothly
 // Allow also to scroll up automatically on page navigation
@@ -228,26 +178,6 @@ a {
   }
 }
 
-.clear {
-  clear: both;
-}
-
-ul.skills {
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  li {
-    list-style: none;
-    display: inline-block;
-  }
-
-  &.right {
-    // align-items: flex-end;
-    justify-content: flex-end;
-  }
-}
-
 *::selection {
   color: var(--sys-color-on-selection);
   background-color: var(--selection, var(--sys-color-selection-0));
@@ -312,6 +242,8 @@ nav.end_page {
     display: flex;
     align-items: center;
 
+    @include for-phone-only { padding: 30px 20px; }
+
     &:first-of-type {
       border-right:  solid 1px var(--sys-color-line-soft);
       justify-content: flex-end;
@@ -321,6 +253,8 @@ nav.end_page {
       fill: $color-secondary;
       margin-right: 20px;
       height: 1.5em;
+
+      @include for-phone-only { margin-right: 8px; }
     }
   }
 }

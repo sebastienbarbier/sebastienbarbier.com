@@ -238,7 +238,7 @@ export default {
       university: "University of Franche-Comté, Science and technology",
       location: "Besançon, France",
       internship: {
-        company: "MagicLabVision Laboratory",
+        company: "Magic Vision Lab",
         location: "Adelaide, Australia",
         description:
           "Joined a research team developing an augmented reality application using Python.",
@@ -298,7 +298,7 @@ export default {
     },
     {
       date: new Date("April 01, 2022"),
-      name: "Devvox France",
+      name: "Devoxx France",
       location: "Paris, France",
     },
     {
@@ -314,7 +314,7 @@ export default {
     {
       date: new Date("January 01, 2020"),
       name: "FOSDEM",
-      location: "Bruxelles, Belgium",
+      location: "Brussels, Belgium",
     },
     {
       date: new Date("May 01, 2019"),
@@ -359,7 +359,7 @@ export default {
     {
       date: new Date("January 01, 2015"),
       name: "FOSDEM",
-      location: "Bruxelles, Belgium",
+      location: "Brussels, Belgium",
     },
     {
       date: new Date("May 01, 2014"),

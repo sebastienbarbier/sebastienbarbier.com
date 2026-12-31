@@ -16,9 +16,7 @@ $color-secondary: var(--sys-color-secondary);
 $color-on-secondary: var(--sys-color-on-secondary);
 
 $color-secondary-variant: var(--sys-color-secondary-variant);
-$color-on-secondary-variant: var(--sys-color-on-secondary-variant);
 
-$color-shadow: var(--sys-color-shadow);
 $color-line: var(--sys-color-line);
 
 // General variables
@@ -44,7 +42,6 @@ $reading-width: 46rem;
 // z-index
 $zindex_wrapper: 1;
 $zindex_header: 10;
-$zindex_modal: 500;
 $zindex_navigation: 100;
 
 // Mixins used in the project
@@ -71,9 +68,6 @@ $zindex_navigation: 100;
 @mixin for-phone-only {
   @media (max-width: 599px) { @content; }
 }
-@mixin for-tablet-portrait-down {
-  @media (max-width: 599px) { @content; }
-}
 @mixin for-tablet-portrait-up {
   @media (min-width: 600px) { @content; }
 }
@@ -88,12 +82,6 @@ $zindex_navigation: 100;
 }
 @mixin for-desktop-up {
   @media (min-width: 1200px) { @content; }
-}
-@mixin for-big-desktop-down {
-  @media (max-width: 1799px) { @content; }
-}
-@mixin for-big-desktop-up {
-  @media (min-width: 1800px) { @content; }
 }
 
 // Discreet button with a small arrow, in the soft background of the pictures and tags

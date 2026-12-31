@@ -7,7 +7,7 @@ const DESCRIPTION = {
   'resume': `Resume of Sébastien Barbier, staff software engineer in Zürich: TypeScript, React, and Python skills, work experience, education, and conferences.`,
   'contact': `Get in touch with Sébastien Barbier by email, or find him on X, GitHub, LinkedIn, Instagram, and other social networks.`,
   'resources': `Photos, logos, and brand assets you can download when sharing or writing about Sébastien Barbier online.`,
-  'legal': `Legal information for sebastienbarbier.com, covering copyright, MIT licence terms, and site hosting details.`,
+  'legal': `Legal information for sebastienbarbier.com, covering copyright of the photos, licences, and site hosting details.`,
 };
 
 // State is use to bind animation

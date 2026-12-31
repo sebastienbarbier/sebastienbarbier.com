@@ -18,8 +18,8 @@ const SCREENS_FILE = path.join(APP_DIR, 'projects', 'screens.json');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
-// Hidden projects, sent to the Projects page. Also listed in projects-routing.module.ts.
-const HIDDEN_PROJECTS = ['fromedwin', 'mozilla', 'chefclub'];
+// Old projects, removed: their addresses are sent to the Projects page. Also listed in projects-routing.module.ts.
+const REMOVED_PROJECTS = ['fromedwin', 'mozilla', 'chefclub'];
 
 function read(file) {
   return fs.readFileSync(file, 'utf8');
@@ -157,7 +157,7 @@ function writeDistRedirects(routes) {
     (route) => route === '/projects' || (route.startsWith('/projects/') && !isScreen(route)),
   );
   const redirects = projectRoutes.map((dest) => [dest.replace(/^\/projects/, '/works'), dest]);
-  for (const name of HIDDEN_PROJECTS) {
+  for (const name of REMOVED_PROJECTS) {
     redirects.push([`/projects/${name}`, '/projects'], [`/works/${name}`, '/projects']);
   }
   for (const [from, dest] of redirects) {

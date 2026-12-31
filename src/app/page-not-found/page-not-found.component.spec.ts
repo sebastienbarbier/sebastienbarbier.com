@@ -24,4 +24,9 @@ describe('PageNotFoundComponent', () => {
   it('should be created', () => {
     expect(component).toBeTruthy();
   });
+
+  it('gives a way back', () => {
+    const links = [...fixture.nativeElement.querySelectorAll('.container .links a')].map(a => a.getAttribute('href'));
+    expect(links).toEqual(['/', '/projects', '/photos']);
+  });
 });

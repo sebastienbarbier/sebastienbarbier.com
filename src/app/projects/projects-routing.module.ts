@@ -53,7 +53,7 @@ const routes: Routes = [
   },
   screensRoute('shellui', 'Shellui'),
   screensRoute('seven23', 'Seven23'),
-  // Hidden projects. Also listed in scripts/generate-site-files.js.
+  // Old projects, removed. Also listed in scripts/generate-site-files.js.
   { path: 'fromedwin', redirectTo: '/projects' },
   { path: 'mozilla', redirectTo: '/projects' },
   { path: 'chefclub', redirectTo: '/projects' },

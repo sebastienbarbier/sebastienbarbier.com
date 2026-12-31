@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { ServerModule } from '@angular/platform-server';
-import { HttpClientModule } from '@angular/common/http';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

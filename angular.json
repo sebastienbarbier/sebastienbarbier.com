@@ -15,17 +15,13 @@
             "index": "src/index.html",
             "main": "src/main.ts",
             "tsConfig": "src/tsconfig.app.json",
-            "polyfills": "src/polyfills.ts",
+            "polyfills": ["zone.js"],
             "assets": [
               {
                 "glob": "**/*",
                 "input": "src/assets",
                 "output": "/assets",
                 "ignore": [
-                  "**/*.full.jpg",
-                  "**/*.full.jpeg",
-                  "**/*.full.png",
-                  "**/shotsnapp-*.png",
                   "posts/**",
                   "images/posts/**"
                 ]
@@ -101,7 +97,7 @@
           "builder": "@angular-devkit/build-angular:karma",
           "options": {
             "karmaConfig": "./karma.conf.js",
-            "polyfills": ["src/polyfills.ts", "zone.js"],
+            "polyfills": ["zone.js"],
             "tsConfig": "src/tsconfig.spec.json",
             "scripts": [],
             "styles": [
@@ -131,27 +127,13 @@
           "builder": "@angular-devkit/build-angular:server",
           "options": {
             "outputPath": "dist/server",
-            "main": "server.ts",
+            "main": "src/main.server.ts",
             "tsConfig": "src/tsconfig.server.json"
           },
           "configurations": {
             "production": {},
             "development": {}
           }
-        },
-        "serve-ssr": {
-          "builder": "@angular-devkit/build-angular:ssr-dev-server",
-          "configurations": {
-            "development": {
-              "browserTarget": "sebastienbarbier:build:development",
-              "serverTarget": "sebastienbarbier:server:development"
-            },
-            "production": {
-              "browserTarget": "sebastienbarbier:build:production",
-              "serverTarget": "sebastienbarbier:server:production"
-            }
-          },
-          "defaultConfiguration": "development"
         },
         "prerender": {
           "builder": "@angular-devkit/build-angular:prerender",

@@ -49,8 +49,7 @@ header {
 
   a.logo,
   button.theme,
-  input#navigation,
-  input#navigation + label,
+  button.menu,
   nav {
     pointer-events: auto;
   }
@@ -112,18 +111,18 @@ header.posts-header {
   }
 
   button.theme { color: var(--comp-logo-color); }
-  input#navigation + label span { background-color: var(--comp-logo-color); }
+  button.menu span { background-color: var(--comp-logo-color); }
 
   &.text-black {
     a.logo svg g { fill: #16161d; }
     button.theme { color: #16161d; }
-    input#navigation + label span { background-color: #16161d; }
+    button.menu span { background-color: #16161d; }
   }
 
   &.text-white {
     a.logo svg g { fill: #fff; }
     button.theme { color: #fff; }
-    input#navigation + label span { background-color: #fff; }
+    button.menu span { background-color: #fff; }
   }
 }
 
@@ -183,90 +182,56 @@ button.theme {
 // HAMBURGER MENU
 //
 
-$navigation_button_size: 46px;
-
-// Input checkbox store the navigation menu state to open/close
-input#navigation {
-  display: none;
-
-  &:checked + label div {
-    span {
-      &:first-of-type {
-        transform: rotate(45deg);
-        top: 5px;
-        background-color: $menu-open-color !important;
-      }
-      &:last-of-type {
-        transform: rotate(-45deg);
-        bottom: 5px;
-        background-color: $menu-open-color !important;
-      }
-    }
-  }
-  // hover when checked keep size consiste and override preivous styling
-  &:checked + label:hover div span:first-of-type,
-  &:checked + label:hover div span:last-of-type {
-    width: 32px;
-  }
-}
-
-// Button object to toggle navigation state
-input#navigation + label {
+button.menu {
   position: relative;
-  width: $navigation_button_size;
-  height: $navigation_button_size;
-  cursor: pointer;
-  display: block;
-
   z-index: 999;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
-  div {
-    margin: auto;
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
-    width: 32px;
-    height: 12px;
-
-    cursor: pointer;
-  }
-
-  // Button bars are represented as span
+  // The two bars
   span {
     position: absolute;
-    display: block;
-    width: 100%;
+    left: 7px;
+    width: 32px;
     height: 2px;
     background-color: $color-line;
     border-radius: 1px;
     transition: all 0.2s cubic-bezier(0.1, 0.82, 0.76, 0.965);
-    &:first-of-type {
-      top: 0;
-    }
-    &:last-of-type {
-      bottom: 0;
+
+    &:first-of-type { top: 17px; }
+    &:last-of-type { bottom: 17px; }
+  }
+
+  // Disable hover effect on mobile.
+  @media (min-width: 1024px) {
+    &:not(.open):hover {
+      span:first-of-type { width: 26px; }
+      span:last-of-type { width: 12px; }
     }
   }
 
-  // Animate menu bar on hover effect
-  &:hover {
-    // Disable hover effect on mobile.
-    @media (min-width: 1024px) {
-      span:first-of-type {
-        width: 26px;
-      }
+  // A cross
+  &.open span {
+    background-color: $menu-open-color !important;
 
-      span:last-of-type {
-        width: 12px;
-      }
+    &:first-of-type {
+      transform: rotate(45deg);
+      top: 22px;
+    }
+    &:last-of-type {
+      transform: rotate(-45deg);
+      bottom: 22px;
     }
   }
 }
 
 // Navigation Menu
-input#navigation + label +  nav {
+nav {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -328,11 +293,11 @@ input#navigation + label +  nav {
         width: 40%;
     }
   }
-}
 
-// Animation to display navigation menu
-input#navigation:checked + label + nav {
-  visibility: visible;
-  opacity: 1;
-  transition: visibility 0s, opacity 0.2s ease-in-out;
+  // Animation to display navigation menu
+  &.open {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.2s ease-in-out;
+  }
 }

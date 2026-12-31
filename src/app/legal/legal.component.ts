@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { environment } from '../../environments/environment';
 
 @Component({
@@ -8,13 +8,6 @@ import { environment } from '../../environments/environment';
   changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
-export class LegalComponent implements OnInit {
-
-  version: string = environment.version;
-
-  constructor() { }
-
-  ngOnInit() {
-  }
-
+export class LegalComponent {
+  readonly version = environment.version;
 }

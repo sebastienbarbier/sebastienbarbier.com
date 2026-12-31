@@ -36,8 +36,20 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Show a blurry inline SVG while photos and screenshots load, and keep the exact space of every image and logo so that pages do not move.
 
+### 🐛 Bug Fixes
+
+- Open the menu with the keyboard, and close it with Escape.
+- Offer links to Home, Projects and Photos on the not-found page.
+- Make the website links of the projects easier to read, and keep the project pages from scrolling sideways on small phones.
+- Fix three names on the résumé: Magic Vision Lab, Devoxx and Brussels.
+
+### 🔒 Security
+
+- Resolve all known advisories in development dependencies, mostly by removing packages that were no longer used.
+
 ### 🚨 Changed
 
+- Reserve all rights on the photos. Other content stays under Creative Commons, and the code under MIT.
 - Animate the visible blocks of both pages, out and in, when changing page, and move an opened photo between the wall and its page.
 - Rework the home page: a photo, a short introduction with the time in Zürich, then projects and experience.
 - Rework the contact page in the style of the home page, without Stack Overflow and Web3.
@@ -47,8 +59,9 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### 🗑 Removed
 
 - Remove the "We worked together" logos from the home and Projects pages.
-- Hide FromEdwin, Chefclub and Notes by Firefox. Their addresses lead to the Projects page, which now shows only current projects, one per row.
+- Remove FromEdwin, Chefclub and Notes by Firefox. Their addresses lead to the Projects page, which now shows only current projects, one per row.
 - Hide the posts until the first article is ready.
+- Remove unused code: images, styles, the Express server, and the Instagram and Nomads scripts.
 
 ## [2.8.0] - 2026-12-14
 

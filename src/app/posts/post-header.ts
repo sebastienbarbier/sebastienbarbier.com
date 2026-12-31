@@ -36,7 +36,7 @@ export class PostHeaderDirective implements OnDestroy {
     if (page.scrollTop >= 24) this.header.atTop.set(false);
 
     const article = page.querySelector('article');
-    const menu = page.ownerDocument.querySelector('header.posts-header label[for="navigation"]');
+    const menu = page.ownerDocument.querySelector('header.posts-header button.menu');
     if (!article || !menu) return;
     const { top, height } = menu.getBoundingClientRect();
     const menuY = top + height / 2;
