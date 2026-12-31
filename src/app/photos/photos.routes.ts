@@ -21,6 +21,11 @@ export const photosRoutes: Routes = [
     photos,
     // Several photos can share a title
     title: ({ title, files }) => (photos.filter(photo => photo.title === title).length > 1 ? `${title}, photo ${files![0]}` : title),
-    description: ({ alt, place }) => `${alt} Photo by Sébastien Barbier${place ? `, ${place}` : ''}.`,
+    description: ({ alt, place }) => {
+      // Not twice on the photos of himself
+      const author = alt.includes('Sébastien Barbier') ? '' : 'Photo by Sébastien Barbier';
+      const end = [author, place].filter(Boolean).join(', ');
+      return end ? `${alt} ${end}.` : alt;
+    },
   }, '', 'photo'),
 ];

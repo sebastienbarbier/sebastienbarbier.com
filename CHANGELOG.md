@@ -35,6 +35,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 ### 🛠 Improvements
 
 - Show a blurry inline SVG while photos and screenshots load, and keep the exact space of every image and logo so that pages do not move.
+- Help image search find the portrait and the Times Square photo: full name in their descriptions, images in the sitemap, and structured data for the home page.
 
 ### 🐛 Bug Fixes
 

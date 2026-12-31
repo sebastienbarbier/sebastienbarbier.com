@@ -129,6 +129,7 @@ export class AppComponent implements OnInit {
   private updatePageSeo(outlet: RouterOutlet) {
     const data = outlet.activatedRouteData;
     const is404 = data.state === "404";
+    this.setProfile(data.state === "home");
     const title = data.title
       ? `${data.title} - Sébastien Barbier`
       : data.state === "home"
@@ -151,7 +152,7 @@ export class AppComponent implements OnInit {
       return;
     }
 
-    this.metaService.removeTag('name="robots"');
+    this.metaService.updateTag({ name: "robots", content: "max-image-preview:large" });
 
     const canonicalUrl = this.canonicalUrlFor(this.router.url);
     this.setCanonicalLink(canonicalUrl);
@@ -218,6 +219,28 @@ export class AppComponent implements OnInit {
       this.renderer.appendChild(this._document.head, link);
     }
     this.renderer.setAttribute(link, "href", url);
+  }
+
+  /** Tells search engines that the home page is about the person described in index.html. */
+  private setProfile(isHome: boolean) {
+    const script = this._document.getElementById("profile");
+    if (!isHome) {
+      script?.remove();
+      return;
+    }
+    if (script) return;
+    const profile = this.renderer.createElement("script");
+    this.renderer.setAttribute(profile, "type", "application/ld+json");
+    this.renderer.setAttribute(profile, "id", "profile");
+    const content = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: this.siteOrigin,
+      mainEntity: { "@type": "Person", "@id": `${this.siteOrigin}/#person`, name: "Sébastien Barbier" },
+      primaryImageOfPage: { "@id": `${this.siteOrigin}/#portrait` },
+    });
+    this.renderer.appendChild(profile, this.renderer.createText(content));
+    this.renderer.appendChild(this._document.head, profile);
   }
 
   private removeCanonicalLink() {

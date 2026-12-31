@@ -54,13 +54,6 @@ img[src="/assets/images/ressources/sebastienbarbier_profile_1024.jpg"] {
   color: transparent;
 }
 
-img[src="/assets/images/ressources/sebastienbarbier_profile_512.jpg"] {
-  --ratio: 1;
-  aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%239bd' d='M-2 -2H1V1H-2zM3 -2H6V1H3zM-2 1H3V2H-2z'/%3E%3Cpath fill='%23abe' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%239be' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%238ad' d='M6 -2H7V1H6zM4 1H5V2H4zM-2 2H1V3H-2z'/%3E%3Cpath fill='%237ac' d='M7 -2H10V1H7zM7 1H10V2H7z'/%3E%3Cpath fill='%238bd' d='M3 1H4V2H3z'/%3E%3Cpath fill='%238ac' d='M5 1H7V2H5z'/%3E%3Cpath fill='%2378b' d='M1 2H2V3H1z'/%3E%3Cpath fill='%23789' d='M2 2H3V3H2z'/%3E%3Cpath fill='%23689' d='M3 2H4V3H3z'/%3E%3Cpath fill='%23568' d='M4 2H5V3H4zM7 2H10V3H7z'/%3E%3Cpath fill='%23678' d='M5 2H6V3H5z'/%3E%3Cpath fill='%23777' d='M6 2H7V3H6z'/%3E%3Cpath fill='%2368a' d='M-2 3H1V4H-2z'/%3E%3Cpath fill='%23446' d='M1 3H2V4H1z'/%3E%3Cpath fill='%23767' d='M2 3H3V4H2z'/%3E%3Cpath fill='%23667' d='M3 3H4V4H3z'/%3E%3Cpath fill='%23223' d='M4 3H6V4H4zM1 6H2V7H1zM-2 7H2V10H-2z'/%3E%3Cpath fill='%23233' d='M6 3H7V4H6z'/%3E%3Cpath fill='%23224' d='M7 3H10V4H7zM-2 6H1V7H-2z'/%3E%3Cpath fill='%23468' d='M-2 4H1V5H-2z'/%3E%3Cpath fill='%23545' d='M1 4H2V5H1z'/%3E%3Cpath fill='%23877' d='M2 4H3V5H2z'/%3E%3Cpath fill='%23866' d='M3 4H4V5H3z'/%3E%3Cpath fill='%23433' d='M4 4H5V5H4z'/%3E%3Cpath fill='%23011' d='M5 4H7V5H5zM6 6H7V7H6zM4 7H5V10H4zM6 7H7V10H6z'/%3E%3Cpath fill='%23111' d='M7 4H10V5H7zM6 5H7V6H6zM5 6H6V7H5zM5 7H6V10H5zM7 7H10V10H7z'/%3E%3Cpath fill='%23356' d='M-2 5H1V6H-2z'/%3E%3Cpath fill='%23333' d='M1 5H2V6H1z'/%3E%3Cpath fill='%23544' d='M2 5H3V6H2z'/%3E%3Cpath fill='%23645' d='M3 5H4V6H3z'/%3E%3Cpath fill='%23755' d='M4 5H5V6H4z'/%3E%3Cpath fill='%23322' d='M5 5H6V6H5zM3 6H5V7H3z'/%3E%3Cpath fill='%23001' d='M7 5H10V6H7zM7 6H10V7H7z'/%3E%3Cpath fill='%23222' d='M2 6H3V7H2z'/%3E%3Cpath fill='%23123' d='M2 7H3V10H2z'/%3E%3Cpath fill='%23112' d='M3 7H4V10H3z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
-  color: transparent;
-}
-
 img[src="/assets/images/sap/sap.svg"] {
   --ratio: 2.0157;
   aspect-ratio: auto var(--ratio);

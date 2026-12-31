@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from Angular routes. Do not edit. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://sebastienbarbier.com/contact</loc>
     <lastmod>2026-12-15</lastmod>
@@ -228,6 +228,9 @@
   <url>
     <loc>https://sebastienbarbier.com/photos/times-square</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://sebastienbarbier.com/assets/photos/times-square-960.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sebastienbarbier.com/photos/tokyo-tower</loc>
@@ -264,6 +267,9 @@
   <url>
     <loc>https://sebastienbarbier.com/resources</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://sebastienbarbier.com/assets/images/ressources/sebastienbarbier_profile_1024.jpg</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://sebastienbarbier.com/resume</loc>
@@ -272,5 +278,8 @@
   <url>
     <loc>https://sebastienbarbier.com</loc>
     <lastmod>2026-12-15</lastmod>
+    <image:image>
+      <image:loc>https://sebastienbarbier.com/assets/images/ressources/sebastienbarbier_profile_1024.jpg</image:loc>
+    </image:image>
   </url>
 </urlset>

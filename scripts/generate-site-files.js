@@ -18,6 +18,13 @@ const SCREENS_FILE = path.join(APP_DIR, 'projects', 'screens.json');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
+// Photos of Sébastien, for image search. The same addresses as on the pages and in index.html.
+const PORTRAIT = '/assets/images/ressources/sebastienbarbier_profile_1024.jpg';
+const PORTRAITS = {
+  '/': PORTRAIT,
+  '/resources': PORTRAIT,
+  '/photos/times-square': '/assets/photos/times-square-960.webp',
+};
 // Old projects, removed: their addresses are sent to the Projects page. Also listed in projects-routing.module.ts.
 const REMOVED_PROJECTS = ['fromedwin', 'mozilla', 'chefclub'];
 
@@ -132,13 +139,16 @@ function writeSitemap(routes) {
     .filter((route) => route !== '/404' && !isScreen(route))
     .map((route) => {
       const loc = route === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${route}`;
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+      const image = PORTRAITS[route]
+        ? `    <image:image>\n      <image:loc>${SITE_ORIGIN}${PORTRAITS[route]}</image:loc>\n    </image:image>\n`
+        : '';
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n${image}  </url>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from Angular routes. Do not edit. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `;
