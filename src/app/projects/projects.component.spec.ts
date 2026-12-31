@@ -25,4 +25,9 @@ describe('ProjectsPageComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+  it('shows only the current projects', () => {
+    const links = [...fixture.nativeElement.querySelectorAll('app-projects a[href^="/projects/"]')].map(a => a.getAttribute('href'));
+    expect(links).toEqual(['/projects/shellui', '/projects/seven23']);
+  });
 });

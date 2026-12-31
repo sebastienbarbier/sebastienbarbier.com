@@ -1,6 +1,3 @@
-import 'zone.js';
-import 'reflect-metadata';
-
 import { BrowserModule } from '@angular/platform-browser';
 import { CommonModule } from '@angular/common';
 import { NgModule, ErrorHandler, Injectable } from '@angular/core';
@@ -8,7 +5,6 @@ import { HttpClientModule } from '@angular/common/http';
 
 import { RouterModule } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { FormsModule } from '@angular/forms';
 
 import { AppComponent } from './app.component';
 import { PageNotFoundComponent } from './page-not-found/page-not-found.component';
@@ -56,9 +52,8 @@ if (environment.production) {
     CommonModule,
     HttpClientModule,
     BrowserAnimationsModule,
-    FormsModule,
-    RouterModule.forRoot(appRoutes, { onSameUrlNavigation: 'ignore' }),
-    SharedModule.forRoot(),
+    RouterModule.forRoot(appRoutes, { onSameUrlNavigation: 'ignore', bindToComponentInputs: true }),
+    SharedModule,
   ],
   declarations: [
     AppComponent,

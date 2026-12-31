@@ -21,6 +21,52 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog-emoji/master/CHANGELOG.md
 -->
 
+## [Unreleased]
+
+## [3.0.0] - 2026-12-31
+
+### ✨ Feature
+
+- Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
+- Give each new selection of text the next of three colors, starting with gold.
+- Add a Photos page, with a full-screen page in the colors of each photo, and the four latest at the end of the home page.
+- Add a surprise on the home page photo.
+- Open the screenshots of Shellui and Seven23 on the full screen, with the viewer of the photos.
+- Show the screenshots of Shellui and Seven23 in dark colors with the dark theme.
+
+### 🛠 Improvements
+
+- Show a blurry inline SVG while photos and screenshots load, and keep the exact space of every image and logo so that pages do not move.
+- Help image search find the portrait and the Times Square photo: full name in their descriptions, images in the sitemap, and structured data for the home page.
+
+### 🐛 Bug Fixes
+
+- Open the menu with the keyboard, and close it with Escape.
+- Offer links to Home, Projects and Photos on the not-found page.
+- Make the website links of the projects easier to read, and keep the project pages from scrolling sideways on small phones.
+- Fix three names on the résumé: Magic Vision Lab, Devoxx and Brussels.
+
+### 🔒 Security
+
+- Resolve all known advisories in development dependencies, mostly by removing packages that were no longer used.
+
+### 🚨 Changed
+
+- Reserve all rights on the photos. Other content stays under Creative Commons, and the code under MIT.
+- Animate the visible blocks of both pages, out and in, when changing page, and move an opened photo between the wall and its page.
+- Give the titles of all pages the same place and style, and make the titles of the tabs clearer for search engines.
+- Introduce Sébastien as a product engineer who builds with AI agents, on the home page and the résumé.
+- Rework the home page: a photo, a short introduction with the time in Zürich, then projects and experience.
+- Rework the contact page in the style of the home page, without Stack Overflow and Web3.
+- Align the pages on eight columns, with the same maximum width. Pictures in articles now take all of it.
+- Add Shellui to the work experience on the résumé, and links to the website, paper and video of the 2009 augmented reality internship.
+
+### 🗑 Removed
+
+- Remove the "We worked together" logos from the home and Projects pages.
+- Remove FromEdwin, Chefclub and Notes by Firefox. Their addresses lead to the Projects page, which now shows only current projects, one per row.
+- Remove unused code: images, styles, the Express server, and the Instagram and Nomads scripts.
+
 ## [2.8.0] - 2026-12-14
 
 ### 🛠 Improvements

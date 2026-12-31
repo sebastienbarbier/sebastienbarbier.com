@@ -14,7 +14,8 @@
     opacity: 1 !important;
   }
 
-  input#navigation + label {
+  button.theme,
+  button.menu {
     display: none !important;
   }
 }

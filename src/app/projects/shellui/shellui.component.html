@@ -1,6 +1,6 @@
-<div class="wrapper pt projects">
+<div class="wrapper pt projects" appComeBack>
   <div class="container">
-    <h1 class="center"><span>Personal project </span>Shellui</h1>
+    <h1><span>Personal project </span>Shellui</h1>
 
     <div>
       <p>
@@ -34,42 +34,30 @@
     </dl>
 
     <div class="gallery">
-      <picture>
-        <source
-          type="image/webp"
-          srcset="/assets/images/shellui/website.webp"
-        />
-        <img
-          src="/assets/images/shellui/website.png"
-          width="1400"
-          height="875"
-          loading="lazy"
-          alt="Shellui website homepage"
-        />
-      </picture>
-      <picture>
-        <source type="image/webp" srcset="/assets/images/shellui/docs.webp" />
-        <img
-          src="/assets/images/shellui/docs.png"
-          width="1400"
-          height="875"
-          loading="lazy"
-          alt="Shellui documentation"
-        />
-      </picture>
-      <picture>
-        <source
-          type="image/webp"
-          srcset="/assets/images/shellui/shellui_layout.webp"
-        />
-        <img
-          src="/assets/images/shellui/shellui_layout.png"
-          width="1280"
-          height="800"
-          loading="lazy"
-          alt="Shellui playground home with sidebar navigation and an interactive SDK demo"
-        />
-      </picture>
+      <div class="shot">
+        <a class="zoom" routerLink="/projects/shellui/website">
+          <img class="for-light" loading="lazy" width="1400" height="875" alt="Shellui website homepage"
+            src="/assets/images/shellui/website.webp" />
+          <img class="for-dark" loading="lazy" width="1400" height="875" alt="Shellui website homepage"
+            src="/assets/images/shellui/website-dark.webp" />
+        </a>
+      </div>
+      <div class="shot">
+        <a class="zoom" routerLink="/projects/shellui/docs">
+          <img class="for-light" loading="lazy" width="1400" height="875" alt="Shellui documentation"
+            src="/assets/images/shellui/docs.webp" />
+          <img class="for-dark" loading="lazy" width="1400" height="875" alt="Shellui documentation"
+            src="/assets/images/shellui/docs-dark.webp" />
+        </a>
+      </div>
+      <div class="shot">
+        <a class="zoom" routerLink="/projects/shellui/playground">
+          <img class="for-light" loading="lazy" width="1280" height="800" alt="Shellui playground home with sidebar navigation and an interactive SDK demo"
+            src="/assets/images/shellui/shellui_layout.webp" />
+          <img class="for-dark" loading="lazy" width="1280" height="800" alt="Shellui playground home with sidebar navigation and an interactive SDK demo"
+            src="/assets/images/shellui/shellui_layout-dark.webp" />
+        </a>
+      </div>
     </div>
 
     <div class="full_stack">

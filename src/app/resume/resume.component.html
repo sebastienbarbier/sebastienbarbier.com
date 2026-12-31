@@ -1,6 +1,6 @@
 <div class="wrapper pt">
   <div class="container pb">
-    <h1 class="center"><span>My resume</span> Staff Software Engineer</h1>
+    <h1><span>Resume </span>Product Engineer</h1>
 
     <div class="presentation">
       <dl>
@@ -27,15 +27,16 @@
     <h2>About me</h2>
 
     <p>
-      Staff-level software engineer with 16+ years of experience shipping
-      products from first idea to production. Led frontend for an agentic AI
-      platform at Unique AG and co-designed SAP FSM's extensibility concept.
-      Improving my German beyond B1.
+      Product engineer who takes products from first idea to production,
+      directing AI coding agents and owning the result. Currently building
+      <a routerLink="/projects/shellui">Shellui</a>, an open-source web app
+      platform (TypeScript, React, Django) written entirely by agents under my
+      supervision.
     </p>
     <p>
-      I am currently building
-      <a routerLink="/projects/shellui">Shellui</a>, an open-source
-      microfrontend shell and CLI (TypeScript, React, Python/Django).
+      Previously led the frontend of an agentic AI platform at Unique AG and
+      co-designed SAP FSM's extensibility concept. 16+ years of full-stack
+      experience. Improving my German beyond B1.
     </p>
 
     <h2 class="relevantSkills">Relevant skills</h2>
@@ -242,6 +243,13 @@
                       - {{ education.internship.duration_in_months }} months.<br />{{
                       education.internship.description
                       }}
+                      @if (education.internship.links) {
+                        <span class="links">
+                          @for (link of education.internship.links; track link.url) {
+                            <a [href]="link.url" [attr.aria-label]="link.label">{{ link.name }}</a>
+                          }
+                        </span>
+                      }
                     </p>
                   }
                 </div>

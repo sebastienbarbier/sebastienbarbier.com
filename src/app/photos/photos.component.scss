@@ -1,0 +1,59 @@
+@use '../../assets/scss/_variables' as *;
+
+h1 { margin-bottom: .3em; }
+
+.intro {
+  max-width: 40rem;
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.frame {
+  margin-top: 4rem;
+  container-type: inline-size;
+
+  @include for-phone-only { margin-top: 2.5rem; }
+}
+
+// Rows of uncropped photos, without any script. In a row, all photos have the same height, so
+// vertical and horizontal ones look equally important. Each starts at the width it has at
+// --height, then grows in proportion to its ratio until the row is full.
+.wall {
+  --height: 24cqw;
+  --gap: clamp(.5rem, 1.2cqw, .9rem);
+
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include for-phone-only { --height: 30cqw; }
+
+  // Takes the space left in the last row, so that its photos do not grow
+  &::after {
+    content: '';
+    flex: 1000 0 0;
+  }
+
+  li {
+    flex: var(--ratio) 1 calc(var(--ratio) * var(--height));
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+  }
+
+  a {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    transition: opacity .2s ease;
+
+    &:hover { opacity: .88; }
+
+    &:focus-visible {
+      outline: 2px solid $color-line;
+      outline-offset: 3px;
+    }
+  }
+}

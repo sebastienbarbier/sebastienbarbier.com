@@ -1,5 +1,7 @@
 @use '../assets/scss/_variables' as *;
 
+$menu-open-color: #f8f5f2;
+
 :host {
   display: block;
   min-height: 100vh;
@@ -33,21 +35,21 @@ header {
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding: 30px 50px;
+  padding: 30px 50px 30px $header-inset-left;
   padding-top: calc(30px + env(safe-area-inset-top));
   background: transparent;
   pointer-events: none;
   z-index: $zindex_navigation + 1;
 
   @include for-tablet-landscape-down {
-    padding: 20px 20px 20px 18px;
+    padding: 20px 20px 20px $header-inset-left-compact;
     padding-top: calc(20px + env(safe-area-inset-top));
   }
   // @include for-phone-only ...
 
   a.logo,
-  input#navigation,
-  input#navigation + label,
+  button.theme,
+  button.menu,
   nav {
     pointer-events: auto;
   }
@@ -81,7 +83,7 @@ header {
       color: transparent;
       transition: all 0.3s ease;
       g {
-        fill: #16161D;
+        fill: var(--comp-logo-color);
       }
 
       @include for-phone-only {
@@ -91,94 +93,145 @@ header {
   }
 }
 
+header.posts-header {
+  a.logo {
+    transition: opacity 180ms ease;
+
+    &.hidden {
+      left: 0;
+      pointer-events: none;
+      transition: opacity 180ms ease, visibility 0s 180ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &, &.hidden { transition: none; }
+    }
+
+    svg g { fill: var(--comp-logo-color); }
+  }
+
+  button.theme { color: var(--comp-logo-color); }
+  button.menu span { background-color: var(--comp-logo-color); }
+
+  &.text-black {
+    a.logo svg g { fill: #16161d; }
+    button.theme { color: #16161d; }
+    button.menu span { background-color: #16161d; }
+  }
+
+  &.text-white {
+    a.logo svg g { fill: #fff; }
+    button.theme { color: #fff; }
+    button.menu span { background-color: #fff; }
+  }
+}
+
+//
+// THEME BUTTON, next to the menu
+//
+
+button.theme {
+  position: relative;
+  z-index: 999;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  // Less space on the smallest phones, where the logo is close
+  margin: 0 clamp(0px, (100vw - 320px) / 4, 16px) 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $color-line;
+  cursor: pointer;
+  transition: opacity .3s ease;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover,
+  &:focus-visible { opacity: .6; }
+
+  // Leaves with the logo on scroll, so it never covers the text. The open menu shows it.
+  &.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility 0s .3s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, &.hidden { transition: none; }
+  }
+
+  // Over the open menu, dark in both themes
+  &.open { color: $menu-open-color !important; }
+
+  svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+:host-context([data-theme="dark"]) .sun,
+:host-context(html:not([data-theme="dark"])) .moon { display: none; }
+
 //
 // HAMBURGER MENU
 //
 
-$navigation_button_size: 46px;
-
-// Input checkbox store the navigation menu state to open/close
-input#navigation {
-  display: none;
-
-  &:checked + label div {
-    span {
-      &:first-of-type {
-        transform: rotate(45deg);
-        top: 5px;
-        background-color: $color-background !important;
-      }
-      &:last-of-type {
-        transform: rotate(-45deg);
-        bottom: 5px;
-        background-color: $color-background !important;
-      }
-    }
-  }
-  // hover when checked keep size consiste and override preivous styling
-  &:checked + label:hover div span:first-of-type,
-  &:checked + label:hover div span:last-of-type {
-    width: 32px;
-  }
-}
-
-// Button object to toggle navigation state
-input#navigation + label {
+button.menu {
   position: relative;
-  width: $navigation_button_size;
-  height: $navigation_button_size;
-  cursor: pointer;
-  display: block;
-
   z-index: 999;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 
-  div {
-    margin: auto;
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    bottom: 0;
-    width: 32px;
-    height: 12px;
-
-    cursor: pointer;
-  }
-
-  // Button bars are represented as span
+  // The two bars
   span {
     position: absolute;
-    display: block;
-    width: 100%;
+    left: 7px;
+    width: 32px;
     height: 2px;
-    background-color: $color-primary;
+    background-color: $color-line;
     border-radius: 1px;
     transition: all 0.2s cubic-bezier(0.1, 0.82, 0.76, 0.965);
-    &:first-of-type {
-      top: 0;
-    }
-    &:last-of-type {
-      bottom: 0;
+
+    &:first-of-type { top: 17px; }
+    &:last-of-type { bottom: 17px; }
+  }
+
+  // Disable hover effect on mobile.
+  @media (min-width: 1024px) {
+    &:not(.open):hover {
+      span:first-of-type { width: 26px; }
+      span:last-of-type { width: 12px; }
     }
   }
 
-  // Animate menu bar on hover effect
-  &:hover {
-    // Disable hover effect on mobile.
-    @media (min-width: 1024px) {
-      span:first-of-type {
-        width: 26px;
-      }
+  // A cross
+  &.open span {
+    background-color: $menu-open-color !important;
 
-      span:last-of-type {
-        width: 12px;
-      }
+    &:first-of-type {
+      transform: rotate(45deg);
+      top: 22px;
+    }
+    &:last-of-type {
+      transform: rotate(-45deg);
+      bottom: 22px;
     }
   }
 }
 
 // Navigation Menu
-input#navigation + label +  nav {
+nav {
   position: fixed;
   top: 0;
   bottom: 0;
@@ -209,7 +262,6 @@ input#navigation + label +  nav {
       a {
         @include serif;
         & {
-          text-decoration: none;
           font-size: 3.6em;
           color: $color-on-primary;
           font-variation-settings: 'opsz' 24;
@@ -241,11 +293,11 @@ input#navigation + label +  nav {
         width: 40%;
     }
   }
-}
 
-// Animation to display navigation menu
-input#navigation:checked + label + nav {
-  visibility: visible;
-  opacity: 1;
-  transition: visibility 0s, opacity 0.2s ease-in-out;
+  // Animation to display navigation menu
+  &.open {
+    visibility: visible;
+    opacity: 1;
+    transition: visibility 0s, opacity 0.2s ease-in-out;
+  }
 }

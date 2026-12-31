@@ -1,4 +1,4 @@
-<ul class="projects" [ngClass]="{'quinconce': quinconce}">
+<ul class="projects" [class.detailed]="detailed">
   <li>
     <div class="thumbnail browser">
       <div class="window">
@@ -6,96 +6,64 @@
           <span class="dots"><i></i><i></i><i></i></span>
           <span class="url">shellui.com</span>
         </div>
-        <picture>
-          <source type="image/webp" srcset="/assets/images/shellui/website.webp" />
-          <img src="/assets/images/shellui/website.png" width="1400" height="875" loading="lazy" alt="shellui.com homepage"/>
-        </picture>
+        <img class="for-light" loading="lazy" width="1400" height="875" alt="shellui.com homepage"
+          src="/assets/images/shellui/website.webp" />
+        <img class="for-dark" loading="lazy" width="1400" height="875" alt="shellui.com homepage"
+          src="/assets/images/shellui/website-dark.webp" />
       </div>
       <img src="/assets/images/shellui/shellui_mark.svg" alt="Shellui logo" class="logo"/>
     </div>
-    <h3><span>2026 - Present</span>Shellui</h3>
-    <p>An <strong>open-source web app platform</strong> that brings independently built apps together with shared navigation, sign-in, administration, and storage.</p>
-    <ul class="badges">
-      <li>TypeScript</li>
-      <li>React</li>
-      <li>Django</li>
-    </ul>
-    <a routerLink="/projects/shellui" role="button">More about it</a>
+    <div class="text">
+      <h3><span>{{ detailed ? 'Building since 2026' : '2026 - Present' }}</span>Shellui</h3>
+      <p>An <strong>open-source web app platform</strong> that brings independently built apps together with shared navigation, sign-in, administration, and storage.</p>
+      <ul class="badges">
+        <li>TypeScript</li>
+        <li>React</li>
+        <li>Django</li>
+      </ul>
+      @if (detailed) {
+        <div class="links">
+          <a class="more" routerLink="/projects/shellui">More about Shellui <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+          <a class="website" href="https://shellui.com">shellui.com <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        </div>
+      } @else {
+        <a routerLink="/projects/shellui" role="button">More about it</a>
+      }
+    </div>
   </li>
   <li>
     <div class="thumbnail devices">
       <div class="device phone">
-        <picture>
-          <source type="image/webp" srcset="/assets/images/seven23/screens/iphone-transactions.webp" />
-          <img src="/assets/images/seven23/screens/iphone-transactions.png" width="1179" height="2556" loading="lazy" alt="Seven23 transactions on iPhone"/>
-        </picture>
+        <img class="for-light" loading="lazy" width="1179" height="2556" alt="Seven23 transactions on iPhone"
+          src="/assets/images/seven23/screens/iphone-transactions.webp" />
+        <img class="for-dark" loading="lazy" width="1179" height="2556" alt="Seven23 transactions on iPhone"
+          src="/assets/images/seven23/screens/iphone-transactions-dark.webp" />
       </div>
       <div class="device tablet">
-        <picture>
-          <source type="image/webp" srcset="/assets/images/seven23/screens/ipad-dashboard.webp" />
-          <img src="/assets/images/seven23/screens/ipad-dashboard.png" width="2388" height="1668" loading="lazy" alt="Seven23 dashboard on iPad"/>
-        </picture>
+        <img class="for-light" loading="lazy" width="2388" height="1668" alt="Seven23 dashboard on iPad"
+          src="/assets/images/seven23/screens/ipad-dashboard.webp" />
+        <img class="for-dark" loading="lazy" width="2388" height="1668" alt="Seven23 dashboard on iPad"
+          src="/assets/images/seven23/screens/ipad-dashboard-dark.webp" />
       </div>
       <img src="/assets/images/seven23/seven23_logo.svg" alt="Seven23 logo" class="logo"/>
     </div>
-    <h3><span>2011 - Present</span> Seven23</h3>
-    <p>Open-source, <strong>end-to-end encrypted</strong> budget app to track personal expenses with <strong>privacy by design</strong>.</p>
-    <ul class="badges">
-      <li>React</li>
-      <li>Redux</li>
-      <li>Django REST Framework</li>
-      <li>Docker</li>
-    </ul>
-    <a routerLink="/projects/seven23" role="button">More about it</a>
+    <div class="text">
+      <h3><span>{{ detailed ? 'Maintaining since 2011' : '2011 - Present' }}</span>Seven23</h3>
+      <p>Open-source, <strong>end-to-end encrypted</strong> budget app to track personal expenses with <strong>privacy by design</strong>.</p>
+      <ul class="badges">
+        <li>React</li>
+        <li>Redux</li>
+        <li>Django REST Framework</li>
+        <li>Docker</li>
+      </ul>
+      @if (detailed) {
+        <div class="links">
+          <a class="more" routerLink="/projects/seven23">More about Seven23 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a>
+          <a class="website" href="https://seven23.io">seven23.io <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg></a>
+        </div>
+      } @else {
+        <a routerLink="/projects/seven23" role="button">More about it</a>
+      }
+    </div>
   </li>
-  @if (quinconce) {
-    <li>
-      <div class="thumbnail">
-        <picture>
-          <source type="image/webp" srcset="/assets/images/fromedwin/fromedwin_layout.webp" />
-          <img src="/assets/images/fromedwin/fromedwin_layout.png" width="1280" height="720" loading="lazy" alt="FromEdwin screenshots"/>
-        </picture>
-        <img src="/assets/images/fromedwin/fromedwin_favicon.svg" alt="FromEdwin logo" class="logo"/>
-      </div>
-      <h3><span>2022 - 2024</span>FromEdwin</h3>
-      <p><strong>Opinionated no code monitoring tool</strong> for web projects.</p>
-      <ul class="badges">
-        <li>Django</li>
-        <li>Tailwind.css</li>
-      </ul>
-      <a routerLink="/projects/fromedwin" role="button">More about it</a>
-    </li>
-    <li>
-      <div class="thumbnail">
-        <picture>
-          <source type="image/webp" srcset="/assets/images/chefclub/chefclub-thumbnail.webp" />
-          <img src="/assets/images/chefclub/chefclub-thumbnail.png" width="1400" height="753" loading="lazy" alt="Chefclubs"/>
-        </picture>
-        <img src="/assets/images/chefclub/chefclub-logo-square.png" alt="Chefclub logo" class="logo"/>
-      </div>
-      <h3><span>2018 - 2019</span> Chefclub</h3>
-      <p>Enhancing the <strong>user experience</strong> and optimizing <strong>web performance</strong> for Chefclub's website</p>
-      <ul class="badges">
-        <li>Django</li>
-        <li>Vus.js</li>
-      </ul>
-      <a routerLink="/projects/chefclub" role="button">More about it</a>
-    </li>
-    <li>
-      <div class="thumbnail">
-        <picture>
-          <source type="image/webp" srcset="/assets/images/mozilla/note_thumbnail.webp" />
-          <img src="/assets/images/mozilla/note_thumbnail.png" width="1200" height="645" loading="lazy" alt="Notes by Firefox screenshots"/>
-        </picture>
-        <img src="/assets/images/mozilla/firefox.svg" alt="Firefox logo" class="logo"/>
-      </div>
-      <h3><span>2018</span> Notes by Firefox</h3>
-      <p><strong>Notes by Firefox</strong> is a simple, secure notepad extension for Firefox that lets you take notes on web pages.</p>
-      <ul class="badges">
-        <li>Web extention</li>
-        <li>React native</li>
-      </ul>
-      <a routerLink="/projects/mozilla" role="button">More about it</a>
-    </li>
-  }
 </ul>

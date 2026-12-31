@@ -12,12 +12,6 @@ const sharp = require('sharp');
 const root = path.join(__dirname, '..', 'src', 'assets');
 
 const jobs = [
-  { rel: 'images/chefclub/chefclub-screens.1800.jpg', max: 1800 },
-  { rel: 'images/mozilla/galery_1_screens.1800.jpg', max: 1800 },
-  { rel: 'images/mozilla/galery_1_5_screens.1800.png', max: 1800 },
-  { rel: 'images/mozilla/galery_2_list.1800.jpg', max: 1800 },
-  { rel: 'images/mozilla/galery_3_note.1800.jpg', max: 1800 },
-  { rel: 'images/mozilla/galery_4_app.1800.jpg', max: 1800 },
   { rel: 'images/seven23/screens/ipad-dashboard.png', max: 2400, lossless: true },
   { rel: 'images/seven23/screens/ipad-categories.png', max: 2400, lossless: true },
   { rel: 'images/seven23/screens/ipad-changes.png', max: 2400, lossless: true },
@@ -26,13 +20,6 @@ const jobs = [
   { rel: 'images/seven23/screens/iphone-report.png', max: 2400, lossless: true },
   { rel: 'images/seven23/screens/iphone-changes.png', max: 2400, lossless: true },
   { rel: 'images/seven23/screens/iphone-settings.png', max: 2400, lossless: true },
-  { rel: 'images/fromedwin/screenshots/dashboard.png', max: 1200 },
-  { rel: 'images/fromedwin/screenshots/availability.png', max: 1200 },
-  { rel: 'images/fromedwin/screenshots/report.png', max: 1200 },
-  { rel: 'images/fromedwin/screenshots/performances.png', max: 1200 },
-  { rel: 'images/chefclub/chefclub-thumbnail.png', max: 1400 },
-  { rel: 'images/mozilla/note_thumbnail.png', max: 1200 },
-  { rel: 'images/fromedwin/fromedwin_layout.png', max: 1280 },
   { rel: 'images/seven23/seven23_layout.png', max: 1280 },
   { rel: 'images/shellui/shellui_layout.png', max: 1280 },
   { rel: 'images/shellui/website.png', max: 1400 },

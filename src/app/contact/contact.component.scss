@@ -1,38 +1,55 @@
 @use '../../assets/scss/_variables' as *;
+@use '../../assets/scss/sections';
 
-h3 {
+header {
+  padding-top: $title-space;
+
+  @include for-phone-only { padding-top: 0; }
+}
+
+h1 { margin: 0 0 .4em; }
+
+h2 { margin: 0; }
+
+header p {
+  max-width: 40rem;
+  text-wrap: pretty;
+}
+
+header .email {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 1em;
+  gap: 1rem 1.5rem;
+  max-width: none;
+  margin: 2.5rem 0 0;
 
-  img {
-    width: 32px;
-    margin-right: 32px;
+  a {
+    @include serif;
+    & { font-size: clamp(1.25rem, 4.4vw, 2.8rem); }
+  }
+
+  button {
+    @include soft-button;
+    & {
+      min-width: 7rem;
+      border: 0;
+      font-family: inherit;
+      line-height: inherit;
+      cursor: pointer;
+    }
+
+    svg { transform: none !important; }
   }
 }
 
-h1 {
-  text-align: center;
-}
-
-h2 {
-  padding-bottom: 0.5em;
-}
-
-.email {
-  @include serif;
-  & {
-    font-size: 2em;
-    padding-top: 0px;
-    margin-top: 0px;
-  }
-
-  @include for-tablet-landscape-down {
-    font-size: 1.5em;
-  }
-
-  @include for-phone-only {
-    font-size: 1.3em;
-  }
+// The way out of the site
+.entries h3 svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: var(--sys-color-muted);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }

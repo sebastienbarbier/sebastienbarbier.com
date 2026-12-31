@@ -1,0 +1,182 @@
+{
+  "shellui": [
+    {
+      "slug": "website",
+      "title": "Website",
+      "place": "Shellui",
+      "alt": "Shellui website homepage",
+      "image": "/assets/images/shellui/website.webp",
+      "width": 1400,
+      "height": 875,
+      "blur": "url(\"data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJaQDImCHUw9e9xv3AAAD+9wXbX4DbxqnkbOlGVSe29SklacAAAA==\")",
+      "glow": "url(\"data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoQAAoAAoBCJaQAA3AA/vlYQAA=\")",
+      "dark": {
+        "image": "/assets/images/shellui/website-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAACwAwCdASoYAA8APrVKnkonJCKhsAgA4BaJZwC7ACHUbfGoEtelAAD+9o8yguwkbWe29tx6GZkwfvxnYPctYmMJOcAAAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAoAAoBCJYwCdAEPDPdi+AAA/vhutzZ1ckpMI3WIdn7shytDUiAA\")"
+      }
+    },
+    {
+      "slug": "docs",
+      "title": "Documentation",
+      "place": "Shellui",
+      "alt": "Shellui documentation",
+      "image": "/assets/images/shellui/docs.webp",
+      "width": 1400,
+      "height": 875,
+      "blur": "url(\"data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAgCdASoYAA8APrVInkmnJCKhMAgA4BaJaQAAeyAA/vNQ58cLLiXDlyAAAA==\")",
+      "glow": "url(\"data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoQAAoAAoBCJaQAA3AA/vlYQAA=\")",
+      "dark": {
+        "image": "/assets/images/shellui/docs-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABQAwCdASoYAA8APrVKnkmnJCKhMAgA4BaJaQDCgDBhf5OcAAD+86qwfrKq9Yt04aNtNItGuAAAAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAABwAQCdASoQAAoAAoBCJYwCdAGIQAD++C7Jice6Y4SbsO3J+iMAAA==\")"
+      }
+    },
+    {
+      "slug": "playground",
+      "title": "Playground",
+      "place": "Shellui",
+      "alt": "Shellui playground home with sidebar navigation and an interactive SDK demo",
+      "image": "/assets/images/shellui/shellui_layout.webp",
+      "width": 1280,
+      "height": 800,
+      "blur": "url(\"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA8APrVMoUqnJCMhsAgA4BaJZwAAW+zNyowklHGCfcAA/vTeUtDezr7DeONZS+GVa4/S5MD36BKLsMiBBHl3wCwZ227l4AA=\")",
+      "glow": "url(\"data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAoAAoBCJZQAAudcvRcaAAD+/HgX1zMkFjcRYtv2SOpd8l14MFirfxAFHsvAAAA=\")",
+      "dark": {
+        "image": "/assets/images/shellui/shellui_layout-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoYAA8APrVInkmnJCKhMAgA4BaJZwCw7CHgPe7fQAAA/vD08sc1nReG8j3O1X/1T8Yvx3yRYcAoAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACQAQCdASoQAAoAAoBCJQBOgBuYywAA/vMRWnwt54iRR0W+1NnkptX4JmJJoAAA\")"
+      }
+    }
+  ],
+  "seven23": [
+    {
+      "slug": "iphone-transactions",
+      "title": "Transactions",
+      "place": "Seven23 on iPhone",
+      "alt": "Seven23 transactions list on iPhone",
+      "image": "/assets/images/seven23/screens/iphone-transactions.webp",
+      "width": 1179,
+      "height": 2556,
+      "blur": "url(\"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoLABgAPrVKnkonJCKhsAgA4BaJYgCdACFpcRVgF1JXkAD+eMBTJ79O6sMD0q7v4cb8v6a/YQ44f3o8OK4fD1Vkh3HTp1artScPJ//M6dYAAA==\")",
+      "glow": "url(\"data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAgCdASoHABAAAoBCJagCdGuAt/8D0AMpAAD+56+1X4jIb+VPo/9fuMSuH1hXr/5Cv4rsP8G//KV5sOH8AAAA\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/iphone-transactions-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAwAwCdASoLABgAPrVKnkmnJCKhMAgA4BaJYwCw7Cz97mAAAP7wigoysX1ufe1GwxfbEGfk0Im3AOkiBTlwuFy8AAA=\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoHABAAAoBCJagCdAEO+mO0AAD+9ZXZlOszWdq8lJqX7Av7SLPqf+zYAAA=\")"
+      }
+    },
+    {
+      "slug": "ipad-dashboard",
+      "title": "Dashboard",
+      "place": "Seven23 on iPad",
+      "alt": "Seven23 dashboard on iPad",
+      "image": "/assets/images/seven23/screens/ipad-dashboard.webp",
+      "width": 2388,
+      "height": 1668,
+      "blur": "url(\"data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACQBACdASoYABEAPq1GmkmmI6KhMAwAwBWJYwCsMxGv6Etbatw/paoZ0gWZKWgA/sqRxJUG9jrGzwfhBFZxOvlK68EXB0Hg8A5GB8Z/g3CMnAg8fRoTALcMXEVK/lH2QwQa7QeXFB0HVFAA\")",
+      "glow": "url(\"data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAACwAQCdASoQAAsAAoBCJQBOgCHgZ/0AAP765BkqCk1k5R3yKt/sC/P8atyvvn7+AAA=\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/ipad-dashboard-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoYABEAPrVQoEynJKMiKAqo4BaJZQCxHy/CN4Y6ep7QAP7wscKv6nm19Od3R3Xkd+NLbqWiK0ewKELWv+9Q/nJaYJLVCkzpr6kp4xUiS4wAAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADwAQCdASoQAAsAAoBCJbACdAEO+CYf6OAA/vRlTiuUtfYzb3l8mo5RsYT+S7hw9EHaMOZQ3d8AAA==\")"
+      }
+    },
+    {
+      "slug": "ipad-categories",
+      "title": "Categories",
+      "place": "Seven23 on iPad",
+      "alt": "Seven23 categories on iPad",
+      "image": "/assets/images/seven23/screens/ipad-categories.webp",
+      "width": 2388,
+      "height": 1668,
+      "blur": "url(\"data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAADQAwCdASoYABEAPp1AmUmlpCKhN+gAsBOJZQAAjG/aTN9AH4YxHQAA/uKGrA62XcRIMMa4l5cXRxwy/9Fg9EjrA1AQAuhTBtwoZKBSXQga9omP/7YAAA==\")",
+      "glow": "url(\"data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADwAQCdASoQAAsAAoBCJZQCdH8AGDlHmDgA/vvRNiIiyfjMmbHRa64AAAA=\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/ipad-categories-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYABEAPrVSoEynJKMiKAqo4BaJZwDIXBEd3vECaYAA/vEvxSt1+2A5uNtR30mCdl8OKdHIC+DvUQg/AbUY5h7AAAA=\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADQAQCdASoQAAsAAoBCJZACdAD0cV8D4AD+8v4lv4VhU1BnARnlyM6BTvMhIAAA\")"
+      }
+    },
+    {
+      "slug": "iphone-report",
+      "title": "Spending report",
+      "place": "Seven23 on iPhone",
+      "alt": "Seven23 spending report on iPhone",
+      "image": "/assets/images/seven23/screens/iphone-report.webp",
+      "width": 1179,
+      "height": 2556,
+      "blur": "url(\"data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAADQAwCdASoLABgAPrVInkonJCKhsAgA4BaJYwC06CHcOdZ7WPUb7MAAy044KIEJ13YM82FSP8Hdul6e1IhBkDIoFhMUC1piGnVKwAAA\")",
+      "glow": "url(\"data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoHABAAAoBCJYwCdAEO92RQAP740nrE0eMW1XOFhzmOC8Sc0TRAAA==\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/iphone-report-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAAAwAwCdASoLABgAPrVKnkonJCKhsAgA4BaJZQC06DBdbXjUAP7wdPHMoYifnFKL8UpGJ3IsN3BktCj3R4AAAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAwAgCdASoHABAAAoBCJZgCdAEQ/eXajEdAAAD+9FJdC4XueTfWsDxj0vOWkaugAAA=\")"
+      }
+    },
+    {
+      "slug": "iphone-changes",
+      "title": "Currencies",
+      "place": "Seven23 on iPhone",
+      "alt": "Seven23 currency list on iPhone",
+      "image": "/assets/images/seven23/screens/iphone-changes.webp",
+      "width": 1179,
+      "height": 2556,
+      "blur": "url(\"data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAADQAwCdASoLABgAPrVKnkmnJCKhMAgA4BaJYgCdAB9DFbhpvSFNGnAA997qa+z+28qYUPs5mfBy8O9iQNFsUnwb1r0UFVpELO1SOoTaZIZ1ucgAAAA=\")",
+      "glow": "url(\"data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAABwAgCdASoHABAAAoBCJaACdGuAwQD1/wPRAK14AP740nq+Hn48PvKRP1213KNnE4SJzpiQAAA=\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/iphone-changes-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAABQAwCdASoLABgAPrVKoUqnJCMhsAgA4BaJYwCnFDKIiWvBAAD+8MZPU3DSxd81hl1h9XEqcUjbxIwW8k04cHm87hgAAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAAAQAgCdASoHABAAAoBCJQBOj+ADM/7pWQYAAP70edz1YU+BEcFogrvGzO2NHOv0AAA=\")"
+      }
+    },
+    {
+      "slug": "ipad-search",
+      "title": "Search",
+      "place": "Seven23 on iPad",
+      "alt": "Seven23 search on iPad",
+      "image": "/assets/images/seven23/screens/ipad-search.webp",
+      "width": 2388,
+      "height": 1668,
+      "blur": "url(\"data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoYABEAPqlEnUmmI6MhMAwAwBUJYwAAXiGd8GHcoIAA/pwc8KgNUhDJ4/6tzrkd6Okh8c8tCPCeLPvdeh+LA4AA\")",
+      "glow": "url(\"data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAQCdASoQAAsAAoBCJYwCdDiAAUo95KAA/vpZAlSZLLVWyS2pTzHhjkwk4AAA\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/ipad-search-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYABEAPrVUpE0nJKOiKAgA4BaJZwDH5BEc2y0xbhQqHgAA/vLyySarFmu0vFNBf0BC1lxIyFu95DxwA0JD7lDBmVqPkj5SAAA=\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABQAQCdASoQAAsAAoBCJQBOgDEIAP7xpKNPfrzn6BtePicvtkd/o95sf1gAAA==\")"
+      }
+    },
+    {
+      "slug": "ipad-changes",
+      "title": "Currency changes",
+      "place": "Seven23 on iPad",
+      "alt": "Seven23 currency changes on iPad",
+      "image": "/assets/images/seven23/screens/ipad-changes.webp",
+      "width": 2388,
+      "height": 1668,
+      "blur": "url(\"data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAAAQBACdASoYABEAPqVGmUmmJCKhN/qoAMAUiUAU6agAHQDdHwALvdrNAAD+4oSVcgnyHEBmb7X13ImDlnt3LQ1ASLDPTKhdFsiJ6xTvBSnOwb3p6xEthldo+w622RYAlhwoQUIAmQRDKr4aTmSWsimZ48reqD3AAAA=\")",
+      "glow": "url(\"data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADwAQCdASoQAAsAAoBCJYgCdH8AGBotswAA/vvROKRNBc+9sY/P/we04eArxawR8/iIcbdGgAA=\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/ipad-changes-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADwAwCdASoYABEAPrVQo0unJKMlKAqo4BaJYwCdIHABfxDWY/vagpAAAP7xL9aTTFpUDRoIHvwd0VUj3tIUam/6DrDlDwFkgA7+0v98OsCzsWK7YLQQg5tQAAA=\")",
+        "glow": "url(\"data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAADQAQCdASoQAAsAAoBCJagCdAD0epCMAAD+8TvgkkHMNe1wItvNXzMWuT3iwdudBtcNtoDeAAA=\")"
+      }
+    },
+    {
+      "slug": "iphone-settings",
+      "title": "Settings",
+      "place": "Seven23 on iPhone",
+      "alt": "Seven23 settings on iPhone",
+      "image": "/assets/images/seven23/screens/iphone-settings.webp",
+      "width": 1179,
+      "height": 2556,
+      "blur": "url(\"data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoLABgAPrVInkmnJCKhMAgA4BaJZwDE2CICF05baHViEgAAy043W3aebheJJxFjVlWO1eBIboSyboAA\")",
+      "glow": "url(\"data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAQCdASoHABAAAoBCJZQCdH8AGJwWUAAA/vmKccOVQ1yQNU+TEy9yx1AAAA==\")",
+      "dark": {
+        "image": "/assets/images/seven23/screens/iphone-settings-dark.webp",
+        "blur": "url(\"data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAABwAwCdASoLABgAPrVKoEonJCMhsAgA4BaJZwCw7DKLRwkW1AAA/vCKEAO/I3H6BXF2pZVwkqBgAA==\")",
+        "glow": "url(\"data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAABwAQCdASoHABAAAoBCJZQCdAFAAAD+8KJYnRH97jHcBL1MvPZO9LPTPAA=\")"
+      }
+    }
+  ]
+}

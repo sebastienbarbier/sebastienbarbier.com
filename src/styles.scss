@@ -3,7 +3,4 @@
 
 @use "./assets/scss/fonts";
 @use "./assets/scss/theme" as *;
-
-.content {
-  padding-top: 100px;
-}
+@use "./assets/scss/placeholders";

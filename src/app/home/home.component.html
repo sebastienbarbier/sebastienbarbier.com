@@ -1,22 +1,67 @@
-<div class="wrapper">
-  <div class="container">
-    <header id="home">
-      <h1>Hi, I’m Sébastien,<br/>I am a full-stack developer with over sixteen years of work experience.</h1>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/sebbarbier/" role="button"><img src="/assets/images/logos/linkedin_logo_gold.svg" alt="Linkedin logo" /></a><li>
-        <li><a href="https://github.com/sebastienbarbier/" role="button"><img src="/assets/images/logos/github_logo_gold.svg" alt="Github logo" /></a><li>
-        <li><a href="https://x.com/SebBarbier" role="button"><img src="/assets/images/logos/x_logo.png" alt="x.com logo" /></a><li>
-        <li><a href="https://instagram.com/sebastienbarbier/" role="button"><img src="/assets/images/logos/instagram_logo_gold.svg" alt="Instagram logo" /></a><li>
-        <li><a routerLink="/contact" role="button" class="btn small">Contact me</a><li>
-      </ul>
+<div class="wrapper pt">
+  <div class="container pb">
+    <header>
+      <!-- Easter egg: the same person, a few years earlier. On hover, or with a tap. -->
+      <figure [style.cursor]="cursor()" [class.kid]="kid()"
+        (pointerenter)="onPhotoEnter($event)" (pointerleave)="onPhotoLeave($event)" (pointerup)="onPhotoTap($event)">
+        <picture>
+          <source type="image/webp" srcset="/assets/images/ressources/sebastienbarbier_profile_1024.webp" />
+          <!-- For image search: the same address as in index.html, the sitemap and Resources -->
+          <img src="/assets/images/ressources/sebastienbarbier_profile_1024.jpg" width="1024" height="1024" fetchpriority="high" alt="Sébastien Barbier lying on a wooden deck at dusk, with the New York skyline behind him." />
+        </picture>
+        <picture aria-hidden="true">
+          <source type="image/webp" srcset="/assets/images/ressources/sebastienbarbier_kid_800.webp" />
+          <img src="/assets/images/ressources/sebastienbarbier_kid_512.jpg" width="512" height="512" fetchpriority="low" alt="" />
+        </picture>
+      </figure>
+      <div>
+        <h1>Hi, I’m Sébastien.<br />I turn early ideas into products people rely on.</h1>
+        <p>I’m a product engineer with a full-stack background. I work with AI agents to design, build and run web products.</p>
+        <p>I’m currently building <a routerLink="/projects/shellui">Shellui</a>, an open-source platform that brings independently built web apps together. Before that, I worked on an agentic AI platform for financial services at Unique AG.</p>
+        <p>I’m based in Zürich<app-clock></app-clock>.</p>
+        <ul class="links">
+          <li><a routerLink="/contact">Contact me</a></li>
+          <li><a href="https://www.linkedin.com/in/sebbarbier/">LinkedIn</a></li>
+          <li><a href="https://github.com/sebastienbarbier/">GitHub</a></li>
+          <li><a href="https://x.com/SebBarbier/">X</a></li>
+          <li><a href="https://instagram.com/sebastienbarbier/">Instagram</a></li>
+        </ul>
+      </div>
     </header>
 
     <h2>Projects</h2>
-
     <app-projects></app-projects>
+    <p class="more projects"><a routerLink="/projects">More about my projects <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a></p>
 
-    <a routerLink="/projects" role="button" class="btn centered mt mb">See more projects</a>
+    <div class="split">
+      <h2>Experience</h2>
+      <div>
+        <ul class="entries">
+          @for (job of experience; track job.name) {
+            <li>
+              <h3>{{ job.name }}</h3>
+              <span class="date">{{ job.date }}</span>
+              <p>{{ job.summary }}</p>
+            </li>
+          }
+        </ul>
+        <p class="more"><a routerLink="/resume">Full resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a></p>
+      </div>
+    </div>
+
+    <h2 class="photos-title">Photos</h2>
+    <div class="photos">
+      @for (pair of photos; track $index) {
+        <div>
+          @for (photo of pair; track photo.slug) {
+            <a [routerLink]="['/photos', photo.slug]" [style.--ratio]="photo.width / photo.height">
+              <app-photo-image [photo]="photo" sizes="(min-width: 600px) 38vw, 60vw" />
+            </a>
+          }
+        </div>
+      }
+    </div>
+    <p class="more"><a routerLink="/photos">All photos <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg></a></p>
   </div>
-  <app-logos></app-logos>
   <route-footer></route-footer>
 </div>

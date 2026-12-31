@@ -1,0 +1,181 @@
+@use '../../assets/scss/_variables' as *;
+
+// The whole screen, without scrolling. The bar below the photo is as high as the site header
+// above it, so the photo is in the middle, and the buttons never move from one photo to another.
+.viewer {
+  --bar: 106px;
+  --side: 50px;
+
+  overflow: hidden;
+
+  @include for-tablet-landscape-down {
+    --bar: 86px;
+    --side: 20px;
+  }
+}
+
+// A hint of the colors of the photo. Each layer has its own opacity: one opacity for both
+// would make the browser prepare them together, on the whole screen, for every frame.
+.ambience div {
+  --glow: .14;
+
+  :host-context([data-theme="dark"]) & {
+    --glow: .15;
+    background-image: var(--image-dark, var(--image));
+  }
+
+  position: absolute;
+  inset: 0;
+  opacity: var(--glow);
+  background-image: var(--image);
+  background-size: 100% 100%;
+
+  &.entering { animation: glow-in .5s ease backwards; }
+  &.leaving { animation: glow-out .5s ease forwards; }
+}
+
+@keyframes glow-in {
+  from { opacity: 0; }
+}
+
+@keyframes glow-out {
+  to { opacity: 0; }
+}
+
+// From one photo to another, both slide a little in the direction of the arrow
+.entering { animation: enter .28s cubic-bezier(.2, 0, 0, 1) .06s backwards; }
+
+.leaving {
+  pointer-events: none;
+  animation: leave .15s ease-out forwards;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--from) * var(--slide)));
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+    transform: translateX(calc(var(--from) * var(--slide) * -.6));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entering { animation: none !important; }
+
+  .leaving { visibility: hidden; }
+}
+
+figure {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--bar);
+  min-height: 0;
+  margin: 0;
+  padding: var(--bar) var(--side) 0;
+}
+
+app-photo-image {
+  --slide: 24px;
+
+  grid-area: 1 / 1;
+  place-self: center;
+  width: min(100%, (100dvh - 2 * var(--bar)) * var(--ratio));
+  height: auto;
+  aspect-ratio: var(--ratio);
+
+  // Screenshots can have the color of the page: a thin line shows where they end
+  &.screen {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, $color-line 14%, transparent);
+    overflow: hidden;
+  }
+}
+
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  grid-area: 2 / 1;
+  min-width: 0;
+}
+
+.names {
+  --slide: 10px;
+
+  display: grid;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+
+  > div {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+}
+
+h1, p {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+h1 {
+  padding: 0;
+  font-size: 1.5rem;
+  line-height: 1.3;
+
+  @include for-phone-only { font-size: 1.2rem; }
+}
+
+p {
+  // Darker than the muted color, which is hard to read over some tints
+  color: color-mix(in srgb, $color-on-background 78%, $color-background);
+  font-size: .9rem;
+}
+
+nav {
+  display: flex;
+  flex-shrink: 0;
+  gap: .5rem;
+}
+
+.all,
+.arrow {
+  @include soft-button;
+
+  & {
+    box-sizing: border-box;
+    justify-content: center;
+    height: 44px;
+    min-width: 44px;
+    padding-block: 0;
+    // Lets the colors behind show through
+    background: color-mix(in srgb, $color-line 7%, transparent);
+  }
+
+  &:hover,
+  &:focus-visible { background: color-mix(in srgb, $color-line 13%, transparent); }
+
+  svg { transform: none !important; }
+}
+
+.arrow { padding-inline: 0; }
+
+.all {
+  @include for-phone-only {
+    padding-inline: 0;
+
+    span { display: none; }
+  }
+}
+
+// Keeps the other arrow in its place on the first and last photos
+span.arrow { visibility: hidden; }

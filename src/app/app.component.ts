@@ -2,20 +2,22 @@ import {
   Component,
   OnInit,
   Inject,
+  inject,
   Renderer2,
-  ElementRef,
   PLATFORM_ID,
   ChangeDetectionStrategy,
   HostBinding,
+  HostListener,
 } from "@angular/core";
 import {
   Router,
   NavigationStart,
   NavigationEnd,
-  RouteConfigLoadStart,
-  RouteConfigLoadEnd,
   RouterOutlet,
 } from "@angular/router";
+import { PostHeader } from "./posts/post-header";
+import { PageMotion } from "./shared/page-motion.service";
+import { ThemeService } from "./shared/theme.service";
 import { routerTransition } from "./router.animations";
 
 import { isPlatformBrowser, DOCUMENT } from "@angular/common";
@@ -36,12 +38,12 @@ export class AppComponent implements OnInit {
    * It also include some logic regarding Angular for smooth transitions between pages.
    **/
 
-  navigationMenuStatus: Boolean;
-  path: string;
-  headerState: string;
-  hideMenuAnimation: Boolean;
+  readonly postHeader = inject(PostHeader);
+  readonly themes = inject(ThemeService);
+  private readonly motion = inject(PageMotion);
+  menuOpen = false;
   // Boolean to toggle the logo opacity effect
-  contentIsScrolledTop: Boolean;
+  contentIsScrolledTop = false;
 
   // Skip enter animations on first paint / hydration so prerendered HTML does not flash.
   @HostBinding("@.disabled")
@@ -52,58 +54,34 @@ export class AppComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private element: ElementRef,
     private renderer: Renderer2,
     private titleService: Title,
     private metaService: Meta,
     @Inject(PLATFORM_ID) private platformId: Object,
     @Inject(DOCUMENT) private _document: Document,
-  ) {
-    this.navigationMenuStatus = false;
-    this.hideMenuAnimation = true;
-    this.contentIsScrolledTop = false;
+  ) {}
 
-    this.path = "";
-    this.headerState = "";
-  }
-
-  closeNavigation() {
-    this.navigationMenuStatus = false;
+  // Before the page, where Escape can have another meaning
+  @HostListener("document:keydown.escape", ["$event"])
+  closeMenu(event: Event) {
+    if (!this.menuOpen) return;
+    this.menuOpen = false;
+    event.stopPropagation();
+    this._document.querySelector<HTMLElement>("button.menu")?.focus();
   }
 
   ngOnInit() {
+    if (isPlatformBrowser(this.platformId)) this.motion.start();
     this.router.events.subscribe((event) => {
       // Main instanceof event:
       // NavigationStart, NavigationEnd, NavigationCancel, NavigationError, RoutesRecognized
       if (event instanceof NavigationStart) {
-        // On page change, we close navigation menu
-        if (this.navigationMenuStatus === true) {
-          this.navigationMenuStatus = !this.navigationMenuStatus;
-        }
-      }
-      // Start loading animation on menu icon
-      if (event instanceof RouteConfigLoadStart && !this.hideMenuAnimation) {
-        this._document
-          .getElementById("navigation__button")
-          ?.classList.add("isLoading");
-      }
-      // Stop loading animation on menu icon
-      if (event instanceof RouteConfigLoadEnd && !this.hideMenuAnimation) {
-        this._document
-          .getElementById("navigation__button")
-          ?.classList.remove("isLoading");
+        this.menuOpen = false;
       }
       if (event instanceof NavigationEnd) {
-        this.path = event.url;
-        // We enable overflow on body if fullscreen action had disabled it
-        this._document.body.style.overflow = "auto";
-
-        if (this.hideMenuAnimation) {
-          this.hideMenuAnimation = false;
-          // Re-enable route/page animations after the first paint.
-          if (isPlatformBrowser(this.platformId)) {
-            this.animationsDisabled = false;
-          }
+        // Re-enable route/page animations after the first paint.
+        if (isPlatformBrowser(this.platformId)) {
+          this.animationsDisabled = false;
         }
 
         /**
@@ -111,13 +89,17 @@ export class AppComponent implements OnInit {
          *
          **/
         const SCROLL_PX_TRIGGER_HEADER_ANIMATION = 40;
+        if (/^\/posts(?:[/?#]|$)/.test(event.urlAfterRedirects)) {
+          return;
+        }
         const wrappers = this._document.getElementsByClassName("wrapper");
         if (wrappers.length != 0) {
           const element = wrappers[wrappers.length - 1];
 
           if (element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION) {
             setTimeout(() => {
-              this.contentIsScrolledTop = true;
+              // Coming back to the photos restores the position meanwhile
+              this.contentIsScrolledTop = element.scrollTop < SCROLL_PX_TRIGGER_HEADER_ANIMATION;
             }, 400);
           }
 
@@ -140,13 +122,6 @@ export class AppComponent implements OnInit {
      **/
     this.updatePageSeo(outlet);
 
-    // Update theme value (light/dark) based on route description
-    this.renderer.setAttribute(
-      this.renderer.parentNode(this.element.nativeElement),
-      "class",
-      outlet.activatedRouteData.theme,
-    );
-
     // Return state
     return outlet.activatedRouteData.state;
   }
@@ -154,10 +129,11 @@ export class AppComponent implements OnInit {
   private updatePageSeo(outlet: RouterOutlet) {
     const data = outlet.activatedRouteData;
     const is404 = data.state === "404";
+    this.setProfile(data.state === "home");
     const title = data.title
-      ? `${data.title} - Sébastien Barbier`
+      ? `${data.title} | Sébastien Barbier`
       : data.state === "home"
-        ? "Sébastien Barbier | Staff Software Engineer in Zürich"
+        ? "Sébastien Barbier | Product Engineer in Zürich"
         : "Sébastien Barbier";
     const description: string = data.description || "";
 
@@ -176,7 +152,7 @@ export class AppComponent implements OnInit {
       return;
     }
 
-    this.metaService.removeTag('name="robots"');
+    this.metaService.updateTag({ name: "robots", content: "max-image-preview:large" });
 
     const canonicalUrl = this.canonicalUrlFor(this.router.url);
     this.setCanonicalLink(canonicalUrl);
@@ -243,6 +219,28 @@ export class AppComponent implements OnInit {
       this.renderer.appendChild(this._document.head, link);
     }
     this.renderer.setAttribute(link, "href", url);
+  }
+
+  /** Tells search engines that the home page is about the person described in index.html. */
+  private setProfile(isHome: boolean) {
+    const script = this._document.getElementById("profile");
+    if (!isHome) {
+      script?.remove();
+      return;
+    }
+    if (script) return;
+    const profile = this.renderer.createElement("script");
+    this.renderer.setAttribute(profile, "type", "application/ld+json");
+    this.renderer.setAttribute(profile, "id", "profile");
+    const content = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: this.siteOrigin,
+      mainEntity: { "@type": "Person", "@id": `${this.siteOrigin}/#person`, name: "Sébastien Barbier" },
+      primaryImageOfPage: { "@id": `${this.siteOrigin}/#portrait` },
+    });
+    this.renderer.appendChild(profile, this.renderer.createText(content));
+    this.renderer.appendChild(this._document.head, profile);
   }
 
   private removeCanonicalLink() {

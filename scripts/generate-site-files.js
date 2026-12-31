@@ -13,9 +13,20 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const APP_DIR = path.join(ROOT, 'src', 'app');
 const APP_ROUTES = path.join(APP_DIR, 'app.routes.ts');
+const PHOTOS_FILE = path.join(APP_DIR, 'photos', 'photos.json');
+const SCREENS_FILE = path.join(APP_DIR, 'projects', 'screens.json');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
+// Photos of Sébastien, for image search. The same addresses as on the pages and in index.html.
+const PORTRAIT = '/assets/images/ressources/sebastienbarbier_profile_1024.jpg';
+const PORTRAITS = {
+  '/': PORTRAIT,
+  '/resources': PORTRAIT,
+  '/photos/times-square': '/assets/photos/times-square-960.webp',
+};
+// Old projects, removed: their addresses are sent to the Projects page. Also listed in projects-routing.module.ts.
+const REMOVED_PROJECTS = ['fromedwin', 'mozilla', 'chefclub'];
 
 function read(file) {
   return fs.readFileSync(file, 'utf8');
@@ -77,6 +88,16 @@ function collectRoutes() {
     const parent = joinUrl(route.path);
     urls.add(parent);
 
+    if (route.path === 'photos') {
+      for (const { slug } of JSON.parse(read(PHOTOS_FILE))) urls.add(joinUrl(parent, slug));
+    }
+
+    if (route.path === 'projects') {
+      for (const [project, screens] of Object.entries(JSON.parse(read(SCREENS_FILE)))) {
+        for (const { slug } of screens) urls.add(joinUrl(parent, project, slug));
+      }
+    }
+
     if (!route.loadChildren) {
       continue;
     }
@@ -104,6 +125,9 @@ function collectRoutes() {
   });
 }
 
+/** The page of a screenshot: it exists, but only its project is worth finding in a search. */
+const isScreen = (route) => /^\/projects\/[^/]+\/[^/]+$/.test(route);
+
 function writePaths(routes) {
   const lines = routes.join('\n') + '\n';
   fs.writeFileSync(PATHS_FILE, lines);
@@ -112,16 +136,19 @@ function writePaths(routes) {
 function writeSitemap(routes) {
   const lastmod = new Date().toISOString().slice(0, 10);
   const urls = routes
-    .filter((route) => route !== '/404')
+    .filter((route) => route !== '/404' && !isScreen(route))
     .map((route) => {
       const loc = route === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${route}`;
-      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
+      const image = PORTRAITS[route]
+        ? `    <image:image>\n      <image:loc>${SITE_ORIGIN}${PORTRAITS[route]}</image:loc>\n    </image:image>\n`
+        : '';
+      return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n${image}  </url>`;
     })
     .join('\n');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Generated from Angular routes. Do not edit. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls}
 </urlset>
 `;
@@ -137,10 +164,13 @@ function writeDistRedirects(routes) {
   }
 
   const projectRoutes = routes.filter(
-    (route) => route === '/projects' || route.startsWith('/projects/'),
+    (route) => route === '/projects' || (route.startsWith('/projects/') && !isScreen(route)),
   );
-  for (const dest of projectRoutes) {
-    const from = dest.replace(/^\/projects/, '/works');
+  const redirects = projectRoutes.map((dest) => [dest.replace(/^\/projects/, '/works'), dest]);
+  for (const name of REMOVED_PROJECTS) {
+    redirects.push([`/projects/${name}`, '/projects'], [`/works/${name}`, '/projects']);
+  }
+  for (const [from, dest] of redirects) {
     const dir = path.join(distEn, ...from.slice(1).split('/'));
     fs.mkdirSync(dir, { recursive: true });
     fs.writeFileSync(
@@ -161,7 +191,7 @@ function writeDistRedirects(routes) {
 `,
     );
   }
-  console.log(`Wrote ${projectRoutes.length} /works → /projects redirects in dist/en`);
+  console.log(`Wrote ${redirects.length} redirects in dist/en`);
 }
 
 function writeDist404Page() {

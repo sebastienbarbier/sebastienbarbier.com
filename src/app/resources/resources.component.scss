@@ -1,15 +1,10 @@
 @use '../../assets/scss/_variables' as *;
 
-h1 {
-  text-align: center;
-}
-
 h2 {
   padding-bottom: 0.5em;
 }
 
 .intro {
-  text-align: center;
   opacity: 0.8;
   margin-top: 0;
   margin-bottom: 3em;
@@ -58,6 +53,9 @@ h2 {
   &.logo img {
     width: 88%;
   }
+
+  // Black letters, so always on a light background
+  &.logo:not(.dark) { background: #f2edea; }
 
   &.dark {
     background: $color-primary;

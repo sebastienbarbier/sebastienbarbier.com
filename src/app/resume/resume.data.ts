@@ -1,6 +1,27 @@
 export default {
   experiences: [
     {
+      name: "Shellui",
+      company: "Shellui",
+      url: "shellui.com",
+      location: "Zürich, Switzerland",
+      type: "Self-directed",
+      logo: "/assets/images/shellui/shellui_mark.svg",
+      positions: [
+        {
+          title: "Creator and Product Engineer",
+          date: {
+            start: new Date("January 01, 2026"),
+            end: null,
+          },
+          description: `- Design and build Shellui, an open-source platform that brings independently built web apps together, with shared navigation, themes, settings, and sign-in.
+- Develop the shell, CLI, and SDK in TypeScript and React, with support for Tauri desktop builds.
+- Build the self-hosted services for identity and storage (Python, Django), email, and preview deployments.
+- Give AI agents access to these services through MCP.`,
+        },
+      ],
+    },
+    {
       name: "Unique AG",
       company: "sebastienbarbier",
       location: "Zürich, Switzerland / Remote",
@@ -217,10 +238,15 @@ export default {
       university: "University of Franche-Comté, Science and technology",
       location: "Besançon, France",
       internship: {
-        company: "MagicLabVision Laboratory",
+        company: "Magic Vision Lab",
         location: "Adelaide, Australia",
         description:
           "Joined a research team developing an augmented reality application using Python.",
+        links: [
+          { name: "Website", label: "Website of the lab", url: "https://www.magicvisionlab.com" },
+          { name: "PDF", label: "PDF of the research paper", url: "https://www.magicvisionlab.com/pub/sandor_ismar09/paper.pdf" },
+          { name: "Video", label: "Video of the research project", url: "https://www.youtube.com/watch?v=LoD6vhR3Ff4" },
+        ],
         duration_in_months: 3,
       },
     },
@@ -272,7 +298,7 @@ export default {
     },
     {
       date: new Date("April 01, 2022"),
-      name: "Devvox France",
+      name: "Devoxx France",
       location: "Paris, France",
     },
     {
@@ -288,7 +314,7 @@ export default {
     {
       date: new Date("January 01, 2020"),
       name: "FOSDEM",
-      location: "Bruxelles, Belgium",
+      location: "Brussels, Belgium",
     },
     {
       date: new Date("May 01, 2019"),
@@ -333,7 +359,7 @@ export default {
     {
       date: new Date("January 01, 2015"),
       name: "FOSDEM",
-      location: "Bruxelles, Belgium",
+      location: "Brussels, Belgium",
     },
     {
       date: new Date("May 01, 2014"),

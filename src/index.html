@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Sébastien Barbier | Staff Software Engineer in Zürich</title>
+    <title>Sébastien Barbier | Product Engineer in Zürich</title>
     <base href="/" />
     <link
       rel="apple-touch-icon"
@@ -33,19 +33,33 @@
       name="msapplication-config"
       content="/assets/favicon/browserconfig.xml"
     />
+    <!-- Theme, before the first paint: the choice of the visitor, or else the system -->
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
     <!-- Critical shell: src/critical-shell.css (inlined for first paint) -->
     <style id="critical-shell">:root {
+  color-scheme: light;
   --sys-color-background: #f8f5f2;
   --sys-color-on-background: #202124;
   --sys-color-surface: #f2edea;
   --sys-color-on-surface: #202124;
   --sys-color-primary: #1f1d1d;
   --sys-color-on-primary: #e8eaed;
-  --sys-color-secondary: #a37200;
+  --sys-color-secondary: #906200;
   --sys-color-on-secondary: #fff9eb;
   --sys-color-secondary-variant: #dbb778;
   --sys-color-on-secondary-variant: #202124;
   --sys-color-shadow: #16161d;
+  --sys-color-muted: #625e5a;
+  --sys-color-line: #1f1d1d;
+  --sys-color-line-soft: #bbb;
+  --comp-logo-color: #16161d;
   --sys-typeface-serif-variable: "Source Serif Variable", "Source Serif", Arial, serif;
   --sys-typeface-sans-variable: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
   --sys-typeface-serif: "Source Serif", Arial, serif;
@@ -54,6 +68,27 @@
   --comp-title-font-family: "Source Serif Variable", "Source Serif", Arial, serif;
   --comp-title-headline-color: #202124;
   --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
+}
+
+@media not print {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --sys-color-background: #1f1d1d;
+    --sys-color-on-background: #d2ccc7;
+    --sys-color-surface: #2a2726;
+    --sys-color-on-surface: #d2ccc7;
+    --sys-color-primary: #161414;
+    --sys-color-on-primary: #d2ccc7;
+    --sys-color-secondary: #dbb778;
+    --sys-color-on-secondary: #1f1d1d;
+    --sys-color-shadow: #000;
+    --sys-color-muted: #aba49e;
+    --sys-color-line: #d2ccc7;
+    --sys-color-line-soft: #4d4845;
+    --comp-logo-color: #e3ded9;
+    --comp-title-color: #e3ded9;
+    --comp-title-headline-color: #e3ded9;
+  }
 }
 
 html {
@@ -144,6 +179,10 @@ h2 {
   flex-direction: column;
 }
 
+.wrapper.pt {
+  padding-top: 130px;
+}
+
 .wrapper > .container {
   flex: 1 1 auto;
 }
@@ -153,8 +192,19 @@ h2 {
   flex-shrink: 0;
 }
 
+.wrapper .container > h1:first-child {
+  margin-top: clamp(1rem, 6vh, 4rem);
+}
+
+@media (max-width: 599px) {
+  .wrapper .container > h1:first-child {
+    margin-top: 0;
+  }
+}
+
 .wrapper .container {
   max-width: 1200px;
+  /* The full width from the start, not the width of the content loaded so far */
   margin: auto;
   padding-right: env(safe-area-inset-right);
   padding-left: env(safe-area-inset-left);
@@ -162,6 +212,7 @@ h2 {
 
 @media (min-width: 900px) {
   .wrapper .container {
+    width: calc(100% - 160px);
     padding-left: 80px;
     padding-right: 80px;
   }
@@ -169,6 +220,7 @@ h2 {
 
 @media (max-width: 899px) {
   .wrapper .container {
+    width: calc(100% - 100px);
     padding-left: 50px;
     padding-right: 50px;
   }
@@ -176,25 +228,10 @@ h2 {
 
 @media (max-width: 599px) {
   .wrapper .container {
+    width: calc(100% - 40px);
     padding-left: 20px;
     padding-right: 20px;
   }
-}
-
-a.btn {
-  display: flex;
-  justify-content: center;
-  color: var(--sys-color-secondary);
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  padding: 16px 40px;
-}
-
-a.btn.small {
-  letter-spacing: 1px;
-  font-size: 0.7em;
-  padding: 4px 10px;
-  font-weight: 600;
 }</style>
     <link
       rel="preload"
@@ -224,7 +261,7 @@ a.btn.small {
     />
     <meta
       name="keywords"
-      content="Sébastien Barbier, staff software engineer, Shellui, TypeScript, React, Python, Django, microfrontends, Zürich, Switzerland, Seven23, open source."
+      content="Sébastien Barbier, product engineer, AI agents, Shellui, TypeScript, React, Python, Django, microfrontends, Zürich, Switzerland, Seven23, open source."
     />
   </head>
   <body id="body">
@@ -233,11 +270,35 @@ a.btn.small {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://sebastienbarbier.com/#website",
+            "name": "Sébastien Barbier",
+            "alternateName": "sebastienbarbier.com",
+            "url": "https://sebastienbarbier.com/",
+            "publisher": {
+              "@id": "https://sebastienbarbier.com/#person"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "https://sebastienbarbier.com/#person",
             "email": "mailto:contact@sebastienbarbier.com",
-            "image": "https://sebastienbarbier.com/assets/images/ressources/sebastienbarbier_profile_1024.jpg",
-            "jobTitle": "Staff Software Engineer",
+            "image": [
+              {
+                "@type": "ImageObject",
+                "@id": "https://sebastienbarbier.com/#portrait",
+                "url": "https://sebastienbarbier.com/assets/images/ressources/sebastienbarbier_profile_1024.jpg",
+                "width": 1024,
+                "height": 1024,
+                "caption": "Sébastien Barbier"
+              },
+              {
+                "@type": "ImageObject",
+                "url": "https://sebastienbarbier.com/assets/photos/times-square-960.webp",
+                "caption": "Sébastien Barbier in Times Square, New York"
+              }
+            ],
+            "jobTitle": "Product Engineer",
             "name": "Sébastien Barbier",
             "givenName": "Sébastien",
             "alternateName": "Sebastien Barbier",

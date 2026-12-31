@@ -1,7 +1,14 @@
 @use '../../assets/scss/_variables' as *;
 
 .presentation {
-  display: flex;
+  // Two columns for each fact
+  @include for-tablet-landscape-up {
+    @include columns;
+
+    dl { grid-column: span 2; }
+  }
+
+  @include for-tablet-landscape-down { display: flex; }
   width: 100%;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -82,7 +89,7 @@ ul.experiences {
         content: '';
         width: 50%;
         height: 1px;
-        background: black;
+        background: $color-line;
         margin: auto;
         opacity: 0.6;
         position: relative;
@@ -106,12 +113,12 @@ ul.experiences {
         justify-content: start;
       }
       img {
-        max-width: $asideWidth;
-        max-height: 3em;
-        filter: grayscale(100%);
+        // The proportions come from _placeholders.scss, known before the logo arrives
+        width: min(#{$asideWidth}, 3em * var(--ratio));
+        height: auto;
+        filter: var(--comp-logo-filter);
         @include for-phone-only {
-          max-width: $asideWidth * 2;
-          max-height: auto;
+          width: min(#{$asideWidth * 2}, 3em * var(--ratio));
         }
       }
     }
@@ -199,7 +206,7 @@ ul.experiences {
       padding: 0 18px 0 0;
       img {
         width: 60px;
-        filter: grayscale(100%);
+        filter: var(--comp-logo-filter);
       }
     }
   }
@@ -233,8 +240,28 @@ ul.education {
     .internship {
       margin: 0;
       margin-bottom: 8px;
-      opacity: 0.7;
+      // Not opacity, which would also fade the link on hover
+      color: color-mix(in srgb, $color-on-background 70%, $color-background);
       font-size: 0.9em;
+
+      .links {
+        display: flex;
+        gap: 1rem;
+        margin-top: .15rem;
+        font-size: .9em;
+      }
+
+      // As quiet as the text above, with a thin line to tell they are links
+      a {
+        color: inherit !important;
+        text-decoration-color: color-mix(in srgb, currentColor 40%, transparent) !important;
+
+        &:hover,
+        &:focus-visible {
+          color: $color-secondary !important;
+          text-decoration-color: currentColor !important;
+        }
+      }
     }
   }
 }
@@ -266,8 +293,6 @@ table {
   }
 }
 
-// Radar graph with revelevant skills
-
 h2 {
   clear: both;
   margin-bottom: 1.2em;
@@ -281,32 +306,5 @@ h2.relevantSkills {
   margin-bottom: 0.4em;
 }
 
-h2.relevantSkills + div {
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 40px;
-
-  @include for-desktop-down {
-    flex-direction: column;
-    gap: 20px;
-    align-items: flex-start;
-  }
-
-  .radarGraph {
-    width: 50%;
-    aspect-ratio: 16 / 9;
-    margin-bottom: 30px;
-    @include for-desktop-down {
-      width: 100%;
-      max-height: 280px;
-      margin-bottom: 0px;
-    }
-    @include for-phone-only {
-      max-height: 320px;
-      margin-bottom: 0px;
-    }
-  }
-}
-
+// Keeps the space above its first title
+h2.relevantSkills + div { display: flow-root; }

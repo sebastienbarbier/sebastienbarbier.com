@@ -1,6 +1,9 @@
-
 @use '../../assets/scss/_variables' as *;
 
-h3, h2 {
-  clear: both;
+h1 { margin-bottom: .3em; }
+
+.intro {
+  max-width: 40rem;
+  margin: 0;
+  text-wrap: pretty;
 }

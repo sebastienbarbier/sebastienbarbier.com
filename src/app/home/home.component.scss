@@ -1,79 +1,138 @@
 @use '../../assets/scss/_variables' as *;
+@use '../../assets/scss/sections';
 
 header {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  padding-top: $title-space;
+  margin-bottom: 6rem;
 
-  // Keep a definite viewport height. max-height: -webkit-fill-available
-  // collapses to 0 in Safari because this block's parent height depends on it.
-  height: 100vh;
-  height: 100dvh;
+  // The photo comes first on phones, and on the right of the text otherwise
+  @include for-tablet-portrait-up {
+    @include columns;
+    & { align-items: start; }
 
-  @include for-tablet-landscape-down {
-    justify-content: flex-end;
+    // Three columns looked too big and two too small: in between, along the right edge
+    figure {
+      grid-area: 1 / 6 / auto / span 3;
+      width: 80%;
+      justify-self: end;
+    }
+    > div { grid-area: 1 / 1 / auto / span 5; }
+  }
+
+  figure {
+    position: relative;
+    // In line with the top of the capital letters
+    margin: 1.1rem 0 0;
+
+    @include for-phone-only {
+      width: 128px;
+      margin: 0 0 1.5rem;
+    }
+
+    picture + picture {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity .35s ease;
+
+      @media (prefers-reduced-motion: reduce) { transition: none; }
+    }
+
+    // Set by home.component.ts, after a full second
+    &.kid picture + picture { opacity: 1; }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
   }
 
   h1 {
-    padding-bottom: 0;
+    max-width: 14em;
+    margin: 0 0 .6em;
+    text-wrap: balance;
 
-    @include for-desktop-down {
-      font-size: 3.5em;
-    }
+    // Three lines beside the photo on laptops too
+    @include for-tablet-landscape-up { font-size: min(4.2em, 4.85vw); }
+  }
 
-    @include for-tablet-landscape-down {
-      font-size: 2.8em;
-    }
+  p {
+    max-width: 40rem;
+    text-wrap: pretty;
+  }
 
-    @include for-phone-only {
-      font-size: 2.2em;
+  @include for-phone-only {
+    padding-top: 0;
+    margin-bottom: 4rem;
+
+    h1 { font-size: 2.4em; }
+  }
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+h2 { margin: 0; }
+
+.photos-title {
+  margin-top: 6rem;
+
+  @include for-tablet-landscape-down { margin-top: 4rem; }
+}
+
+// Uncropped photos of the same height, together as wide as the page
+.photos {
+  --gap: clamp(.75rem, 1.8vw, 1.5rem);
+
+  display: flex;
+  gap: var(--gap);
+  margin-top: 2.5rem;
+
+  > div { display: contents; }
+
+  a {
+    flex: var(--ratio) 1 0;
+    min-width: 0;
+    aspect-ratio: var(--ratio);
+    border-radius: 3px;
+    transition: opacity .2s ease;
+
+    &:hover { opacity: .88; }
+
+    &:focus-visible {
+      outline: 2px solid $color-line;
+      outline-offset: 3px;
     }
   }
 
-  ul {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    padding: 0;
+  @include for-phone-only {
+    flex-direction: column;
 
-    &:before {
-      content:  '';
-      width: 30px;
-      border-top: solid 1px $color-primary;
-      margin-right: 10px;
-    }
-
-    @include for-tablet-landscape-up {
-      justify-content: flex-start;
-
-      &:before {
-        content:  '';
-        width: 200px;
-        border-top: solid 1px $color-primary;
-        margin-right: 20px;
-      }
-    }
-
-    @include for-tablet-landscape-down {
-      padding-bottom: 40px;
-    }
-
-    @include for-phone-only {
-      padding-bottom: 10px;
-    }
-
-    li {
-      list-style: none;
-      padding: 2px 4px;
-      img {
-        height: 1.6em;
-        opacity: 0.7;
-        transition: opacity ease 0.2s;
-        &:hover {
-          opacity: 1;
-        }
-      }
+    > div {
+      display: flex;
+      gap: var(--gap);
     }
   }
 }
 
+.more {
+  margin: 2.5rem 0 0;
+
+  // The projects already leave space below them
+  &.projects {
+    margin-top: 0;
+    text-align: center;
+  }
+
+  a { @include soft-button; }
+}
+
+.container.pb { padding-bottom: 7rem !important; }

@@ -2,7 +2,7 @@
 
 [![Build action badge](https://github.com/sebastienbarbier/sebastienbarbier.com/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/sebastienbarbier/sebastienbarbier.com/actions/) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://github.com/sebastienbarbier/sebastienbarbier.com/blob/main/LICENCE)
 
-This repository host my personnal website, [sebastienbarbier.com](https://sebastienbarbier.com).
+This repository hosts my personal website, [sebastienbarbier.com](https://sebastienbarbier.com).
 
 It is powered by [angular framework](https://angular.io), and published with [angular universal](https://github.com/angular/universal) for server rendering.
 
@@ -36,4 +36,6 @@ Push to `main`. GitHub Actions prerenders the site and publishes it to GitHub Pa
 
 ## Licence
 
-[MIT Licence](https://opensource.org/licenses/MIT), please feel free to share, copy, and republish for your own use.
+The code is under the [MIT Licence](https://opensource.org/licenses/MIT), please feel free to share, copy, and republish it for your own use.
+
+The photos in `src/assets/photos` are not part of it: © Sébastien Barbier, all rights reserved.

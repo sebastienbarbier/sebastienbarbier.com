@@ -1,0 +1,47 @@
+<div class="wrapper viewer">
+  <!-- The previous photo is still there while they change -->
+  <div class="ambience" aria-hidden="true">
+    @for (item of stack(); track item.slug; let last = $last) {
+      <div [style.--image]="item.glow" [style.--image-dark]="item.dark?.glow" [class.entering]="last && stack().length > 1" [class.leaving]="!last"></div>
+    }
+  </div>
+
+  <figure [style.--from]="forward() ? 1 : -1">
+    @for (item of stack(); track item.slug; let last = $last) {
+      <app-photo-image [photo]="item" [eager]="true" [sizes]="sizes(item)" [style.--ratio]="item.width / item.height"
+        [class.entering]="last && stack().length > 1" [class.leaving]="!last" [class.screen]="item.image" [attr.aria-hidden]="last ? null : true" />
+    }
+    <figcaption>
+      <div class="names">
+        @for (item of stack(); track item.slug; let last = $last) {
+          <div [class.entering]="last && stack().length > 1" [class.leaving]="!last" [attr.aria-hidden]="last ? null : true">
+            <h1>{{ item.title }}</h1>
+            @if (item.place) {
+              <p>{{ item.place }}</p>
+            }
+          </div>
+        }
+      </div>
+      <nav aria-label="Pictures">
+        <a class="all" [routerLink]="album().address" [attr.aria-label]="album().back">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z" /></svg>
+          <span>{{ album().back }}</span>
+        </a>
+        @if (newer(); as target) {
+          <a class="arrow" [routerLink]="[album().address, target.slug]" replaceUrl aria-label="Previous picture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6" /></svg>
+          </a>
+        } @else {
+          <span class="arrow"></span>
+        }
+        @if (older(); as target) {
+          <a class="arrow" [routerLink]="[album().address, target.slug]" replaceUrl aria-label="Next picture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" /></svg>
+          </a>
+        } @else {
+          <span class="arrow"></span>
+        }
+      </nav>
+    </figcaption>
+  </figure>
+</div>
