@@ -58,30 +58,31 @@
 
 // The background is the warm black of the menu and footer in the light theme.
 // Set by the script in index.html, then by theme.service.ts. Paper stays light.
+// Text stays well below white, which glares on a dark page: about 10:1, titles a little more.
 @media not print {
   html[data-theme="dark"] {
     color-scheme: dark;
     --sys-color-background: #1f1d1d;
-    --sys-color-on-background: #e8e4e1;
+    --sys-color-on-background: #d2ccc7;
     --sys-color-surface: #2a2726;
-    --sys-color-on-surface: #e8e4e1;
+    --sys-color-on-surface: #d2ccc7;
     --sys-color-primary: #161414;
-    --sys-color-on-primary: #e8e4e1;
+    --sys-color-on-primary: #d2ccc7;
     --sys-color-secondary: #dbb778;
     --sys-color-on-secondary: #1f1d1d;
     --sys-color-shadow: #000;
     --sys-color-muted: #aba49e;
-    --sys-color-line: #e8e4e1;
+    --sys-color-line: #d2ccc7;
     --sys-color-line-soft: #4d4845;
-    --comp-logo-color: #f3f0ed;
+    --comp-logo-color: #e3ded9;
     // Not fully opaque: Safari would make them see-through, and the text too dark to read
     --sys-color-selection-0: #c9a05cfc;
     --sys-color-selection-1: #c98d6bfc;
     --sys-color-selection-2: #a3ab72fc;
-    --comp-title-color: #f3f0ed;
-    --comp-title-headline-color: #f3f0ed;
+    --comp-title-color: #e3ded9;
+    --comp-title-headline-color: #e3ded9;
     --comp-badge-background-color: #353130;
-    --comp-badge-color: #e8e4e1;
+    --comp-badge-color: #d2ccc7;
     --comp-frame-color: #4f4a46;
     --comp-frame-detail-color: #645e59;
     --comp-frame-border-color: rgb(255 255 255 / 10%);

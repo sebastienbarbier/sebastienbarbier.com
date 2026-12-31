@@ -33,20 +33,20 @@
   html[data-theme="dark"] {
     color-scheme: dark;
     --sys-color-background: #1f1d1d;
-    --sys-color-on-background: #e8e4e1;
+    --sys-color-on-background: #d2ccc7;
     --sys-color-surface: #2a2726;
-    --sys-color-on-surface: #e8e4e1;
+    --sys-color-on-surface: #d2ccc7;
     --sys-color-primary: #161414;
-    --sys-color-on-primary: #e8e4e1;
+    --sys-color-on-primary: #d2ccc7;
     --sys-color-secondary: #dbb778;
     --sys-color-on-secondary: #1f1d1d;
     --sys-color-shadow: #000;
     --sys-color-muted: #aba49e;
-    --sys-color-line: #e8e4e1;
+    --sys-color-line: #d2ccc7;
     --sys-color-line-soft: #4d4845;
-    --comp-logo-color: #f3f0ed;
-    --comp-title-color: #f3f0ed;
-    --comp-title-headline-color: #f3f0ed;
+    --comp-logo-color: #e3ded9;
+    --comp-title-color: #e3ded9;
+    --comp-title-headline-color: #e3ded9;
   }
 }
 
