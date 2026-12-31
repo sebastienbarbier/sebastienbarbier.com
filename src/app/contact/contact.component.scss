@@ -2,7 +2,7 @@
 @use '../../assets/scss/sections';
 
 header {
-  padding-top: clamp(1rem, 6vh, 4rem);
+  padding-top: $title-space;
 
   @include for-phone-only { padding-top: 0; }
 }

@@ -131,7 +131,7 @@ export class AppComponent implements OnInit {
     const is404 = data.state === "404";
     this.setProfile(data.state === "home");
     const title = data.title
-      ? `${data.title} - Sébastien Barbier`
+      ? `${data.title} | Sébastien Barbier`
       : data.state === "home"
         ? "Sébastien Barbier | Product Engineer in Zürich"
         : "Sébastien Barbier";

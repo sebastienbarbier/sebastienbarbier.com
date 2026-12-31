@@ -146,10 +146,15 @@ h6  {
       padding-bottom: 60px;
     }
 
-    &.centered {
-      max-width: $reading-width;
-      margin: auto;
+    // All pages start at the same height
+    > h1:first-child {
+      margin-top: $title-space;
+
+      @include for-phone-only { margin-top: 0; }
     }
+
+    // Long texts stay easy to read, on the same left edge as the other pages
+    &.reading > * { max-width: $reading-width; }
 
     a {
       color: $color-secondary;

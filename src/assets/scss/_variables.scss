@@ -32,6 +32,8 @@ $container_width: 1200px;
 // The page has eight columns inside the container. Long texts take five of them.
 $column-gap: clamp(1.5rem, 3.2vw, 2.5rem);
 $reading-width: 46rem;
+// Above the title of a page
+$title-space: clamp(1rem, 6vh, 4rem);
 
 @mixin columns {
   display: grid;

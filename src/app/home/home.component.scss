@@ -2,7 +2,7 @@
 @use '../../assets/scss/sections';
 
 header {
-  padding-top: clamp(1rem, 6vh, 4rem);
+  padding-top: $title-space;
   margin-bottom: 6rem;
 
   // The photo comes first on phones, and on the right of the text otherwise

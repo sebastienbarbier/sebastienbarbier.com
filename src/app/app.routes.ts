@@ -48,7 +48,7 @@ export const appRoutes: Routes = [
   {
     path: 'resume',
     loadChildren: () => import('./resume/resume.module').then(mod => mod.ResumeModule),
-    data: { title: 'Resume', description: DESCRIPTION.resume, state: 'resume' }
+    data: { title: 'Product Engineer Resume', description: DESCRIPTION.resume, state: 'resume' }
   },
   {
     path: 'photos',

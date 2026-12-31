@@ -35,7 +35,7 @@ const routes: Routes = [
     path: 'shellui',
     component: ShelluiComponent,
     data: {
-      title: 'Shellui',
+      title: 'Shellui, open-source web app platform',
       description: DESCRIPTION.shellui,
       state: 'shellui',
       shareImage: '/assets/images/shellui/shellui_layout.png',
@@ -45,7 +45,7 @@ const routes: Routes = [
     path: 'seven23',
     component: Seven23Component,
     data: {
-      title: 'Seven23',
+      title: 'Seven23, encrypted budget app',
       description: DESCRIPTION.seven23,
       state: 'seven23',
       shareImage: '/assets/images/seven23/seven23_layout.png',

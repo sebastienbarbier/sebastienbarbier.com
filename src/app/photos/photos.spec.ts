@@ -3,6 +3,7 @@ import { provideRouter, Router, withComponentInputBinding } from '@angular/route
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AppModule } from '../app.module';
 import { PageNotFoundComponent } from '../page-not-found/page-not-found.component';
+import type { Album } from './album';
 import photos from './photos.json';
 import { photosRoutes } from './photos.routes';
 
@@ -54,5 +55,14 @@ describe('Photos', () => {
   it('leads to "Page not found" for an unknown photo', async () => {
     await harness.navigateByUrl('/photos/unknown', PageNotFoundComponent);
     expect(page().querySelector('app-photo')).toBeNull();
+  });
+
+  it('gives every photo its own title, without the internal number', () => {
+    const route = photosRoutes.find(({ path }) => path === ':slug')!;
+    const album = route.data!['album'] as Album;
+    const titles = photos.map(photo => album.title(photo));
+    expect(new Set(titles).size).toBe(photos.length);
+    expect(titles.filter(title => /photo \d/.test(title))).toEqual([]);
+    expect(album.title(photos.find(({ slug }) => slug === 'times-square')!)).toBe('Times Square, New York');
   });
 });

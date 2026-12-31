@@ -151,6 +151,16 @@ h2 {
   flex-shrink: 0;
 }
 
+.wrapper .container > h1:first-child {
+  margin-top: clamp(1rem, 6vh, 4rem);
+}
+
+@media (max-width: 599px) {
+  .wrapper .container > h1:first-child {
+    margin-top: 0;
+  }
+}
+
 .wrapper .container {
   max-width: 1200px;
   /* The full width from the start, not the width of the content loaded so far */

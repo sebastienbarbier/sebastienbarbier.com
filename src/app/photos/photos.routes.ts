@@ -19,8 +19,15 @@ export const photosRoutes: Routes = [
     address: '/photos',
     back: 'All photos',
     photos,
-    // Several photos can share a title
-    title: ({ title, files }) => (photos.filter(photo => photo.title === title).length > 1 ? `${title}, photo ${files![0]}` : title),
+    title: ({ slug, title, place }) => {
+      // Several photos can share a title: their addresses end with a number
+      const number = photos.filter(photo => photo.title === title).length > 1 && slug.match(/-\d+$/)?.[0].slice(1);
+      const name = number ? `${title} ${number}` : title;
+      // The city, or the country when the title already has the city
+      const words = title.split(' ');
+      const where = place.split(', ').find(part => !words.includes(part.split(' ')[0]));
+      return where ? `${name}, ${where}` : name;
+    },
     description: ({ alt, place }) => {
       // Not twice on the photos of himself
       const author = alt.includes('Sébastien Barbier') ? '' : 'Photo by Sébastien Barbier';
