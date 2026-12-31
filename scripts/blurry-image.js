@@ -43,4 +43,28 @@ async function blurryImage(input, { width, height }) {
   return `url("data:image/svg+xml,${encoded}")`;
 }
 
-module.exports = { blurryImage };
+/**
+ * Tiny pictures of a photo, already blurred, to stretch over any size. For the Photos pages,
+ * which show many at once or one on the full screen: Safari stops for a few tenths of a second
+ * to draw the filter of the SVG above at these sizes, long enough to miss an animation.
+ */
+async function tinyImages(input, { width, height }) {
+  const encode = async (cells, blur, colors) => {
+    const scale = cells / Math.max(width, height);
+    const small = await sharp(input)
+      .flatten()
+      .resize(Math.max(1, Math.round(width * scale)), Math.max(1, Math.round(height * scale)), { fit: 'fill' })
+      .png()
+      .toBuffer();
+    const data = await sharp(small).blur(blur).modulate(colors).webp({ quality: 60 }).toBuffer();
+    return `url("data:image/webp;base64,${data.toString('base64')}")`;
+  };
+  return {
+    // Shown until the photo arrives
+    blur: await encode(24, 1.3, {}),
+    // Behind the photo on its page: stronger colors, since it is almost transparent there
+    glow: await encode(16, 1.8, { saturation: 2, brightness: 1.5 }),
+  };
+}
+
+module.exports = { blurryImage, tinyImages };

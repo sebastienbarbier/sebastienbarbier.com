@@ -9,6 +9,8 @@ export interface Photo {
   height: number;
   /** Tiny blurry version, shown until the photo arrives */
   blur: string;
+  /** The same with stronger colors, for the background of its page */
+  glow: string;
 }
 
 const WIDTHS = [480, 960, 1600, 2400];

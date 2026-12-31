@@ -43,7 +43,7 @@ export function blocksOf(root: Element): { element: Element; kind: Kind }[] {
 function kindOf(element: Element): Kind | null {
   if (element.matches('h1')) return 'title';
   if (element.matches(PICTURES)) return 'picture';
-  if (element.matches('footer, nav')) return 'fade';
+  if (element.matches('footer, nav, .ambience')) return 'fade';
   if (element.querySelector(PICTURES)) return null;
   return element.matches(TEXTS) || !element.children.length ? 'text' : null;
 }
@@ -55,9 +55,10 @@ export class PageMotion {
   private readonly injector = inject(Injector);
   private readonly router = inject(Router);
 
+  private current: Element | null = null;
   private previous: Element | null = null;
   /** The photo clicked, or the one just left */
-  private photo: { element: Element; address: string; box: DOMRect; image: string } | null = null;
+  private photo: { element: Element; address: string; box: DOMRect; image: HTMLImageElement | null } | null = null;
 
   start() {
     this.router.events.subscribe(event => {
@@ -68,56 +69,80 @@ export class PageMotion {
   }
 
   private leave(url: string) {
-    const pages = this.document.querySelectorAll('main .wrapper');
-    this.previous = pages[pages.length - 1] ?? null;
+    // The page before this one can still be leaving
+    this.previous = this.current?.isConnected ? this.current : this.document.querySelector('main .wrapper');
     this.photo = null;
     const current = this.router.url;
-    const large = this.previous?.querySelector('figure > app-photo-image');
+    const large = this.previous?.querySelector('figure > app-photo-image:last-of-type');
     const element = large ?? this.previous?.querySelector(`a[href=${JSON.stringify(url)}] app-photo-image`);
-    const image = element?.querySelector('img');
-    if (!element || !image || !this.isVisible(element)) return;
-    this.photo = { element, address: large ? current : url, box: element.getBoundingClientRect(), image: image.complete ? image.currentSrc : '' };
+    if (!element || !this.isVisible(element)) return;
+    const image = [...element.querySelectorAll('img')].find(img => img.complete && img.naturalWidth) ?? null;
+    this.photo = { element, address: large ? current : url, box: element.getBoundingClientRect(), image };
   }
 
   private enter() {
     // No page before, or the same one with another photo
-    const page = [...this.document.querySelectorAll('main .wrapper')].find(wrapper => wrapper !== this.previous);
+    const page = [...this.document.querySelectorAll('main .wrapper')].find(wrapper => wrapper !== this.previous && !wrapper.closest('.ng-animating'));
+    if (page) this.current = page;
     if (!page || !this.previous || this.document.defaultView!.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const travelling = this.photo && this.travel(page, this.photo);
-    const blocks = this.visibleBlocks(page).filter(({ element }) => element !== travelling);
+    // Before the photo leaves the old page
     const oldBlocks = this.visibleBlocks(this.previous);
+    const travel = this.photo && this.travel(page, this.photo);
+    const travelling = travel?.element;
+    const blocks = this.visibleBlocks(page).filter(({ element }) => element !== travelling);
+    const animations = travel ? [travel.animation] : [];
 
     oldBlocks.forEach(({ element, kind }, index) => {
       // The travelling photo has already left its place
       const duration = travelling && element === this.photo?.element ? 0 : OUT_DURATION;
       const delay = duration && Math.min(index * OUT_STEP, OUT_LAST_START);
-      element.animate([{}, OUT[kind]], { duration, delay, easing: 'ease-out', fill: 'forwards' });
+      animations.push(element.animate([{}, OUT[kind]], { duration, delay, easing: 'ease-out', fill: 'forwards' }));
     });
     blocks.forEach(({ element, kind }, index) => {
       const { from, duration } = MOTIONS[kind];
-      element.animate([from, {}], { duration, easing: EASING, delay: Math.min(START + index * STEP, LAST_START), fill: 'backwards' });
+      const delay = Math.min(START + index * STEP, LAST_START);
+      animations.push(element.animate([from, {}], { duration, easing: EASING, delay, fill: 'backwards' }));
     });
+    this.playOnceDrawn(animations);
+  }
+
+  /**
+   * The first image of a new page can take a while to draw, above all with many photos. The time
+   * of the animations would run meanwhile, and they would be over before anyone sees them.
+   */
+  private playOnceDrawn(animations: Animation[]) {
+    const view = this.document.defaultView!;
+    animations.forEach(animation => animation.pause());
+    view.requestAnimationFrame(() => view.requestAnimationFrame(() => animations.forEach(animation => animation.play())));
   }
 
   /** The same photo on both pages goes from one place to the other. */
   private travel(page: Element, { address, box, image }: NonNullable<typeof this.photo>) {
     const element =
-      page.querySelector('figure > app-photo-image') ?? page.querySelector(`a[href=${JSON.stringify(address)}] app-photo-image`);
+      page.querySelector<HTMLElement>('figure > app-photo-image') ?? page.querySelector<HTMLElement>(`a[href=${JSON.stringify(address)}] app-photo-image`);
     if (!element || !this.isVisible(element)) return null;
     const target = element.getBoundingClientRect();
-    // The copy already loaded, instead of the blurry version
     const img = element.querySelector('img');
-    if (img && image) img.style.backgroundImage = `url("${image}")`;
     // Above the other photos on the way
     const item = element.closest<HTMLElement>('li, .photos a');
     item?.style.setProperty('z-index', '1');
     const move = `translate(${box.left - target.left}px, ${box.top - target.top}px) scale(${box.width / target.width})`;
-    element.animate([{ transform: move, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], {
+    const animation = element.animate([{ transform: move, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], {
       duration: 300,
       easing: EASING,
-    }).onfinish = () => item?.style.removeProperty('z-index');
-    return element;
+    });
+    animation.onfinish = () => item?.style.removeProperty('z-index');
+    if (image) {
+      // The picture of the old page is ready to draw: it covers the new one until that one is too
+      image.setAttribute('aria-hidden', 'true');
+      image.style.position = 'absolute';
+      image.style.inset = '0';
+      element.style.position = 'relative';
+      element.append(image);
+      Promise.allSettled([img?.decode(), animation.finished]).then(() => image.remove());
+    }
+    return { element, animation };
   }
 
   /** From top to bottom */

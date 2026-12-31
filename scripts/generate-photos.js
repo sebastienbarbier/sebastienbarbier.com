@@ -14,7 +14,7 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const { blurryImage } = require('./blurry-image');
+const { tinyImages } = require('./blurry-image');
 
 const ROOT = path.resolve(__dirname, '..');
 const LIST = path.join(ROOT, 'src', 'app', 'photos', 'photos.json');
@@ -69,7 +69,7 @@ async function addFolder(folder) {
     }
     // For previews when a link is shared
     await sharp(input).resize({ width: 1200, withoutEnlargement: true }).jpeg({ quality: 80, mozjpeg: true }).toFile(output('1200.jpg'));
-    Object.assign(photo, { width, height, blur: await blurryImage(input, { width, height }) });
+    Object.assign(photo, { width, height, ...(await tinyImages(input, { width, height })) });
     console.log(`${photo.slug} ${width}x${height}`);
   }
   write(LIST, photos);

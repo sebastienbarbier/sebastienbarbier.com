@@ -27,7 +27,7 @@ describe('Photos', () => {
   it('describes every photo, each with its own address', () => {
     expect(new Set(photos.map(photo => photo.slug)).size).toBe(photos.length);
     for (const photo of photos) {
-      expect(photo.alt && photo.blur).withContext(photo.slug).toBeTruthy();
+      expect(photo.alt && photo.blur && photo.glow).withContext(photo.slug).toBeTruthy();
     }
   });
 
@@ -45,7 +45,9 @@ describe('Photos', () => {
     await harness.navigateByUrl(`/photos/${photos[0].slug}`);
     expect(await press('ArrowLeft')).toBe(`/photos/${photos[0].slug}`);
     expect(await press('ArrowRight')).toBe(`/photos/${photos[1].slug}`);
-    expect(page().querySelector('img')!.alt).toBe(photos[1].alt);
+    expect(page().querySelector('app-photo-image:last-of-type img')!.getAttribute('alt')).toBe(photos[1].alt);
+    // The colors of both photos cross
+    expect(page().querySelectorAll('.ambience div').length).toBe(2);
     expect(await press('Escape')).toBe('/photos');
   });
 

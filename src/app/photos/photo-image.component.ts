@@ -6,7 +6,7 @@ import { Photo, photoSrcset, photoUrl } from './photo';
   selector: 'app-photo-image',
   template: `
     <!-- Safari starts loading as soon as it reads an address, so the addresses come last -->
-    <img [attr.loading]="eager() ? null : 'lazy'" [attr.fetchpriority]="eager() ? 'high' : null"
+    <img [attr.loading]="eager() ? null : 'lazy'" [attr.fetchpriority]="eager() ? 'high' : null" [attr.decoding]="eager() ? 'sync' : null"
       [attr.width]="photo().width" [attr.height]="photo().height" [alt]="photo().alt"
       [style.background-image]="photo().blur" [attr.sizes]="sizes()" [attr.srcset]="srcset()" [attr.src]="src()" />
   `,

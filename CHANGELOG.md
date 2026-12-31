@@ -27,7 +27,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
 - Give each new selection of text the next of three colors, starting with gold.
-- Add a Photos page, with an address for each photo, and the four latest at the end of the home page.
+- Add a Photos page, with a full-screen page in the colors of each photo, and the four latest at the end of the home page.
 - Add a surprise on the home page photo.
 
 ### 🛠 Improvements

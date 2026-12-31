@@ -1,14 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, linkedSignal, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
-import { SharedModule } from '../shared/shared.module';
-import { Photo } from './photo';
+import { Photo, photoSrcset } from './photo';
 import { PhotoImageComponent } from './photo-image.component';
 import { WallPosition } from './photos.component';
 import photos from './photos.json';
 
 @Component({
   selector: 'app-photo',
-  imports: [RouterLink, SharedModule, PhotoImageComponent],
+  imports: [RouterLink, PhotoImageComponent],
   templateUrl: './photo.component.html',
   styleUrl: './photo.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -24,11 +24,42 @@ export class PhotoComponent {
   readonly newer = computed<Photo | undefined>(() => this.photos[this.index() - 1]);
   readonly older = computed<Photo | undefined>(() => this.photos[this.index() + 1]);
 
+  /** The previous photo and this one */
+  readonly stack = linkedSignal<Photo, Photo[]>({
+    source: this.photo,
+    computation: (photo, previous) => (previous ? [previous.source, photo] : [photo]),
+  });
+  readonly forward = computed(() => this.photos.indexOf(this.stack()[0]) < this.index());
+  /** Kept, so that the browser does not forget them */
+  private preloaded: HTMLImageElement[] = [];
+
   private readonly router = inject(Router);
 
   constructor() {
     const position = inject(WallPosition);
     effect(() => { position.slug = this.slug(); });
+    if (isPlatformBrowser(inject(PLATFORM_ID))) effect(() => { this.preload(this.photo(), this.older(), this.newer()); });
+  }
+
+  /** The width given in photo.component.scss */
+  sizes({ width, height }: Photo) {
+    return `min(96vw, calc((100vh - 172px) * ${(width / height).toFixed(3)}))`;
+  }
+
+  /** The photos next to this one, once it is there, for a smooth change. */
+  private async preload(current: Photo, ...others: (Photo | undefined)[]) {
+    const load = (photo: Photo, priority: 'auto' | 'low') => {
+      const image = new Image();
+      image.fetchPriority = priority;
+      image.sizes = this.sizes(photo);
+      image.srcset = photoSrcset(photo);
+      return image;
+    };
+    // Without it the page works the same
+    await load(current, 'auto').decode().catch(() => {});
+    if (this.photo() !== current) return;
+    this.preloaded = others.filter(photo => !!photo).map(photo => load(photo, 'low'));
+    this.preloaded.forEach(image => image.decode().catch(() => {}));
   }
 
   onKey(event: KeyboardEvent) {
