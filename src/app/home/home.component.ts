@@ -62,7 +62,7 @@ export class HomeComponent implements OnDestroy {
     {
       name: 'Shellui',
       date: 'Since 2026',
-      summary: 'Solo maker. Designing and building an open-source platform for web apps, from the interface to the backend.',
+      summary: 'Creator. Designing and building an open-source platform for web apps, from the interface to the backend.',
     },
     {
       name: 'Unique AG',

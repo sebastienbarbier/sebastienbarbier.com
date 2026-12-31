@@ -52,6 +52,7 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Reserve all rights on the photos. Other content stays under Creative Commons, and the code under MIT.
 - Animate the visible blocks of both pages, out and in, when changing page, and move an opened photo between the wall and its page.
+- Introduce Sébastien as a product engineer who builds with AI agents, on the home page and the résumé.
 - Rework the home page: a photo, a short introduction with the time in Zürich, then projects and experience.
 - Rework the contact page in the style of the home page, without Stack Overflow and Web3.
 - Align the pages on eight columns, with the same maximum width. Pictures in articles now take all of it.

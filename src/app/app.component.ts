@@ -133,7 +133,7 @@ export class AppComponent implements OnInit {
     const title = data.title
       ? `${data.title} - Sébastien Barbier`
       : data.state === "home"
-        ? "Sébastien Barbier | Staff Software Engineer in Zürich"
+        ? "Sébastien Barbier | Product Engineer in Zürich"
         : "Sébastien Barbier";
     const description: string = data.description || "";
 

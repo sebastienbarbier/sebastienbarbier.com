@@ -9,7 +9,7 @@ export default {
       logo: "/assets/images/shellui/shellui_mark.svg",
       positions: [
         {
-          title: "Solo Maker",
+          title: "Creator and Product Engineer",
           date: {
             start: new Date("January 01, 2026"),
             end: null,
