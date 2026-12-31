@@ -7,6 +7,8 @@
  *   pnpm photos            Only updates latest.json, the photos of the home page. Also run by
  *                          `pnpm start` and `pnpm run build`.
  *
+ * Also completes the screenshots of the project pages, listed in src/app/projects/screens.json.
+ *
  * The originals stay out of the repository. The copies hold no metadata, so no location or date either:
  * the site does not tell when a photo was taken.
  */
@@ -19,6 +21,7 @@ const { tinyImages } = require('./blurry-image');
 const ROOT = path.resolve(__dirname, '..');
 const LIST = path.join(ROOT, 'src', 'app', 'photos', 'photos.json');
 const LATEST = path.join(ROOT, 'src', 'app', 'photos', 'latest.json');
+const SCREENS = path.join(ROOT, 'src', 'app', 'projects', 'screens.json');
 const OUTPUT = path.join(ROOT, 'src', 'assets', 'photos');
 const WIDTHS = [480, 960, 1600, 2400];
 
@@ -80,6 +83,17 @@ async function addFolder(folder) {
   if (folder) await addFolder(path.resolve(folder));
   const photos = JSON.parse(fs.readFileSync(LIST, 'utf8'));
   write(LATEST, photos.slice(0, 4));
+
+  const screens = JSON.parse(fs.readFileSync(SCREENS, 'utf8'));
+  for (const screen of Object.values(screens).flat()) {
+    const file = path.join(ROOT, 'src', screen.image);
+    const { width, height } = await sharp(file).metadata();
+    Object.assign(screen, { width, height, ...(await tinyImages(file, { width, height })) });
+    const dark = screen.image.replace('.webp', '-dark.webp');
+    screen.dark = { image: dark, ...(await tinyImages(path.join(ROOT, 'src', dark), { width, height })) };
+  }
+  write(SCREENS, screens);
+
   const missing = photos.filter((photo) => !photo.alt).map((photo) => photo.slug);
   if (missing.length) console.warn(`Photos without alt text: ${missing.join(', ')}`);
   console.log(`${photos.length} photos, the latest is ${photos[0].slug}`);

@@ -19,11 +19,15 @@
 .ambience div {
   --glow: .14;
 
-  :host-context([data-theme="dark"]) & { --glow: .15; }
+  :host-context([data-theme="dark"]) & {
+    --glow: .15;
+    background-image: var(--image-dark, var(--image));
+  }
 
   position: absolute;
   inset: 0;
   opacity: var(--glow);
+  background-image: var(--image);
   background-size: 100% 100%;
 
   &.entering { animation: glow-in .5s ease backwards; }
@@ -84,6 +88,13 @@ app-photo-image {
   width: min(100%, (100dvh - 2 * var(--bar)) * var(--ratio));
   height: auto;
   aspect-ratio: var(--ratio);
+
+  // Screenshots can have the color of the page: a thin line shows where they end
+  &.screen {
+    border-radius: 10px;
+    box-shadow: 0 0 0 1px color-mix(in srgb, $color-line 14%, transparent);
+    overflow: hidden;
+  }
 }
 
 figcaption {

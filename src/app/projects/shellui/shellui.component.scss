@@ -11,8 +11,7 @@
   width: 100%;
   grid-column: 2 / span 6;
   margin-top: 40px;
-  picture,
-  img {
+  .shot {
     width: 100%;
     display: block;
     flex-grow: 0;
@@ -28,10 +27,11 @@
       width: 95%;
     }
   }
-  picture img {
+  .zoom { @include zoom; }
+
+  img {
+    display: block;
     width: 100%;
     height: auto;
-    border: 0;
-    border-radius: 0;
   }
 }

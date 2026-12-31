@@ -4,9 +4,18 @@ import { NavigationEnd, NavigationStart, Router } from '@angular/router';
 
 type Kind = 'title' | 'text' | 'picture' | 'fade';
 
-const PICTURES = 'app-photo-image, picture, .thumbnail, .device, header figure, figure.preview';
+const PICTURES = 'app-photo-image, picture, .thumbnail, .device, .shot, a.zoom, header figure, figure.preview';
 // Read as one block, even when they hold several elements
 const TEXTS = 'h2, h3, p, dl, table, li, a, ul.badges, ul.links, ul.downloads, .links, figcaption';
+
+/** What travels between a page and the viewer: photos, and the screenshots of the projects */
+const inLink = (address: string) => {
+  const link = `a[href=${JSON.stringify(address)}]`;
+  return `${link} app-photo-image, ${link}.zoom`;
+};
+
+/** Not the one of the other theme */
+const isShown = (img: HTMLImageElement) => img.getClientRects().length > 0;
 
 const EASING = 'cubic-bezier(.2, 0, 0, 1)';
 const MOTIONS: Record<Kind, { from: Keyframe; duration: number }> = {
@@ -57,6 +66,8 @@ export class PageMotion {
 
   private current: Element | null = null;
   private previous: Element | null = null;
+  /** On the screen before the navigation, even if already leaving */
+  private oldPages = new Set<Element>();
   /** The photo clicked, or the one just left */
   private photo: { element: Element; address: string; box: DOMRect; image: HTMLImageElement | null } | null = null;
 
@@ -71,18 +82,19 @@ export class PageMotion {
   private leave(url: string) {
     // The page before this one can still be leaving
     this.previous = this.current?.isConnected ? this.current : this.document.querySelector('main .wrapper');
+    this.oldPages = new Set(this.document.querySelectorAll('main .wrapper'));
     this.photo = null;
     const current = this.router.url;
     const large = this.previous?.querySelector('figure > app-photo-image:last-of-type');
-    const element = large ?? this.previous?.querySelector(`a[href=${JSON.stringify(url)}] app-photo-image`);
+    const element = large ?? this.previous?.querySelector(inLink(url));
     if (!element || !this.isVisible(element)) return;
-    const image = [...element.querySelectorAll('img')].find(img => img.complete && img.naturalWidth) ?? null;
+    const image = [...element.querySelectorAll('img')].find(img => img.complete && img.naturalWidth && isShown(img)) ?? null;
     this.photo = { element, address: large ? current : url, box: element.getBoundingClientRect(), image };
   }
 
   private enter() {
     // No page before, or the same one with another photo
-    const page = [...this.document.querySelectorAll('main .wrapper')].find(wrapper => wrapper !== this.previous && !wrapper.closest('.ng-animating'));
+    const page = [...this.document.querySelectorAll('main .wrapper')].find(wrapper => !this.oldPages.has(wrapper));
     if (page) this.current = page;
     if (!page || !this.previous || this.document.defaultView!.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -90,10 +102,17 @@ export class PageMotion {
     const oldBlocks = this.visibleBlocks(this.previous);
     const travel = this.photo && this.travel(page, this.photo);
     const travelling = travel?.element;
-    const blocks = this.visibleBlocks(page).filter(({ element }) => element !== travelling);
+    const blocks = this.visibleBlocks(page).filter(({ element }) => !travelling || !(element.contains(travelling) || travelling.contains(element)));
     const animations = travel ? [travel.animation] : [];
+    // The frame appears around its screenshot, instead of waiting empty
+    const frame = travelling?.closest('.device, .shot');
+    if (frame) {
+      const empty = { backgroundColor: 'transparent', borderColor: 'transparent', boxShadow: 'none' };
+      animations.push(frame.animate([empty, {}], { duration: 300, easing: 'ease-in' }));
+    }
 
     oldBlocks.forEach(({ element, kind }, index) => {
+      if (travelling?.contains(element)) return;
       // The travelling photo has already left its place
       const duration = travelling && element === this.photo?.element ? 0 : OUT_DURATION;
       const delay = duration && Math.min(index * OUT_STEP, OUT_LAST_START);
@@ -120,12 +139,12 @@ export class PageMotion {
   /** The same photo on both pages goes from one place to the other. */
   private travel(page: Element, { address, box, image }: NonNullable<typeof this.photo>) {
     const element =
-      page.querySelector<HTMLElement>('figure > app-photo-image') ?? page.querySelector<HTMLElement>(`a[href=${JSON.stringify(address)}] app-photo-image`);
+      page.querySelector<HTMLElement>('figure > app-photo-image') ?? page.querySelector<HTMLElement>(inLink(address));
     if (!element || !this.isVisible(element)) return null;
     const target = element.getBoundingClientRect();
-    const img = element.querySelector('img');
+    const img = [...element.querySelectorAll('img')].find(isShown);
     // Above the other photos on the way
-    const item = element.closest<HTMLElement>('li, .photos a');
+    const item = element.closest<HTMLElement>('li, .photos a, .device, .shot');
     item?.style.setProperty('z-index', '1');
     const move = `translate(${box.left - target.left}px, ${box.top - target.top}px) scale(${box.width / target.width})`;
     const animation = element.animate([{ transform: move, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }], {
@@ -136,8 +155,7 @@ export class PageMotion {
     if (image) {
       // The picture of the old page is ready to draw: it covers the new one until that one is too
       image.setAttribute('aria-hidden', 'true');
-      image.style.position = 'absolute';
-      image.style.inset = '0';
+      Object.assign(image.style, { position: 'absolute', inset: '0', width: '100%', height: '100%' });
       element.style.position = 'relative';
       element.append(image);
       Promise.allSettled([img?.decode(), animation.finished]).then(() => image.remove());

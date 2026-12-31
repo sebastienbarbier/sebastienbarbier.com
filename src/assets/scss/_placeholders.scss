@@ -101,59 +101,115 @@ img[src="/assets/images/sap/sap.svg"] {
   aspect-ratio: auto var(--ratio);
 }
 
-img[src="/assets/images/seven23/screens/ipad-categories.png"] {
+img[src="/assets/images/seven23/screens/ipad-categories-dark.webp"] {
   --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%238b8' d='M-2 -2H1V1H-2zM7 -2H10V1H7z'/%3E%3Cpath fill='%23ded' d='M1 -2H2V1H1zM3 1H10V2H3zM4 4H5V5H4zM4 5H5V8H4z'/%3E%3Cpath fill='%23cdc' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%237b8' d='M3 -2H4V1H3z'/%3E%3Cpath fill='%237b7' d='M4 -2H5V1H4z'/%3E%3Cpath fill='%236a7' d='M5 -2H6V1H5z'/%3E%3Cpath fill='%236a6' d='M6 -2H7V1H6z'/%3E%3Cpath fill='%239c9' d='M-2 1H1V2H-2zM-2 2H1V3H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H3V2H1zM1 2H10V3H1zM2 3H4V4H2zM5 3H10V4H5zM1 4H4V5H1zM5 4H10V5H5zM1 5H3V8H1zM6 5H10V8H6z'/%3E%3Cpath fill='%23fef' d='M1 3H2V4H1z'/%3E%3Cpath fill='%23eee' d='M4 3H5V4H4zM3 5H4V8H3z'/%3E%3Cpath fill='%238c9' d='M-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23ffe' d='M5 5H6V8H5z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23232' d='M-2 -2H1V1H-2zM2 -2H3V1H2zM2 1H10V2H2zM-2 2H1V3H-2zM-2 3H1V4H-2zM-2 4H1V5H-2zM-2 5H1V8H-2zM2 5H3V8H2z'/%3E%3Cpath fill='%23222' d='M1 -2H2V1H1zM2 2H3V3H2zM7 2H10V3H7zM3 3H4V4H3zM6 3H10V4H6zM2 4H4V5H2zM6 4H10V5H6zM6 5H10V8H6z'/%3E%3Cpath fill='%23353' d='M3 -2H4V1H3z'/%3E%3Cpath fill='%23363' d='M4 -2H5V1H4z'/%3E%3Cpath fill='%23263' d='M5 -2H6V1H5z'/%3E%3Cpath fill='%23262' d='M6 -2H7V1H6z'/%3E%3Cpath fill='%23253' d='M7 -2H10V1H7z'/%3E%3Cpath fill='%23233' d='M-2 1H1V2H-2zM3 2H7V3H3zM2 3H3V4H2zM4 3H6V4H4zM1 4H2V5H1zM5 4H6V5H5zM1 5H2V8H1zM3 5H4V8H3zM5 5H6V8H5z'/%3E%3Cpath fill='%23333' d='M1 1H2V2H1zM1 2H2V3H1zM1 3H2V4H1zM4 4H5V5H4zM4 5H5V8H4z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/ipad-changes.png"] {
+img[src="/assets/images/seven23/screens/ipad-categories.webp"] {
   --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23e95' d='M-2 -2H1V1H-2zM3 -2H4V1H3zM7 -2H10V1H7z'/%3E%3Cpath fill='%23edc' d='M1 -2H3V1H1zM4 1H5V2H4z'/%3E%3Cpath fill='%23e84' d='M4 -2H5V1H4z'/%3E%3Cpath fill='%23e83' d='M5 -2H7V1H5z'/%3E%3Cpath fill='%23ea7' d='M-2 1H1V2H-2zM-2 2H1V3H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H2V2H1zM1 2H3V3H1zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H7V8H5z'/%3E%3Cpath fill='%23ffe' d='M2 1H3V2H2z'/%3E%3Cpath fill='%23fed' d='M3 1H4V2H3zM7 1H10V2H7zM7 5H10V8H7z'/%3E%3Cpath fill='%23fec' d='M5 1H7V2H5z'/%3E%3Cpath fill='%23fee' d='M3 2H4V3H3zM3 3H4V4H3zM3 4H4V5H3z'/%3E%3Cpath fill='%23eee' d='M4 2H5V3H4zM4 3H5V4H4zM4 4H5V5H4zM3 5H5V8H3z'/%3E%3Cpath fill='%23ea6' d='M-2 3H1V4H-2zM-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%238b8' d='M-2 -2H1V1H-2zM3 -2H4V1H3zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23ded' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23cdc' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%236a6' d='M4 -2H7V1H4z'/%3E%3Cpath fill='%237b7' d='M7 -2H10V1H7z'/%3E%3Cpath fill='%239c9' d='M-2 1H1V2H-2zM-2 2H1V3H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H3V2H1zM2 2H10V3H2zM2 3H4V4H2zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM2 5H3V8H2zM6 5H10V8H6z'/%3E%3Cpath fill='%23eee' d='M3 1H10V2H3zM1 2H2V3H1zM1 3H2V4H1zM4 3H5V4H4zM4 4H5V5H4zM1 5H2V8H1zM3 5H4V8H3zM5 5H6V8H5z'/%3E%3Cpath fill='%238c8' d='M-2 3H1V4H-2zM-2 4H1V5H-2z'/%3E%3Cpath fill='%23efe' d='M3 4H4V5H3z'/%3E%3Cpath fill='%23eed' d='M4 5H5V8H4z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/ipad-dashboard.png"] {
+img[src="/assets/images/seven23/screens/ipad-changes-dark.webp"] {
   --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%237be' d='M-2 -2H1V1H-2zM-2 3H1V4H-2zM-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23cde' d='M1 -2H10V1H1z'/%3E%3Cpath fill='%238be' d='M-2 1H1V2H-2zM-2 2H1V3H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H6V2H1zM7 1H10V2H7zM1 2H6V3H1zM7 2H10V3H7zM1 3H10V4H1zM1 4H2V5H1zM3 4H5V5H3zM1 5H4V8H1z'/%3E%3Cpath fill='%23eee' d='M6 1H7V2H6zM6 2H7V3H6z'/%3E%3Cpath fill='%23eef' d='M2 4H3V5H2zM5 4H7V5H5z'/%3E%3Cpath fill='%23eff' d='M7 4H10V5H7z'/%3E%3Cpath fill='%23dee' d='M4 5H5V8H4z'/%3E%3Cpath fill='%23ace' d='M5 5H6V8H5z'/%3E%3Cpath fill='%23ade' d='M6 5H7V8H6z'/%3E%3Cpath fill='%23def' d='M7 5H10V8H7z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23422' d='M-2 -2H1V1H-2zM2 -2H3V1H2zM-2 2H1V3H-2zM-2 3H1V4H-2zM-2 5H1V8H-2zM7 5H10V8H7z'/%3E%3Cpath fill='%23322' d='M1 -2H2V1H1zM3 1H4V2H3zM5 1H10V2H5z'/%3E%3Cpath fill='%23832' d='M3 -2H4V1H3z'/%3E%3Cpath fill='%23931' d='M4 -2H7V1H4z'/%3E%3Cpath fill='%23831' d='M7 -2H10V1H7z'/%3E%3Cpath fill='%23433' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23323' d='M1 1H2V2H1zM1 2H2V3H1z'/%3E%3Cpath fill='%23222' d='M2 1H3V2H2zM2 2H3V3H2zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H7V8H5z'/%3E%3Cpath fill='%23332' d='M4 1H5V2H4z'/%3E%3Cpath fill='%23333' d='M3 2H5V3H3zM3 3H5V4H3zM3 4H5V5H3zM3 5H5V8H3z'/%3E%3Cpath fill='%23421' d='M-2 4H1V5H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/ipad-search.png"] {
+img[src="/assets/images/seven23/screens/ipad-changes.webp"] {
   --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23c79' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23edd' d='M1 -2H2V1H1zM7 -2H10V1H7zM3 4H4V5H3zM3 5H4V8H3z'/%3E%3Cpath fill='%23ecd' d='M2 -2H7V1H2z'/%3E%3Cpath fill='%23d7a' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H3V2H1zM4 1H10V2H4zM1 2H3V3H1zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H10V8H5z'/%3E%3Cpath fill='%23ede' d='M3 1H4V2H3zM3 2H4V3H3zM3 3H4V4H3z'/%3E%3Cpath fill='%23d8a' d='M-2 2H1V3H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23fee' d='M4 2H5V3H4z'/%3E%3Cpath fill='%23eee' d='M4 3H5V4H4zM4 5H5V8H4z'/%3E%3Cpath fill='%23d79' d='M-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23fef' d='M4 4H5V5H4z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23e95' d='M-2 -2H1V1H-2zM3 -2H4V1H3z'/%3E%3Cpath fill='%23edc' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23ecb' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%23e83' d='M4 -2H7V1H4z'/%3E%3Cpath fill='%23e94' d='M7 -2H10V1H7z'/%3E%3Cpath fill='%23ea7' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23fee' d='M1 1H3V2H1zM6 1H10V2H6zM3 2H4V3H3zM3 3H4V4H3zM3 4H4V5H3z'/%3E%3Cpath fill='%23fed' d='M3 1H4V2H3zM5 1H6V2H5z'/%3E%3Cpath fill='%23eed' d='M4 1H5V2H4z'/%3E%3Cpath fill='%23ea6' d='M-2 2H1V3H-2zM-2 3H1V4H-2zM-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23fff' d='M1 2H3V3H1zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H7V8H5z'/%3E%3Cpath fill='%23eee' d='M4 2H5V3H4zM4 3H5V4H4zM4 4H5V5H4zM3 5H5V8H3z'/%3E%3Cpath fill='%23fdc' d='M7 5H10V8H7z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/iphone-changes.png"] {
-  --ratio: 0.4613;
+img[src="/assets/images/seven23/screens/ipad-dashboard-dark.webp"] {
+  --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23d61' d='M-2 -2H1V1H-2zM3 -2H6V1H3z'/%3E%3Cpath fill='%23a51' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23edc' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23fdc' d='M1 1H6V2H1zM3 6H6V7H3zM3 7H6V10H3z'/%3E%3Cpath fill='%23eff' d='M-2 2H1V3H-2z'/%3E%3Cpath fill='%23fff' d='M1 2H6V3H1zM1 3H6V4H1zM-2 4H6V5H-2zM-2 5H6V6H-2zM-2 6H3V7H-2z'/%3E%3Cpath fill='%23eee' d='M-2 3H1V4H-2zM1 7H3V10H1z'/%3E%3Cpath fill='%23fee' d='M-2 7H1V10H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23235' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23223' d='M1 -2H7V1H1zM1 1H6V2H1zM7 1H10V2H7zM5 2H6V3H5zM7 2H10V3H7zM2 3H10V4H2zM1 4H2V5H1zM3 4H5V5H3zM7 4H10V5H7zM1 5H2V8H1z'/%3E%3Cpath fill='%23233' d='M7 -2H10V1H7zM6 1H7V2H6zM1 2H5V3H1zM1 3H2V4H1zM2 5H4V8H2z'/%3E%3Cpath fill='%23234' d='M-2 1H1V2H-2zM-2 2H1V3H-2zM-2 3H1V4H-2zM2 4H3V5H2zM5 4H7V5H5zM7 5H10V8H7z'/%3E%3Cpath fill='%23334' d='M6 2H7V3H6z'/%3E%3Cpath fill='%23124' d='M-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23245' d='M4 5H5V8H4z'/%3E%3Cpath fill='%23357' d='M5 5H6V8H5z'/%3E%3Cpath fill='%23358' d='M6 5H7V8H6z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/iphone-report.png"] {
-  --ratio: 0.4613;
+img[src="/assets/images/seven23/screens/ipad-dashboard.webp"] {
+  --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%2366a' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23458' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%2356a' d='M3 -2H6V1H3z'/%3E%3Cpath fill='%23dde' d='M-2 1H6V2H-2zM1 4H3V5H1zM1 5H2V6H1zM3 5H6V6H3zM3 6H6V7H3z'/%3E%3Cpath fill='%23eee' d='M-2 2H3V3H-2zM-2 3H6V4H-2zM-2 4H1V5H-2zM-2 5H1V6H-2zM-2 7H6V10H-2z'/%3E%3Cpath fill='%23fff' d='M3 2H6V3H3z'/%3E%3Cpath fill='%23dee' d='M3 4H6V5H3zM-2 6H1V7H-2z'/%3E%3Cpath fill='%23cce' d='M2 5H3V6H2zM1 6H3V7H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%237ae' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23cde' d='M1 -2H10V1H1z'/%3E%3Cpath fill='%237be' d='M-2 1H1V2H-2zM-2 2H1V3H-2zM-2 3H1V4H-2zM-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H6V2H1zM1 2H6V3H1zM7 2H10V3H7zM1 3H10V4H1zM1 4H2V5H1zM3 4H5V5H3zM1 5H2V8H1zM3 5H4V8H3z'/%3E%3Cpath fill='%23eee' d='M6 1H7V2H6zM6 2H7V3H6z'/%3E%3Cpath fill='%23eff' d='M7 1H10V2H7zM6 4H10V5H6zM2 5H3V8H2z'/%3E%3Cpath fill='%23eef' d='M2 4H3V5H2zM5 4H6V5H5zM7 5H10V8H7z'/%3E%3Cpath fill='%23dee' d='M4 5H5V8H4z'/%3E%3Cpath fill='%23ade' d='M5 5H6V8H5z'/%3E%3Cpath fill='%23ace' d='M6 5H7V8H6z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/iphone-settings.png"] {
-  --ratio: 0.4613;
+img[src="/assets/images/seven23/screens/ipad-search-dark.webp"] {
+  --ratio: 1.4317;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23678' d='M-2 -2H1V1H-2zM3 -2H6V1H3z'/%3E%3Cpath fill='%23566' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23466' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%23ddd' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23dee' d='M1 1H6V2H1z'/%3E%3Cpath fill='%23fff' d='M-2 2H1V3H-2zM2 2H6V3H2zM2 3H6V4H2zM-2 4H6V5H-2zM2 5H6V6H2zM-2 6H6V7H-2z'/%3E%3Cpath fill='%23eee' d='M1 2H2V3H1zM-2 3H2V4H-2zM-2 5H2V6H-2zM-2 7H6V10H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23423' d='M-2 -2H1V1H-2zM-2 1H1V2H-2zM-2 2H1V3H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23222' d='M1 -2H3V1H1zM4 -2H5V1H4zM6 -2H7V1H6zM1 1H3V2H1zM5 1H10V2H5zM1 2H3V3H1zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H10V8H5z'/%3E%3Cpath fill='%23322' d='M3 -2H4V1H3zM5 -2H6V1H5zM7 -2H10V1H7z'/%3E%3Cpath fill='%23323' d='M3 1H5V2H3zM3 2H5V3H3zM3 3H4V4H3zM3 4H5V5H3z'/%3E%3Cpath fill='%23433' d='M4 3H5V4H4z'/%3E%3Cpath fill='%23412' d='M-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23333' d='M3 5H5V8H3z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/seven23/screens/iphone-transactions.png"] {
+img[src="/assets/images/seven23/screens/ipad-search.webp"] {
+  --ratio: 1.4317;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23c69' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23edd' d='M1 -2H2V1H1zM7 -2H10V1H7z'/%3E%3Cpath fill='%23ecd' d='M2 -2H7V1H2z'/%3E%3Cpath fill='%23d79' d='M-2 1H1V2H-2zM-2 2H1V3H-2zM-2 4H1V5H-2zM-2 5H1V8H-2z'/%3E%3Cpath fill='%23fff' d='M1 1H3V2H1zM5 1H10V2H5zM1 2H3V3H1zM5 2H10V3H5zM1 3H3V4H1zM5 3H10V4H5zM1 4H3V5H1zM5 4H10V5H5zM1 5H3V8H1zM5 5H10V8H5z'/%3E%3Cpath fill='%23fee' d='M3 1H4V2H3zM4 4H5V5H4z'/%3E%3Cpath fill='%23eee' d='M4 1H5V2H4zM3 2H5V3H3zM3 3H5V4H3zM3 5H5V8H3z'/%3E%3Cpath fill='%23d8a' d='M-2 3H1V4H-2z'/%3E%3Cpath fill='%23fde' d='M3 4H4V5H3z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-changes-dark.webp"] {
   --ratio: 0.4613;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23089' d='M-2 -2H1V1H-2zM3 -2H6V1H3z'/%3E%3Cpath fill='%23067' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%235bb' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%235bc' d='M1 1H3V2H1z'/%3E%3Cpath fill='%234bb' d='M3 1H6V2H3z'/%3E%3Cpath fill='%23eee' d='M-2 2H1V3H-2zM-2 3H2V4H-2zM-2 4H2V5H-2zM-2 5H2V6H-2zM-2 6H1V7H-2zM-2 7H1V10H-2zM2 7H3V10H2z'/%3E%3Cpath fill='%23dee' d='M1 2H2V3H1zM1 6H2V7H1zM3 7H6V10H3z'/%3E%3Cpath fill='%23fff' d='M2 2H6V3H2zM2 3H6V4H2zM2 4H6V5H2zM2 5H6V6H2zM2 6H3V7H2z'/%3E%3Cpath fill='%23cee' d='M3 6H6V7H3zM1 7H2V10H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23522' d='M-2 -2H1V1H-2zM3 6H6V7H3z'/%3E%3Cpath fill='%23321' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23311' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%23422' d='M3 -2H6V1H3z'/%3E%3Cpath fill='%23322' d='M-2 1H6V2H-2z'/%3E%3Cpath fill='%23333' d='M-2 2H1V3H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23222' d='M1 2H6V3H1zM1 3H6V4H1zM-2 4H6V5H-2zM-2 5H6V6H-2zM-2 6H3V7H-2z'/%3E%3Cpath fill='%23433' d='M-2 7H6V10H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-changes.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23d72' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23a51' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23c62' d='M3 -2H6V1H3z'/%3E%3Cpath fill='%23edc' d='M-2 1H1V2H-2z'/%3E%3Cpath fill='%23fdc' d='M1 1H6V2H1zM3 7H6V10H3z'/%3E%3Cpath fill='%23eee' d='M-2 2H1V3H-2zM-2 3H1V4H-2zM1 7H3V10H1z'/%3E%3Cpath fill='%23fff' d='M1 2H6V3H1zM1 3H6V4H1zM-2 4H6V5H-2zM-2 5H6V6H-2zM-2 6H3V7H-2z'/%3E%3Cpath fill='%23fdb' d='M3 6H6V7H3z'/%3E%3Cpath fill='%23fee' d='M-2 7H1V10H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-report-dark.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23335' d='M-2 -2H1V1H-2zM1 4H3V5H1zM1 5H2V6H1zM-2 6H1V7H-2zM3 6H6V7H3zM3 7H6V10H3z'/%3E%3Cpath fill='%23123' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23224' d='M3 -2H6V1H3z'/%3E%3Cpath fill='%23234' d='M-2 1H3V2H-2z'/%3E%3Cpath fill='%23223' d='M3 1H6V2H3zM3 2H6V3H3z'/%3E%3Cpath fill='%23334' d='M-2 2H2V3H-2zM-2 3H3V4H-2zM-2 4H1V5H-2zM3 4H6V5H3zM-2 5H1V6H-2zM3 5H6V6H3zM-2 7H1V10H-2z'/%3E%3Cpath fill='%23233' d='M2 2H3V3H2zM3 3H6V4H3z'/%3E%3Cpath fill='%23346' d='M2 5H3V6H2zM1 6H3V7H1z'/%3E%3Cpath fill='%23345' d='M1 7H3V10H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-report.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%2367a' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23458' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%2366a' d='M3 -2H6V1H3z'/%3E%3Cpath fill='%23dde' d='M-2 1H6V2H-2zM1 4H3V5H1zM1 5H2V6H1zM3 5H6V6H3zM-2 6H1V7H-2zM2 6H6V7H2z'/%3E%3Cpath fill='%23eee' d='M-2 2H2V3H-2zM-2 3H3V4H-2zM-2 4H1V5H-2zM-2 5H1V6H-2zM-2 7H6V10H-2z'/%3E%3Cpath fill='%23fee' d='M2 2H3V3H2zM3 3H6V4H3z'/%3E%3Cpath fill='%23fff' d='M3 2H6V3H3z'/%3E%3Cpath fill='%23dee' d='M3 4H6V5H3z'/%3E%3Cpath fill='%23cde' d='M2 5H3V6H2zM1 6H2V7H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-settings-dark.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23333' d='M-2 -2H1V1H-2zM3 -2H6V1H3zM-2 2H2V3H-2zM-2 3H2V4H-2zM-2 4H2V5H-2zM-2 5H1V6H-2zM-2 6H2V7H-2z'/%3E%3Cpath fill='%23222' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23233' d='M-2 1H6V2H-2zM2 3H3V4H2zM1 5H2V6H1z'/%3E%3Cpath fill='%23223' d='M2 2H6V3H2zM3 3H6V4H3zM2 4H6V5H2zM2 5H6V6H2zM2 6H6V7H2z'/%3E%3Cpath fill='%23334' d='M-2 7H1V10H-2zM3 7H6V10H3z'/%3E%3Cpath fill='%23444' d='M1 7H3V10H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-settings.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23678' d='M-2 -2H1V1H-2zM3 -2H6V1H3z'/%3E%3Cpath fill='%23566' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23ddd' d='M-2 1H2V2H-2z'/%3E%3Cpath fill='%23dde' d='M2 1H6V2H2z'/%3E%3Cpath fill='%23eee' d='M-2 2H2V3H-2zM1 3H2V4H1zM1 4H2V5H1zM-2 7H6V10H-2z'/%3E%3Cpath fill='%23fff' d='M2 2H6V3H2zM-2 3H1V4H-2zM2 3H6V4H2zM-2 4H1V5H-2zM2 4H6V5H2zM-2 5H6V6H-2zM-2 6H6V7H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-transactions-dark.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23134' d='M-2 -2H1V1H-2zM3 -2H6V1H3zM2 1H6V2H2z'/%3E%3Cpath fill='%23133' d='M1 -2H3V1H1z'/%3E%3Cpath fill='%23144' d='M-2 1H2V2H-2zM3 6H6V7H3z'/%3E%3Cpath fill='%23233' d='M-2 2H1V3H-2zM2 2H6V3H2zM-2 3H1V4H-2zM2 3H6V4H2zM-2 4H1V5H-2zM2 4H6V5H2zM-2 5H1V6H-2zM2 5H3V6H2zM-2 6H1V7H-2zM2 6H3V7H2z'/%3E%3Cpath fill='%23244' d='M1 2H2V3H1zM1 5H2V6H1zM1 6H2V7H1zM3 7H6V10H3z'/%3E%3Cpath fill='%23234' d='M1 3H2V4H1zM1 4H2V5H1z'/%3E%3Cpath fill='%23223' d='M3 5H6V6H3z'/%3E%3Cpath fill='%23344' d='M-2 7H1V10H-2zM2 7H3V10H2z'/%3E%3Cpath fill='%23345' d='M1 7H2V10H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/seven23/screens/iphone-transactions.webp"] {
+  --ratio: 0.4613;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 8' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23089' d='M-2 -2H1V1H-2zM3 -2H6V1H3z'/%3E%3Cpath fill='%23077' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23067' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%234ab' d='M-2 1H1V2H-2zM2 1H6V2H2z'/%3E%3Cpath fill='%233ab' d='M1 1H2V2H1z'/%3E%3Cpath fill='%23eff' d='M-2 2H1V3H-2zM-2 3H1V4H-2zM-2 4H1V5H-2z'/%3E%3Cpath fill='%23eee' d='M1 2H2V3H1zM1 3H2V4H1zM1 4H2V5H1zM1 5H2V6H1zM-2 6H1V7H-2zM-2 7H1V10H-2zM2 7H6V10H2z'/%3E%3Cpath fill='%23fff' d='M2 2H6V3H2zM2 3H6V4H2zM2 4H6V5H2zM2 5H6V6H2zM2 6H3V7H2z'/%3E%3Cpath fill='%23eef' d='M-2 5H1V6H-2z'/%3E%3Cpath fill='%23dee' d='M1 6H2V7H1z'/%3E%3Cpath fill='%23bdd' d='M3 6H6V7H3z'/%3E%3Cpath fill='%23cee' d='M1 7H2V10H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
@@ -162,17 +218,31 @@ img[src="/assets/images/seven23/seven23_logo.svg"] {
   aspect-ratio: auto var(--ratio);
 }
 
-img[src="/assets/images/shellui/docs.png"] {
+img[src="/assets/images/shellui/docs-dark.webp"] {
   --ratio: 1.6;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23eee' d='M-2 -2H1V1H-2zM2 -2H3V1H2zM2 1H4V2H2zM2 2H5V3H2zM3 3H5V4H3zM2 4H3V7H2z'/%3E%3Cpath fill='%23fff' d='M1 -2H2V1H1zM3 -2H10V1H3zM1 1H2V2H1zM5 1H10V2H5zM-2 2H2V3H-2zM5 2H10V3H5zM1 3H2V4H1zM5 3H10V4H5zM1 4H2V7H1zM3 4H10V7H3z'/%3E%3Cpath fill='%23eff' d='M-2 1H1V2H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23eef' d='M4 1H5V2H4zM-2 4H1V7H-2z'/%3E%3Cpath fill='%23fee' d='M2 3H3V4H2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23112' d='M-2 -2H1V1H-2zM2 -2H3V1H2zM6 -2H7V1H6zM2 1H6V2H2zM3 2H5V3H3zM-2 3H1V4H-2zM3 3H5V4H3z'/%3E%3Cpath fill='%23111' d='M1 -2H2V1H1zM-2 1H1V2H-2zM-2 2H1V3H-2zM2 3H3V4H2zM-2 4H1V7H-2z'/%3E%3Cpath fill='%23001' d='M3 -2H5V1H3zM6 2H10V3H6zM6 3H10V4H6zM5 4H10V7H5z'/%3E%3Cpath fill='%23011' d='M5 -2H6V1H5zM7 -2H10V1H7zM1 1H2V2H1zM6 1H10V2H6zM1 2H2V3H1zM5 2H6V3H5zM1 3H2V4H1zM5 3H6V4H5zM1 4H2V7H1zM3 4H5V7H3z'/%3E%3Cpath fill='%23222' d='M2 2H3V3H2z'/%3E%3Cpath fill='%23122' d='M2 4H3V7H2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
-img[src="/assets/images/shellui/shellui_layout.png"] {
+img[src="/assets/images/shellui/docs.webp"] {
   --ratio: 1.6;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23edc' d='M-2 -2H1V1H-2zM2 1H3V2H2z'/%3E%3Cpath fill='%23eec' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23ddb' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%23ddc' d='M3 -2H4V1H3z'/%3E%3Cpath fill='%23eee' d='M4 -2H5V1H4zM1 1H2V2H1zM4 1H5V2H4zM-2 2H1V3H-2zM4 2H10V3H4z'/%3E%3Cpath fill='%23fff' d='M5 -2H10V1H5zM5 1H10V2H5zM-2 3H1V4H-2zM-2 4H1V7H-2z'/%3E%3Cpath fill='%23eef' d='M-2 1H1V2H-2zM1 2H2V3H1z'/%3E%3Cpath fill='%23eed' d='M3 1H4V2H3z'/%3E%3Cpath fill='%23dde' d='M2 2H4V3H2z'/%3E%3Cpath fill='%23ddd' d='M1 3H2V4H1zM1 4H2V7H1z'/%3E%3Cpath fill='%23333' d='M2 3H3V4H2z'/%3E%3Cpath fill='%23222' d='M3 3H6V4H3z'/%3E%3Cpath fill='%23122' d='M6 3H7V4H6z'/%3E%3Cpath fill='%23666' d='M7 3H10V4H7z'/%3E%3Cpath fill='%23223' d='M2 4H3V7H2z'/%3E%3Cpath fill='%23111' d='M3 4H6V7H3z'/%3E%3Cpath fill='%23001' d='M6 4H7V7H6z'/%3E%3Cpath fill='%23556' d='M7 4H10V7H7z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23eee' d='M-2 -2H1V1H-2zM2 -2H3V1H2zM-2 1H1V2H-2zM2 1H6V2H2zM-2 2H1V3H-2zM2 2H5V3H2zM-2 3H1V4H-2zM3 3H5V4H3zM2 4H3V7H2z'/%3E%3Cpath fill='%23fff' d='M1 -2H2V1H1zM3 -2H10V1H3zM1 1H2V2H1zM6 1H10V2H6zM1 2H2V3H1zM5 2H10V3H5zM1 3H2V4H1zM5 3H10V4H5zM-2 4H2V7H-2zM3 4H10V7H3z'/%3E%3Cpath fill='%23fee' d='M2 3H3V4H2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/shellui/shellui_layout-dark.webp"] {
+  --ratio: 1.6;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23433' d='M-2 -2H1V1H-2z'/%3E%3Cpath fill='%23332' d='M1 -2H2V1H1z'/%3E%3Cpath fill='%23333' d='M2 -2H4V1H2z'/%3E%3Cpath fill='%23112' d='M4 -2H5V1H4zM1 1H2V2H1zM4 1H5V2H4zM1 2H3V3H1zM4 2H10V3H4zM1 3H2V4H1zM3 3H10V4H3zM1 4H2V7H1zM3 4H10V7H3z'/%3E%3Cpath fill='%23011' d='M5 -2H6V1H5zM5 1H6V2H5z'/%3E%3Cpath fill='%23001' d='M6 -2H10V1H6zM6 1H10V2H6z'/%3E%3Cpath fill='%23223' d='M-2 1H1V2H-2zM-2 2H1V3H-2z'/%3E%3Cpath fill='%23222' d='M2 1H4V2H2z'/%3E%3Cpath fill='%23122' d='M3 2H4V3H3zM2 3H3V4H2zM2 4H3V7H2z'/%3E%3Cpath fill='%23123' d='M-2 3H1V4H-2zM-2 4H1V7H-2z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/shellui/shellui_layout.webp"] {
+  --ratio: 1.6;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23eec' d='M-2 -2H2V1H-2z'/%3E%3Cpath fill='%23dcb' d='M2 -2H3V1H2z'/%3E%3Cpath fill='%23ddc' d='M3 -2H4V1H3z'/%3E%3Cpath fill='%23eee' d='M4 -2H5V1H4zM-2 1H1V2H-2zM4 1H5V2H4zM-2 2H1V3H-2zM2 2H4V3H2z'/%3E%3Cpath fill='%23fff' d='M5 -2H10V1H5zM5 1H10V2H5zM1 2H2V3H1zM7 2H10V3H7z'/%3E%3Cpath fill='%23fee' d='M1 1H2V2H1z'/%3E%3Cpath fill='%23edc' d='M2 1H3V2H2z'/%3E%3Cpath fill='%23eed' d='M3 1H4V2H3z'/%3E%3Cpath fill='%23eef' d='M4 2H5V3H4zM-2 3H1V4H-2zM-2 4H1V7H-2z'/%3E%3Cpath fill='%23eff' d='M5 2H7V3H5z'/%3E%3Cpath fill='%23dee' d='M1 3H2V4H1zM1 4H2V7H1z'/%3E%3Cpath fill='%23122' d='M2 3H3V4H2zM2 4H3V7H2z'/%3E%3Cpath fill='%23112' d='M3 3H7V4H3zM3 4H7V7H3z'/%3E%3Cpath fill='%23556' d='M7 3H10V4H7zM7 4H10V7H7z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 
@@ -181,10 +251,17 @@ img[src="/assets/images/shellui/shellui_mark.svg"] {
   aspect-ratio: auto var(--ratio);
 }
 
-img[src="/assets/images/shellui/website.png"] {
+img[src="/assets/images/shellui/website-dark.webp"] {
   --ratio: 1.6;
   aspect-ratio: auto var(--ratio);
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23ffe' d='M-2 -2H7V1H-2zM4 1H7V2H4z'/%3E%3Cpath fill='%23eed' d='M7 -2H10V1H7zM-2 1H1V2H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23ddd' d='M1 1H4V2H1zM-2 2H1V3H-2zM3 2H4V3H3z'/%3E%3Cpath fill='%23fff' d='M7 1H10V2H7zM4 2H10V3H4zM3 3H10V4H3zM-2 4H10V7H-2z'/%3E%3Cpath fill='%23ccc' d='M1 2H3V3H1z'/%3E%3Cpath fill='%23eee' d='M1 3H3V4H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23111' d='M-2 -2H7V1H-2zM4 1H10V2H4z'/%3E%3Cpath fill='%23222' d='M7 -2H10V1H7zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23223' d='M-2 1H1V2H-2zM2 1H4V2H2zM3 2H4V3H3z'/%3E%3Cpath fill='%23233' d='M1 1H2V2H1z'/%3E%3Cpath fill='%23334' d='M-2 2H1V3H-2z'/%3E%3Cpath fill='%23344' d='M1 2H2V3H1z'/%3E%3Cpath fill='%23445' d='M2 2H3V3H2z'/%3E%3Cpath fill='%23001' d='M4 2H10V3H4zM-2 4H1V7H-2zM3 4H6V7H3z'/%3E%3Cpath fill='%23112' d='M1 3H4V4H1zM6 3H7V4H6z'/%3E%3Cpath fill='%23011' d='M4 3H6V4H4zM7 3H10V4H7zM1 4H3V7H1zM6 4H10V7H6z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
+  color: transparent;
+}
+
+img[src="/assets/images/shellui/website.webp"] {
+  --ratio: 1.6;
+  aspect-ratio: auto var(--ratio);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 5' preserveAspectRatio='none'%3E%3Cfilter id='b' color-interpolation-filters='sRGB'%3E%3CfeGaussianBlur stdDeviation='.6'/%3E%3C/filter%3E%3Cg filter='url(%23b)'%3E%3Cpath fill='%23ffe' d='M-2 -2H7V1H-2z'/%3E%3Cpath fill='%23eed' d='M7 -2H10V1H7zM-2 1H1V2H-2zM-2 3H1V4H-2z'/%3E%3Cpath fill='%23ddd' d='M1 1H4V2H1zM-2 2H1V3H-2zM3 2H4V3H3z'/%3E%3Cpath fill='%23fff' d='M4 1H10V2H4zM4 2H10V3H4zM2 3H10V4H2zM-2 4H10V7H-2z'/%3E%3Cpath fill='%23ccc' d='M1 2H2V3H1z'/%3E%3Cpath fill='%23bcc' d='M2 2H3V3H2z'/%3E%3Cpath fill='%23eee' d='M1 3H2V4H1z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat content-box;
   color: transparent;
 }
 

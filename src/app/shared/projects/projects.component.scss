@@ -39,7 +39,7 @@ ul.projects {
         max-width: 100%;
       }
 
-      picture img {
+      img:not(.logo) {
         width: auto;
         height: auto;
         max-width: 100%;
@@ -78,7 +78,7 @@ ul.projects {
             line-height: 0;
           }
 
-          picture img {
+          img:not(.logo) {
             display: block;
             width: 100%;
             height: auto;
@@ -94,7 +94,7 @@ ul.projects {
           padding: 2px;
           border-radius: 12px;
 
-          picture img {
+          img:not(.logo) {
             border-radius: 10px;
           }
         }
@@ -106,7 +106,7 @@ ul.projects {
           padding: 2px;
           border-radius: 10px;
 
-          picture img {
+          img:not(.logo) {
             border-radius: 8px;
           }
         }
@@ -186,7 +186,7 @@ ul.projects {
           line-height: 0;
         }
 
-        picture img {
+        img:not(.logo) {
           display: block;
           width: 100%;
           height: auto;

@@ -1,4 +1,4 @@
-<div class="wrapper pt" #wrapper>
+<div class="wrapper pt" appComeBack>
   <div class="container pb">
     <h1>Photos</h1>
     <p class="intro">Places I’ve been and moments I liked, in a better resolution than on <a href="https://instagram.com/sebastienbarbier/">Instagram</a>.</p>
@@ -7,7 +7,7 @@
       <ul class="wall">
         @for (photo of photos; track photo.slug; let i = $index) {
           <li [style.--ratio]="photo.width / photo.height">
-            <a [routerLink]="['/photos', photo.slug]" (click)="position.scrollTop = wrapper.scrollTop">
+            <a [routerLink]="['/photos', photo.slug]">
               <app-photo-image [photo]="photo" [eager]="i < 3" [sizes]="sizes(photo)" />
             </a>
           </li>

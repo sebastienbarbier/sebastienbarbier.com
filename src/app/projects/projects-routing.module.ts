@@ -3,6 +3,16 @@ import { Routes, RouterModule } from '@angular/router';
 import { ProjectsPageComponent } from './projects.component';
 import { Seven23Component } from './seven23/seven23.component';
 import { ShelluiComponent } from './shellui/shellui.component';
+import { albumRoute } from '../photos/album';
+import screens from './screens.json';
+
+const screensRoute = (project: keyof typeof screens, name: string) => albumRoute({
+  address: `/projects/${project}`,
+  back: `Back to ${name}`,
+  photos: screens[project],
+  title: ({ title, place }) => `${title}, ${place}`,
+  description: ({ alt }) => `${alt}. Screenshot from the ${name} project of Sébastien Barbier.`,
+}, project, 'screen');
 
 const DESCRIPTION = {
   'projects': `Projects Sébastien Barbier is currently building and maintaining: Shellui, an open-source web app platform, and Seven23, an encrypted budget app.`,
@@ -41,6 +51,8 @@ const routes: Routes = [
       shareImage: '/assets/images/seven23/seven23_layout.png',
     },
   },
+  screensRoute('shellui', 'Shellui'),
+  screensRoute('seven23', 'Seven23'),
   // Hidden projects. Also listed in scripts/generate-site-files.js.
   { path: 'fromedwin', redirectTo: '/projects' },
   { path: 'mozilla', redirectTo: '/projects' },

@@ -29,6 +29,8 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 - Give each new selection of text the next of three colors, starting with gold.
 - Add a Photos page, with a full-screen page in the colors of each photo, and the four latest at the end of the home page.
 - Add a surprise on the home page photo.
+- Open the screenshots of Shellui and Seven23 on the full screen, with the viewer of the photos.
+- Show the screenshots of Shellui and Seven23 in dark colors with the dark theme.
 
 ### 🛠 Improvements
 

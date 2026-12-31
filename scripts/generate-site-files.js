@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const APP_DIR = path.join(ROOT, 'src', 'app');
 const APP_ROUTES = path.join(APP_DIR, 'app.routes.ts');
 const PHOTOS_FILE = path.join(APP_DIR, 'photos', 'photos.json');
+const SCREENS_FILE = path.join(APP_DIR, 'projects', 'screens.json');
 const PATHS_FILE = path.join(ROOT, 'static.paths.txt');
 const SITEMAP_FILE = path.join(ROOT, 'static', 'sitemap.xml');
 const SITE_ORIGIN = 'https://sebastienbarbier.com';
@@ -84,6 +85,12 @@ function collectRoutes() {
       for (const { slug } of JSON.parse(read(PHOTOS_FILE))) urls.add(joinUrl(parent, slug));
     }
 
+    if (route.path === 'projects') {
+      for (const [project, screens] of Object.entries(JSON.parse(read(SCREENS_FILE)))) {
+        for (const { slug } of screens) urls.add(joinUrl(parent, project, slug));
+      }
+    }
+
     if (!route.loadChildren) {
       continue;
     }
@@ -111,6 +118,9 @@ function collectRoutes() {
   });
 }
 
+/** The page of a screenshot: it exists, but only its project is worth finding in a search. */
+const isScreen = (route) => /^\/projects\/[^/]+\/[^/]+$/.test(route);
+
 function writePaths(routes) {
   const lines = routes.join('\n') + '\n';
   fs.writeFileSync(PATHS_FILE, lines);
@@ -119,7 +129,7 @@ function writePaths(routes) {
 function writeSitemap(routes) {
   const lastmod = new Date().toISOString().slice(0, 10);
   const urls = routes
-    .filter((route) => route !== '/404')
+    .filter((route) => route !== '/404' && !isScreen(route))
     .map((route) => {
       const loc = route === '/' ? SITE_ORIGIN : `${SITE_ORIGIN}${route}`;
       return `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n  </url>`;
@@ -144,7 +154,7 @@ function writeDistRedirects(routes) {
   }
 
   const projectRoutes = routes.filter(
-    (route) => route === '/projects' || route.startsWith('/projects/'),
+    (route) => route === '/projects' || (route.startsWith('/projects/') && !isScreen(route)),
   );
   const redirects = projectRoutes.map((dest) => [dest.replace(/^\/projects/, '/works'), dest]);
   for (const name of HIDDEN_PROJECTS) {

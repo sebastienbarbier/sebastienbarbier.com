@@ -138,6 +138,17 @@ $zindex_navigation: 100;
   }
 }
 
+// Opens the screenshot on the full screen
+@mixin zoom {
+  display: block;
+  cursor: zoom-in;
+
+  &:focus-visible {
+    outline: 2px solid $color-line;
+    outline-offset: 6px;
+  }
+}
+
 // Light device shells (Seven23), matching the browser chrome beige
 @mixin device-shell {
   position: relative;

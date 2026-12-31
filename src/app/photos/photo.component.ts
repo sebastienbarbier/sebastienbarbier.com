@@ -3,8 +3,8 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { Photo, photoSrcset } from './photo';
 import { PhotoImageComponent } from './photo-image.component';
-import { WallPosition } from './photos.component';
-import photos from './photos.json';
+import { ThemeService } from '../shared/theme.service';
+import type { Album } from './album';
 
 @Component({
   selector: 'app-photo',
@@ -18,26 +18,28 @@ export class PhotoComponent {
   /** From the address */
   readonly slug = input.required<string>();
 
-  private readonly photos: Photo[] = photos;
-  private readonly index = computed(() => this.photos.findIndex(photo => photo.slug === this.slug()));
-  readonly photo = computed(() => this.photos[this.index()]);
-  readonly newer = computed<Photo | undefined>(() => this.photos[this.index() - 1]);
-  readonly older = computed<Photo | undefined>(() => this.photos[this.index() + 1]);
+  /** From the route */
+  readonly album = input.required<Album>();
+
+  private readonly photos = computed(() => this.album().photos);
+  private readonly index = computed(() => this.photos().findIndex(photo => photo.slug === this.slug()));
+  readonly photo = computed(() => this.photos()[this.index()]);
+  readonly newer = computed<Photo | undefined>(() => this.photos()[this.index() - 1]);
+  readonly older = computed<Photo | undefined>(() => this.photos()[this.index() + 1]);
 
   /** The previous photo and this one */
   readonly stack = linkedSignal<Photo, Photo[]>({
     source: this.photo,
     computation: (photo, previous) => (previous ? [previous.source, photo] : [photo]),
   });
-  readonly forward = computed(() => this.photos.indexOf(this.stack()[0]) < this.index());
+  readonly forward = computed(() => this.photos().indexOf(this.stack()[0]) < this.index());
   /** Kept, so that the browser does not forget them */
   private preloaded: HTMLImageElement[] = [];
 
   private readonly router = inject(Router);
+  private readonly themes = inject(ThemeService);
 
   constructor() {
-    const position = inject(WallPosition);
-    effect(() => { position.slug = this.slug(); });
     if (isPlatformBrowser(inject(PLATFORM_ID))) effect(() => { this.preload(this.photo(), this.older(), this.newer()); });
   }
 
@@ -52,7 +54,7 @@ export class PhotoComponent {
       const image = new Image();
       image.fetchPriority = priority;
       image.sizes = this.sizes(photo);
-      image.srcset = photoSrcset(photo);
+      image.srcset = photoSrcset(photo, this.themes.theme() === 'dark');
       return image;
     };
     // Without it the page works the same
@@ -64,9 +66,9 @@ export class PhotoComponent {
 
   onKey(event: KeyboardEvent) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === 'Escape') this.router.navigate(['/photos']);
+    if (event.key === 'Escape') this.router.navigate([this.album().address]);
     const photo = event.key === 'ArrowLeft' ? this.newer() : event.key === 'ArrowRight' ? this.older() : undefined;
     // Replaces the address, so that "back" returns to the wall at once
-    if (photo) this.router.navigate(['/photos', photo.slug], { replaceUrl: true });
+    if (photo) this.router.navigate([this.album().address, photo.slug], { replaceUrl: true });
   }
 }

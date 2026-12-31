@@ -255,7 +255,14 @@ ul.skills {
 
 @media not print {
   html[data-theme="dark"] .black-icon { filter: invert(1); }
+  html[data-theme="dark"] .for-light { display: none !important; }
 }
+
+// Pairs of images, one for each theme. Hidden and lazy, the other one is not downloaded.
+@media print {
+  .for-dark { display: none !important; }
+}
+html:not([data-theme="dark"]) .for-dark { display: none !important; }
 
 // A change of theme opens in a circle from the button. See theme.service.ts.
 ::view-transition-old(root),
