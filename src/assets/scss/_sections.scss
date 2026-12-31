@@ -1,0 +1,57 @@
+@use './variables' as *;
+
+// Sections of the home and contact pages: a title, and a list beside it
+
+// Three columns for the title, five for the list
+.split {
+  margin-top: 6rem;
+
+  @include for-tablet-landscape-up {
+    @include columns;
+    & { align-items: first baseline; }
+
+    > h2 { grid-column: span 3; }
+    > :last-child { grid-column: span 5; }
+  }
+
+  @include for-tablet-landscape-down {
+    margin-top: 4rem;
+
+    > h2 { margin-bottom: 1.5rem; }
+  }
+}
+
+.entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: 1rem;
+    align-items: baseline;
+
+    & + li { margin-top: 2rem; }
+  }
+
+  h3 {
+    margin: 0;
+    font-size: 1.5rem;
+
+    a { color: inherit !important; }
+    a:hover { color: $color-secondary !important; }
+  }
+
+  .date {
+    color: var(--sys-color-muted);
+    font-size: .8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  p {
+    grid-column: 1 / -1;
+    margin: .25rem 0 0;
+    text-wrap: pretty;
+  }
+}

@@ -254,7 +254,6 @@ ul.skills {
 }
 
 @media not print {
-  html[data-theme="dark"] .black-icon { filter: invert(1); }
   html[data-theme="dark"] .for-light { display: none !important; }
 }
 
