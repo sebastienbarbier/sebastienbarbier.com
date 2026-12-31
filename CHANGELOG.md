@@ -23,6 +23,8 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-31
+
 ### ✨ Feature
 
 - Add a dark theme. It follows the system until the visitor picks one with the button next to the menu.
@@ -63,7 +65,6 @@ See for sample https://raw.githubusercontent.com/favoloso/conventional-changelog
 
 - Remove the "We worked together" logos from the home and Projects pages.
 - Remove FromEdwin, Chefclub and Notes by Firefox. Their addresses lead to the Projects page, which now shows only current projects, one per row.
-- Hide the posts until the first article is ready.
 - Remove unused code: images, styles, the Express server, and the Instagram and Nomads scripts.
 
 ## [2.8.0] - 2026-12-14
