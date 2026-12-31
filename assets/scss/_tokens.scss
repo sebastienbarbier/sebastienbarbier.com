@@ -1,6 +1,8 @@
 // Design tokens (formerly @sebastienbarbier/design-system)
 
 :root {
+  color-scheme: light;
+
   // Color
   --sys-color-background: #f8f5f2;
   --sys-color-on-background: #202124;
@@ -8,11 +10,32 @@
   --sys-color-on-surface: #202124;
   --sys-color-primary: #1f1d1d;
   --sys-color-on-primary: #e8eaed;
-  --sys-color-secondary: #a37200;
+  --sys-color-secondary: #906200;
   --sys-color-on-secondary: #fff9eb;
   --sys-color-secondary-variant: #dbb778;
   --sys-color-on-secondary-variant: #202124;
   --sys-color-shadow: #16161d;
+  --sys-color-muted: #625e5a;
+  --sys-color-line: #1f1d1d;
+  --sys-color-line-soft: #bbb;
+  --comp-logo-color: #16161d;
+
+  // Selected text: main.ts takes the next one at each selection, gold first
+  --sys-color-selection-0: #dbb778;
+  --sys-color-selection-1: #e2ad8f;
+  --sys-color-selection-2: #bfc794;
+  --sys-color-on-selection: #202124;
+
+  // Frames drawn around the screenshots
+  --comp-frame-color: #c6bdb3;
+  --comp-frame-detail-color: #a89f95;
+  --comp-frame-border-color: rgb(22 22 29 / 16%);
+  --comp-frame-highlight-color: rgb(255 255 255 / 45%);
+  --comp-window-bar-color: #efeae4;
+  --comp-window-address-color: rgb(255 255 255 / 72%);
+
+  // Company logos, all in grey
+  --comp-logo-filter: grayscale(100%);
 
   // Type
   --sys-typeface-serif-variable: "Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;
@@ -29,15 +52,43 @@
   // Title
   --comp-title-color: #202124;
   --comp-title-font-family: "Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;
-  --comp-title-fontSizeH1: 4.2em;
-  --comp-title-fontSizeH2: 2.8em;
-  --comp-title-fontSizeH3: 2.2em;
-  --comp-title-fontSizeH4: 2em;
-  --comp-title-fontSizeH5: 1.8em;
-  --comp-title-fontSizeH6: 1.6em;
-  --comp-title-selection-backgroundColor: #dbb778;
-  --comp-title-selection-color: #202124;
   --comp-title-headline-color: #202124;
   --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
-  --comp-title-headline-font-size: 0.8em;
+}
+
+// The background is the warm black of the menu and footer in the light theme.
+// Set by the script in index.html, then by theme.service.ts. Paper stays light.
+// Text stays well below white, which glares on a dark page: about 10:1, titles a little more.
+@media not print {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --sys-color-background: #1f1d1d;
+    --sys-color-on-background: #d2ccc7;
+    --sys-color-surface: #2a2726;
+    --sys-color-on-surface: #d2ccc7;
+    --sys-color-primary: #161414;
+    --sys-color-on-primary: #d2ccc7;
+    --sys-color-secondary: #dbb778;
+    --sys-color-on-secondary: #1f1d1d;
+    --sys-color-shadow: #000;
+    --sys-color-muted: #aba49e;
+    --sys-color-line: #d2ccc7;
+    --sys-color-line-soft: #4d4845;
+    --comp-logo-color: #e3ded9;
+    // Not fully opaque: Safari would make them see-through, and the text too dark to read
+    --sys-color-selection-0: #c9a05cfc;
+    --sys-color-selection-1: #c98d6bfc;
+    --sys-color-selection-2: #a3ab72fc;
+    --comp-title-color: #e3ded9;
+    --comp-title-headline-color: #e3ded9;
+    --comp-badge-background-color: #353130;
+    --comp-badge-color: #d2ccc7;
+    --comp-frame-color: #4f4a46;
+    --comp-frame-detail-color: #645e59;
+    --comp-frame-border-color: rgb(255 255 255 / 10%);
+    --comp-frame-highlight-color: rgb(255 255 255 / 12%);
+    --comp-window-bar-color: #3a3634;
+    --comp-window-address-color: rgb(255 255 255 / 8%);
+    --comp-logo-filter: grayscale(100%) invert(1);
+  }
 }

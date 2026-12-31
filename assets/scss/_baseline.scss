@@ -1,15 +1,5 @@
 @use './tokens';
 
-.badge {
-  display: inline-block;
-  padding: 4px 8px;
-  background: var(--comp-badge-background-color);
-  color: var(--comp-badge-color);
-  font-family: var(--comp-badge-font-family);
-  font-size: var(--comp-badge-font-size);
-  border-radius: 3px;
-}
-
 ul.badges {
   margin: 0;
   padding: 0;
@@ -63,18 +53,6 @@ h6 {
     color: var(--comp-title-headline-color);
     font-family: var(--comp-title-headline-font-family);
   }
-
-  &.left {
-    text-align: left;
-  }
-
-  &.center {
-    text-align: center;
-  }
-
-  &.right {
-    text-align: right;
-  }
 }
 
 h1 span {
@@ -93,6 +71,17 @@ html {
     a {
       color: var(--sys-color-secondary);
       text-decoration: none;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .18em;
+
+      &:focus-visible {
+        text-decoration-line: underline;
+      }
+    }
+
+    // Links in running text must be identifiable without relying on color.
+    :where(p:not(.email), figcaption) a[href]:not(:where(footer a, [role="button"])) {
+      text-decoration-line: underline;
     }
   }
 }

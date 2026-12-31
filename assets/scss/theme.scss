@@ -13,10 +13,6 @@ html {
   }
 }
 
-p.centered {
-  text-align: center;
-}
-
 $h1_size: 4.2em;
 $h2_size: $h1_size - 1.4em;
 $h3_size: $h2_size - 0.6em;
@@ -26,11 +22,6 @@ $h6_size: $h5_size - 0.2em;
 
 h1 {
   font-size: $h1_size;
-  small {
-    font-size: 0.2em;
-    top: -3.5em;
-  }
-
   @include for-tablet-landscape-down {
     font-size: $h1_size - 1;
   }
@@ -95,47 +86,6 @@ h6  {
   }
 }
 
-a {
-  &.btn {
-    display: flex;
-    justify-content: center;
-    color: $color-secondary;
-    text-transform: uppercase;
-    letter-spacing: 1.2px;
-    padding: 16px 40px;
-
-    &.centered {
-      display: flex;
-      justify-content: center;
-    }
-
-    &.mt {
-      margin-bottom: 40px;
-    }
-
-    &.mb {
-      margin-bottom: 40px;
-    }
-
-    &.small {
-      letter-spacing: 1px;
-      font-size: 0.7em;
-      padding: 4px 10px;
-      font-weight: 600;
-    }
-  }
-
-}
-
-.serif {
-  @include serif;
-}
-
-.sansserif {
-  @include sansserif;
-}
-
-
 // Wrapper for angular router view to animate smoothly
 // Allow also to scroll up automatically on page navigation
 .wrapper {
@@ -187,6 +137,7 @@ a {
 
   .container {
     max-width: $container_width;
+    // The full width from the start: it would otherwise follow the content while the page loads
     margin: auto;
     padding-right: env(safe-area-inset-right);
     padding-left: env(safe-area-inset-left);
@@ -195,59 +146,79 @@ a {
       padding-bottom: 60px;
     }
 
-    &.centered {
-      max-width: 700px;
-      margin: auto;
+    // All pages start at the same height
+    > h1:first-child {
+      margin-top: $title-space;
+
+      @include for-phone-only { margin-top: 0; }
     }
+
+    // Long texts stay easy to read, on the same left edge as the other pages
+    &.reading > * { max-width: $reading-width; }
 
     a {
       color: $color-secondary;
-      text-decoration: none;
       &:visited {
         color: $color-secondary;
       }
     }
 
     @include for-tablet-landscape-up {
+      width: calc(100% - 160px);
       padding-left: 80px;
       padding-right: 80px;
     }
 
     @include for-tablet-landscape-down {
+      width: calc(100% - 100px);
       padding-left: 50px;
       padding-right: 50px;
     }
 
     @include for-phone-only {
+      width: calc(100% - 40px);
       padding-left: 20px;
       padding-right: 20px;
     }
   }
 }
 
-.clear {
-  clear: both;
-}
-
-ul.skills {
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  li {
-    list-style: none;
-    display: inline-block;
-  }
-
-  &.right {
-    // align-items: flex-end;
-    justify-content: flex-end;
-  }
-}
-
 *::selection {
-  color: $color_on_secondary_variant;
-  background-color: $color_secondary_variant;
+  color: var(--sys-color-on-selection);
+  background-color: var(--selection, var(--sys-color-selection-0));
+}
+
+@media not print {
+  html[data-theme="dark"] .for-light { display: none !important; }
+}
+
+// Pairs of images, one for each theme. Hidden and lazy, the other one is not downloaded.
+@media print {
+  .for-dark { display: none !important; }
+}
+html:not([data-theme="dark"]) .for-dark { display: none !important; }
+
+// A change of theme opens in a circle from the button. See theme.service.ts.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-reveal .4s ease-in-out forwards;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+    opacity: .7;
+  }
+  to {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    opacity: 1;
+  }
 }
 
 // Add this to style markdown to html as angular treeshake this css otherwise as it is not in template
@@ -262,7 +233,7 @@ div.description {
 }
 
 nav.end_page {
-  border-top: solid 1px #BBB;
+  border-top: solid 1px var(--sys-color-line-soft);
   display: flex;
   margin-top: 50px;
   a {
@@ -270,15 +241,16 @@ nav.end_page {
     padding: 30px 40px;
     text-transform: uppercase;
     color: $color-secondary;
-    text-decoration: none;
     font-size: 0.8em;
     letter-spacing: 2px;
 
     display: flex;
     align-items: center;
 
+    @include for-phone-only { padding: 30px 20px; }
+
     &:first-of-type {
-      border-right:  solid 1px #BBB;
+      border-right:  solid 1px var(--sys-color-line-soft);
       justify-content: flex-end;
     }
 
@@ -286,6 +258,8 @@ nav.end_page {
       fill: $color-secondary;
       margin-right: 20px;
       height: 1.5em;
+
+      @include for-phone-only { margin-right: 8px; }
     }
   }
 }

@@ -1,2 +1,4 @@
 User-agent: *
+Disallow: /assets/images/ressources/sebastienbarbier_kid_
+
 Sitemap: https://sebastienbarbier.com/sitemap.xml

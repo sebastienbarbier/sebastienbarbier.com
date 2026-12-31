@@ -1,0 +1,298 @@
+<!DOCTYPE html><html lang="en" data-beasties-container><head>
+    <meta charset="utf-8">
+    <title>MAIIAM, Chiang Mai | Sébastien Barbier</title>
+    <base href="/">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/assets/favicon/site.webmanifest">
+    <link rel="mask-icon" href="/assets/favicon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="/assets/favicon/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2b5797">
+    <meta name="msapplication-config" content="/assets/favicon/browserconfig.xml">
+    <!-- Theme, before the first paint: the choice of the visitor, or else the system -->
+    <script>
+      (() => {
+        let theme;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <!-- Critical shell: src/critical-shell.css (inlined for first paint) -->
+    <style id="critical-shell">:root {
+  color-scheme: light;
+  --sys-color-background: #f8f5f2;
+  --sys-color-on-background: #202124;
+  --sys-color-surface: #f2edea;
+  --sys-color-on-surface: #202124;
+  --sys-color-primary: #1f1d1d;
+  --sys-color-on-primary: #e8eaed;
+  --sys-color-secondary: #906200;
+  --sys-color-on-secondary: #fff9eb;
+  --sys-color-secondary-variant: #dbb778;
+  --sys-color-on-secondary-variant: #202124;
+  --sys-color-shadow: #16161d;
+  --sys-color-muted: #625e5a;
+  --sys-color-line: #1f1d1d;
+  --sys-color-line-soft: #bbb;
+  --comp-logo-color: #16161d;
+  --sys-typeface-serif-variable: "Source Serif Variable", "Source Serif", Arial, serif;
+  --sys-typeface-sans-variable: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
+  --sys-typeface-serif: "Source Serif", Arial, serif;
+  --sys-typeface-sans: "Open Sans", Helvetica, sans-serif;
+  --comp-title-color: #202124;
+  --comp-title-font-family: "Source Serif Variable", "Source Serif", Arial, serif;
+  --comp-title-headline-color: #202124;
+  --comp-title-headline-font-family: "Open Sans Variable", "Open Sans", Helvetica, sans-serif;
+}
+
+@media not print {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --sys-color-background: #1f1d1d;
+    --sys-color-on-background: #d2ccc7;
+    --sys-color-surface: #2a2726;
+    --sys-color-on-surface: #d2ccc7;
+    --sys-color-primary: #161414;
+    --sys-color-on-primary: #d2ccc7;
+    --sys-color-secondary: #dbb778;
+    --sys-color-on-secondary: #1f1d1d;
+    --sys-color-shadow: #000;
+    --sys-color-muted: #aba49e;
+    --sys-color-line: #d2ccc7;
+    --sys-color-line-soft: #4d4845;
+    --comp-logo-color: #e3ded9;
+    --comp-title-color: #e3ded9;
+    --comp-title-headline-color: #e3ded9;
+  }
+}
+
+html {
+  background: var(--sys-color-background);
+  font-size: 16px;
+  line-height: 1.6;
+  font-family: var(--sys-typeface-sans);
+}
+
+@supports (font-variation-settings: "wdth" 115) {
+  html {
+    font-family: var(--sys-typeface-sans-variable);
+  }
+}
+
+html body {
+  margin: 0;
+  background: var(--sys-color-background);
+  color: var(--sys-color-on-background);
+  font-family: var(--sys-typeface-sans-variable);
+  font-weight: 400;
+  font-variation-settings: "opsz" 24;
+}
+
+html body a {
+  color: var(--sys-color-secondary);
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  font-variation-settings: "opsz" 24;
+  line-height: 1.2em;
+  padding: 4px 0;
+  margin-top: 1.2em;
+  margin-bottom: 0.8em;
+  color: var(--comp-title-color);
+  font-family: var(--comp-title-font-family);
+}
+
+h1 {
+  font-size: 4.2em;
+}
+
+@media (max-width: 899px) {
+  h1 {
+    font-size: 3.2em;
+  }
+}
+
+@media (max-width: 599px) {
+  h1 {
+    font-size: 2.7em;
+  }
+}
+
+h2 {
+  font-size: 2.8em;
+}
+
+@media (max-width: 899px) {
+  h2 {
+    font-size: 2.4em;
+  }
+}
+
+@media (max-width: 599px) {
+  h2 {
+    font-size: 2.2em;
+  }
+}
+
+.wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.wrapper.pt {
+  padding-top: 130px;
+}
+
+.wrapper > .container {
+  flex: 1 1 auto;
+}
+
+.wrapper route-footer {
+  margin-top: auto;
+  flex-shrink: 0;
+}
+
+.wrapper .container > h1:first-child {
+  margin-top: clamp(1rem, 6vh, 4rem);
+}
+
+@media (max-width: 599px) {
+  .wrapper .container > h1:first-child {
+    margin-top: 0;
+  }
+}
+
+.wrapper .container {
+  max-width: 1200px;
+  /* The full width from the start, not the width of the content loaded so far */
+  margin: auto;
+  padding-right: env(safe-area-inset-right);
+  padding-left: env(safe-area-inset-left);
+}
+
+@media (min-width: 900px) {
+  .wrapper .container {
+    width: calc(100% - 160px);
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+}
+
+@media (max-width: 899px) {
+  .wrapper .container {
+    width: calc(100% - 100px);
+    padding-left: 50px;
+    padding-right: 50px;
+  }
+}
+
+@media (max-width: 599px) {
+  .wrapper .container {
+    width: calc(100% - 40px);
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}</style>
+    <link rel="preload" href="/assets/fonts/OpenSans-Variable.latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/assets/fonts/PortfolioSerif-Variable.latin.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="rgb(250,248,245)">
+    <meta name="viewport" content="width=device-width,minimum-scale=1.0,initial-scale=1.0,maximum-scale=5.0,viewport-fit=cover">
+    <meta name="author" content="Sébastien Barbier">
+    <meta name="apple-mobile-web-app-title" content="Sébastien Barbier">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="keywords" content="Sébastien Barbier, product engineer, AI agents, Shellui, TypeScript, React, Python, Django, microfrontends, Zürich, Switzerland, Seven23, open source.">
+  <style>:root{color-scheme:light;--sys-color-background:#f8f5f2;--sys-color-on-background:#202124;--sys-color-surface:#f2edea;--sys-color-on-surface:#202124;--sys-color-primary:#1f1d1d;--sys-color-on-primary:#e8eaed;--sys-color-secondary:#906200;--sys-color-on-secondary:#fff9eb;--sys-color-secondary-variant:#dbb778;--sys-color-on-secondary-variant:#202124;--sys-color-shadow:#16161d;--sys-color-muted:#625e5a;--sys-color-line:#1f1d1d;--sys-color-line-soft:#bbb;--comp-logo-color:#16161d;--sys-color-selection-0:#dbb778;--sys-color-selection-1:#e2ad8f;--sys-color-selection-2:#bfc794;--sys-color-on-selection:#202124;--comp-frame-color:#c6bdb3;--comp-frame-detail-color:#a89f95;--comp-frame-border-color:rgb(22 22 29 / 16%);--comp-frame-highlight-color:rgb(255 255 255 / 45%);--comp-window-bar-color:#efeae4;--comp-window-address-color:rgb(255 255 255 / 72%);--comp-logo-filter:grayscale(100%);--sys-typeface-serif-variable:"Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--sys-typeface-sans-variable:"Open Sans Variable", "Open Sans", Helvetica, sans-serif;--sys-typeface-serif:"Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--sys-typeface-sans:"Open Sans", Helvetica, sans-serif;--comp-badge-background-color:#f2edea;--comp-badge-color:#202124;--comp-badge-font-family:"Open Sans Variable", "Open Sans", Helvetica, sans-serif;--comp-badge-font-size:.8em;--comp-title-color:#202124;--comp-title-font-family:"Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--comp-title-headline-color:#202124;--comp-title-headline-font-family:"Open Sans Variable", "Open Sans", Helvetica, sans-serif}html{background:var(--sys-color-background)}html body{background:var(--sys-color-background);font-family:var(--sys-typeface-sans-variable);font-weight:400;font-variation-settings:"opsz" 24}html body :where(p:not(.email),figcaption) a[href]:not(:where(footer a,[role=button])){text-decoration-line:underline}html{font-size:16px;line-height:1.6;font-family:var(--sys-typeface-sans)}@supports (font-variation-settings: "wdth" 115){html{font-family:var(--sys-typeface-sans-variable)}}html body{margin:0}*::selection{color:var(--sys-color-on-selection);background-color:var(--selection, var(--sys-color-selection-0))}</style><style>@media print{nav{display:none!important}.wrapper{position:relative!important}header a.logo{visibility:visible!important;opacity:1!important}button.theme,button.menu{display:none!important}}:root{color-scheme:light;--sys-color-background:#f8f5f2;--sys-color-on-background:#202124;--sys-color-surface:#f2edea;--sys-color-on-surface:#202124;--sys-color-primary:#1f1d1d;--sys-color-on-primary:#e8eaed;--sys-color-secondary:#906200;--sys-color-on-secondary:#fff9eb;--sys-color-secondary-variant:#dbb778;--sys-color-on-secondary-variant:#202124;--sys-color-shadow:#16161d;--sys-color-muted:#625e5a;--sys-color-line:#1f1d1d;--sys-color-line-soft:#bbb;--comp-logo-color:#16161d;--sys-color-selection-0:#dbb778;--sys-color-selection-1:#e2ad8f;--sys-color-selection-2:#bfc794;--sys-color-on-selection:#202124;--comp-frame-color:#c6bdb3;--comp-frame-detail-color:#a89f95;--comp-frame-border-color:rgb(22 22 29 / 16%);--comp-frame-highlight-color:rgb(255 255 255 / 45%);--comp-window-bar-color:#efeae4;--comp-window-address-color:rgb(255 255 255 / 72%);--comp-logo-filter:grayscale(100%);--sys-typeface-serif-variable:"Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--sys-typeface-sans-variable:"Open Sans Variable", "Open Sans", Helvetica, sans-serif;--sys-typeface-serif:"Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--sys-typeface-sans:"Open Sans", Helvetica, sans-serif;--comp-badge-background-color:#f2edea;--comp-badge-color:#202124;--comp-badge-font-family:"Open Sans Variable", "Open Sans", Helvetica, sans-serif;--comp-badge-font-size:.8em;--comp-title-color:#202124;--comp-title-font-family:"Source Serif Variable", "Source Serif", ui-serif, Georgia, "Times New Roman", Times, serif;--comp-title-headline-color:#202124;--comp-title-headline-font-family:"Open Sans Variable", "Open Sans", Helvetica, sans-serif}h1{font-weight:600;font-variation-settings:"opsz" 24;line-height:1.2em;padding:4px 0;margin-top:1.2em;margin-bottom:.8em;color:var(--comp-title-color);font-family:var(--comp-title-font-family);border-radius:3px;position:relative}html{background:var(--sys-color-background)}html body{background:var(--sys-color-background);font-family:var(--sys-typeface-sans-variable);font-weight:400;font-variation-settings:"opsz" 24}html body a{color:var(--sys-color-secondary);text-decoration:none;text-decoration-thickness:1px;text-underline-offset:.18em}html body a:focus-visible{text-decoration-line:underline}html body :where(p:not(.email),figcaption) a[href]:not(:where(footer a,[role=button])){text-decoration-line:underline}html{font-size:16px;line-height:1.6;font-family:var(--sys-typeface-sans)}@supports (font-variation-settings: "wdth" 115){html{font-family:var(--sys-typeface-sans-variable)}}html body{margin:0}h1{font-size:4.2em}@media(max-width:899px){h1{font-size:3.2em}}@media(max-width:599px){h1{font-size:2.7em}}.wrapper{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;z-index:1;display:flex;flex-direction:column}*::selection{color:var(--sys-color-on-selection);background-color:var(--selection, var(--sys-color-selection-0))}</style><link rel="stylesheet" href="styles.581cec7bcd558b7d.css" media="print" data-beasties-media="all"><noscript><link rel="stylesheet" href="styles.581cec7bcd558b7d.css" media="all"></noscript><style ng-app-id="ng">[_nghost-ng-c3176532230]{display:block;min-height:100vh;min-height:100dvh}[_nghost-ng-c3176532230] > div[_ngcontent-ng-c3176532230]{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main[_ngcontent-ng-c3176532230]{flex:1 1 auto;display:flex;flex-direction:column;position:relative;min-height:0;overflow:hidden}header[_ngcontent-ng-c3176532230]{position:fixed;top:0;left:0;right:0;box-sizing:border-box;display:flex;flex-direction:row;align-items:center;justify-content:space-between;padding:30px 50px;padding-top:calc(30px + env(safe-area-inset-top));background:transparent;pointer-events:none;z-index:101}@media(max-width:899px){header[_ngcontent-ng-c3176532230]{padding:20px 20px 20px 18px;padding-top:calc(20px + env(safe-area-inset-top))}}header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230], header[_ngcontent-ng-c3176532230]   button.theme[_ngcontent-ng-c3176532230], header[_ngcontent-ng-c3176532230]   button.menu[_ngcontent-ng-c3176532230], header[_ngcontent-ng-c3176532230]   nav[_ngcontent-ng-c3176532230]{pointer-events:auto}header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;display:inline-block;z-index:10;transition:visibility 0s,left .3s ease,opacity .3s ease;position:relative;left:0;visibility:visible}header[_ngcontent-ng-c3176532230]   a.logo.hidden[_ngcontent-ng-c3176532230]{opacity:0;visibility:hidden;left:10px;transition:opacity .3s ease,left .3s ease,visibility 0s .3s}header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]{width:240px;color:transparent;transition:all .3s ease}header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]   g[_ngcontent-ng-c3176532230]{fill:var(--comp-logo-color)}@media(max-width:599px){header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]{width:190px}}header.posts-header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]{transition:opacity .18s ease}header.posts-header[_ngcontent-ng-c3176532230]   a.logo.hidden[_ngcontent-ng-c3176532230]{left:0;pointer-events:none;transition:opacity .18s ease,visibility 0s .18s}@media(prefers-reduced-motion:reduce){header.posts-header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230], header.posts-header[_ngcontent-ng-c3176532230]   a.logo.hidden[_ngcontent-ng-c3176532230]{transition:none}}header.posts-header[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]   g[_ngcontent-ng-c3176532230]{fill:var(--comp-logo-color)}header.posts-header[_ngcontent-ng-c3176532230]   button.theme[_ngcontent-ng-c3176532230]{color:var(--comp-logo-color)}header.posts-header[_ngcontent-ng-c3176532230]   button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]{background-color:var(--comp-logo-color)}header.posts-header.text-black[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]   g[_ngcontent-ng-c3176532230]{fill:#16161d}header.posts-header.text-black[_ngcontent-ng-c3176532230]   button.theme[_ngcontent-ng-c3176532230]{color:#16161d}header.posts-header.text-black[_ngcontent-ng-c3176532230]   button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]{background-color:#16161d}header.posts-header.text-white[_ngcontent-ng-c3176532230]   a.logo[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]   g[_ngcontent-ng-c3176532230]{fill:#fff}header.posts-header.text-white[_ngcontent-ng-c3176532230]   button.theme[_ngcontent-ng-c3176532230]{color:#fff}header.posts-header.text-white[_ngcontent-ng-c3176532230]   button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]{background-color:#fff}button.theme[_ngcontent-ng-c3176532230]{position:relative;z-index:999;display:grid;place-items:center;width:46px;height:46px;margin:0 clamp(0px,(100vw - 320px) / 4,16px) 0 auto;padding:0;border:0;background:none;color:var(--sys-color-line);cursor:pointer;transition:opacity .3s ease;-webkit-tap-highlight-color:transparent}button.theme[_ngcontent-ng-c3176532230]:hover, button.theme[_ngcontent-ng-c3176532230]:focus-visible{opacity:.6}button.theme.hidden[_ngcontent-ng-c3176532230]{opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}@media(prefers-reduced-motion:reduce){button.theme[_ngcontent-ng-c3176532230], button.theme.hidden[_ngcontent-ng-c3176532230]{transition:none}}button.theme.open[_ngcontent-ng-c3176532230]{color:#f8f5f2!important}button.theme[_ngcontent-ng-c3176532230]   svg[_ngcontent-ng-c3176532230]{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}[data-theme=dark][_nghost-ng-c3176532230]   .sun[_ngcontent-ng-c3176532230], [data-theme=dark]   [_nghost-ng-c3176532230]   .sun[_ngcontent-ng-c3176532230], html:not([data-theme=dark])[_nghost-ng-c3176532230]   .moon[_ngcontent-ng-c3176532230], html:not([data-theme=dark])   [_nghost-ng-c3176532230]   .moon[_ngcontent-ng-c3176532230]{display:none}button.menu[_ngcontent-ng-c3176532230]{position:relative;z-index:999;width:46px;height:46px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]{position:absolute;left:7px;width:32px;height:2px;background-color:var(--sys-color-line);border-radius:1px;transition:all .2s cubic-bezier(.1,.82,.76,.965)}button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]:first-of-type{top:17px}button.menu[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]:last-of-type{bottom:17px}@media(min-width:1024px){button.menu[_ngcontent-ng-c3176532230]:not(.open):hover   span[_ngcontent-ng-c3176532230]:first-of-type{width:26px}button.menu[_ngcontent-ng-c3176532230]:not(.open):hover   span[_ngcontent-ng-c3176532230]:last-of-type{width:12px}}button.menu.open[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]{background-color:#f8f5f2!important}button.menu.open[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]:first-of-type{transform:rotate(45deg);top:22px}button.menu.open[_ngcontent-ng-c3176532230]   span[_ngcontent-ng-c3176532230]:last-of-type{transform:rotate(-45deg);bottom:22px}nav[_ngcontent-ng-c3176532230]{position:fixed;inset:0;opacity:0;visibility:hidden;overflow-x:hidden;overflow-y:auto;background:var(--sys-color-primary);color:var(--sys-color-on-primary);display:flex;align-items:center;justify-content:flex-end;z-index:100;transition:opacity .2s ease-in-out,visibility 0s .2s}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]{text-align:left;width:40%}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]{list-style:none;margin:0;padding:5px 0}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a[_ngcontent-ng-c3176532230]{font-family:var(--sys-typeface-serif);font-variation-settings:"opsz" 24}@supports (font-variation-settings: "wdth" 115){nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a[_ngcontent-ng-c3176532230]{font-family:var(--sys-typeface-serif-variable)}}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a[_ngcontent-ng-c3176532230]{font-size:3.6em;color:var(--sys-color-on-primary);font-variation-settings:"opsz" 24;transition:all .2s cubic-bezier(.1,.82,.76,.965)}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a.active[_ngcontent-ng-c3176532230]{color:var(--sys-color-secondary-variant)}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a[_ngcontent-ng-c3176532230]:hover{color:var(--sys-color-secondary-variant)}@media(max-width:899px){nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]{width:100%;padding:0;text-align:center}nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]   li[_ngcontent-ng-c3176532230]   a[_ngcontent-ng-c3176532230]{font-size:3em}}@media(min-width:900px){nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]{width:50%}}@media(min-width:1200px){nav[_ngcontent-ng-c3176532230]   ul[_ngcontent-ng-c3176532230]{width:40%}}nav.open[_ngcontent-ng-c3176532230]{visibility:visible;opacity:1;transition:visibility 0s,opacity .2s ease-in-out}</style><meta name="robots" content="max-image-preview:large"><link _ngcontent-ng-c3176532230 rel="canonical" class="ng-tns-c3176532230-0" href="https://sebastienbarbier.com/photos/maiiam"><meta property="og:type" content="website"><meta property="og:site_name" content="Sébastien Barbier"><meta property="og:title" content="MAIIAM, Chiang Mai | Sébastien Barbier"><meta property="og:description" content="A polished ring-shaped sculpture in front of a mirrored facade reflecting trees. Photo by Sébastien Barbier, Chiang Mai, Thailand."><meta property="og:url" content="https://sebastienbarbier.com/photos/maiiam"><meta property="og:image" content="https://sebastienbarbier.com/assets/photos/maiiam-1200.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="MAIIAM, Chiang Mai | Sébastien Barbier"><meta name="twitter:description" content="A polished ring-shaped sculpture in front of a mirrored facade reflecting trees. Photo by Sébastien Barbier, Chiang Mai, Thailand."><meta name="twitter:image" content="https://sebastienbarbier.com/assets/photos/maiiam-1200.jpg"><style ng-app-id="ng">.viewer[_ngcontent-ng-c2364071842]{--bar: 106px;--side: 50px;overflow:hidden}@media(max-width:899px){.viewer[_ngcontent-ng-c2364071842]{--bar: 86px;--side: 20px}}.ambience[_ngcontent-ng-c2364071842]   div[_ngcontent-ng-c2364071842]{--glow: .14}[data-theme=dark][_nghost-ng-c2364071842]   .ambience[_ngcontent-ng-c2364071842]   div[_ngcontent-ng-c2364071842], [data-theme=dark]   [_nghost-ng-c2364071842]   .ambience[_ngcontent-ng-c2364071842]   div[_ngcontent-ng-c2364071842]{--glow: .15;background-image:var(--image-dark, var(--image))}.ambience[_ngcontent-ng-c2364071842]   div[_ngcontent-ng-c2364071842]{position:absolute;inset:0;opacity:var(--glow);background-image:var(--image);background-size:100% 100%}.ambience[_ngcontent-ng-c2364071842]   div.entering[_ngcontent-ng-c2364071842]{animation:_ngcontent-ng-c2364071842_glow-in .5s ease backwards}.ambience[_ngcontent-ng-c2364071842]   div.leaving[_ngcontent-ng-c2364071842]{animation:_ngcontent-ng-c2364071842_glow-out .5s ease forwards}@keyframes _ngcontent-ng-c2364071842_glow-in{0%{opacity:0}}@keyframes _ngcontent-ng-c2364071842_glow-out{to{opacity:0}}.entering[_ngcontent-ng-c2364071842]{animation:_ngcontent-ng-c2364071842_enter .28s cubic-bezier(.2,0,0,1) .06s backwards}.leaving[_ngcontent-ng-c2364071842]{pointer-events:none;animation:_ngcontent-ng-c2364071842_leave .15s ease-out forwards}@keyframes _ngcontent-ng-c2364071842_enter{0%{opacity:0;transform:translate(calc(var(--from) * var(--slide)))}}@keyframes _ngcontent-ng-c2364071842_leave{to{opacity:0;transform:translate(calc(var(--from) * var(--slide) * -.6))}}@media(prefers-reduced-motion:reduce){.entering[_ngcontent-ng-c2364071842]{animation:none!important}.leaving[_ngcontent-ng-c2364071842]{visibility:hidden}}figure[_ngcontent-ng-c2364071842]{position:relative;flex:1;display:grid;grid-template-rows:minmax(0,1fr) var(--bar);min-height:0;margin:0;padding:var(--bar) var(--side) 0}app-photo-image[_ngcontent-ng-c2364071842]{--slide: 24px;grid-area:1/1;place-self:center;width:min(100%,(100dvh - 2 * var(--bar)) * var(--ratio));height:auto;aspect-ratio:var(--ratio)}app-photo-image.screen[_ngcontent-ng-c2364071842]{border-radius:10px;box-shadow:0 0 0 1px color-mix(in srgb,var(--sys-color-line) 14%,transparent);overflow:hidden}figcaption[_ngcontent-ng-c2364071842]{display:flex;justify-content:space-between;align-items:center;gap:1rem;grid-area:2/1;min-width:0}.names[_ngcontent-ng-c2364071842]{--slide: 10px;display:grid;flex:1;align-items:center;min-width:0}.names[_ngcontent-ng-c2364071842] > div[_ngcontent-ng-c2364071842]{grid-area:1/1;min-width:0}h1[_ngcontent-ng-c2364071842], p[_ngcontent-ng-c2364071842]{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}h1[_ngcontent-ng-c2364071842]{padding:0;font-size:1.5rem;line-height:1.3}@media(max-width:599px){h1[_ngcontent-ng-c2364071842]{font-size:1.2rem}}p[_ngcontent-ng-c2364071842]{color:color-mix(in srgb,var(--sys-color-on-background) 78%,var(--sys-color-background));font-size:.9rem}nav[_ngcontent-ng-c2364071842]{display:flex;flex-shrink:0;gap:.5rem}.all[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]{display:inline-flex;align-items:center;gap:.6rem;padding:.55rem 1.1rem;background:var(--sys-color-surface);border-radius:3px;color:var(--sys-color-on-surface)!important;font-size:.9rem;text-decoration-line:none!important;transition:background-color .2s ease}.all[_ngcontent-ng-c2364071842]:hover, .all[_ngcontent-ng-c2364071842]:focus-visible, .arrow[_ngcontent-ng-c2364071842]:hover, .arrow[_ngcontent-ng-c2364071842]:focus-visible{background:color-mix(in srgb,var(--sys-color-surface),var(--sys-color-line) 7%)}.all[_ngcontent-ng-c2364071842]:hover   svg[_ngcontent-ng-c2364071842], .all[_ngcontent-ng-c2364071842]:focus-visible   svg[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]:hover   svg[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]:focus-visible   svg[_ngcontent-ng-c2364071842]{transform:translate(3px)}.all[_ngcontent-ng-c2364071842]:focus-visible, .arrow[_ngcontent-ng-c2364071842]:focus-visible{outline:2px solid var(--sys-color-line);outline-offset:3px}.all[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842]{width:15px;height:15px;opacity:.6;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}@media(prefers-reduced-motion:reduce){.all[_ngcontent-ng-c2364071842], .all[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842]{transition:none}}.all[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]{box-sizing:border-box;justify-content:center;height:44px;min-width:44px;padding-block:0;background:color-mix(in srgb,var(--sys-color-line) 7%,transparent)}.all[_ngcontent-ng-c2364071842]:hover, .all[_ngcontent-ng-c2364071842]:focus-visible, .arrow[_ngcontent-ng-c2364071842]:hover, .arrow[_ngcontent-ng-c2364071842]:focus-visible{background:color-mix(in srgb,var(--sys-color-line) 13%,transparent)}.all[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842], .arrow[_ngcontent-ng-c2364071842]   svg[_ngcontent-ng-c2364071842]{transform:none!important}.arrow[_ngcontent-ng-c2364071842]{padding-inline:0}@media(max-width:599px){.all[_ngcontent-ng-c2364071842]{padding-inline:0}.all[_ngcontent-ng-c2364071842]   span[_ngcontent-ng-c2364071842]{display:none}}span.arrow[_ngcontent-ng-c2364071842]{visibility:hidden}</style><meta name="description" content="A polished ring-shaped sculpture in front of a mirrored facade reflecting trees. Photo by Sébastien Barbier, Chiang Mai, Thailand."><style ng-app-id="ng">[_nghost-ng-c3335471969]{display:block;height:100%}img[_ngcontent-ng-c3335471969]{display:block;width:100%;height:100%;object-fit:cover;border-radius:3px;background-size:100% 100%;color:transparent}</style></head>
+  <body id="body">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://sebastienbarbier.com/#website",
+            "name": "Sébastien Barbier",
+            "alternateName": "sebastienbarbier.com",
+            "url": "https://sebastienbarbier.com/",
+            "publisher": {
+              "@id": "https://sebastienbarbier.com/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://sebastienbarbier.com/#person",
+            "email": "mailto:contact@sebastienbarbier.com",
+            "image": [
+              {
+                "@type": "ImageObject",
+                "@id": "https://sebastienbarbier.com/#portrait",
+                "url": "https://sebastienbarbier.com/assets/images/ressources/sebastienbarbier_profile_1024.jpg",
+                "width": 1024,
+                "height": 1024,
+                "caption": "Sébastien Barbier"
+              },
+              {
+                "@type": "ImageObject",
+                "url": "https://sebastienbarbier.com/assets/photos/times-square-960.webp",
+                "caption": "Sébastien Barbier in Times Square, New York"
+              }
+            ],
+            "jobTitle": "Product Engineer",
+            "name": "Sébastien Barbier",
+            "givenName": "Sébastien",
+            "alternateName": "Sebastien Barbier",
+            "familyName": "Barbier",
+            "nationality": "France",
+            "url": "https://sebastienbarbier.com",
+            "sameAs": [
+              "https://x.com/SebBarbier",
+              "https://github.com/sebastienbarbier",
+              "https://www.linkedin.com/in/sebbarbier",
+              "https://instagram.com/sebastienbarbier"
+            ],
+            "worksFor": {
+              "@id": "https://sebastienbarbier.com/#shellui"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://sebastienbarbier.com/#shellui",
+            "name": "Shellui",
+            "url": "https://shellui.com",
+            "founder": {
+              "@id": "https://sebastienbarbier.com/#person"
+            }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://sebastienbarbier.com/#seven23",
+            "name": "Seven23",
+            "url": "https://seven23.io",
+            "creator": {
+              "@id": "https://sebastienbarbier.com/#person"
+            }
+          }
+        ]
+      }
+    </script>
+    <app-root ng-version="22.3.4" _nghost-ng-c3176532230 class="ng-tns-c3176532230-0 ng-animate-disabled" ng-server-context="ssg"><div _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><header _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/" aria-label="Go to home page" class="logo ng-tns-c3176532230-0 hidden" href="/"><svg _ngcontent-ng-c3176532230="" clip-rule="evenodd" fill-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2" viewBox="0 0 1900 235" xmlns="http://www.w3.org/2000/svg" class="ng-tns-c3176532230-0"><g _ngcontent-ng-c3176532230="" fill-rule="nonzero" class="ng-tns-c3176532230-0"><path _ngcontent-ng-c3176532230="" d="m.459-.162c0 .056-.019.099-.058.128-.039.029-.097.044-.175.044-.04 0-.073-.003-.101-.008-.028-.006-.055-.014-.079-.024v-.123c.028.013.059.024.093.033.035.008.066.013.092.013.054 0 .081-.016.081-.047 0-.012-.004-.021-.011-.029-.007-.007-.019-.015-.037-.024-.017-.01-.041-.021-.07-.033-.042-.018-.073-.034-.093-.049-.019-.015-.034-.032-.043-.051-.009-.02-.013-.043-.013-.072 0-.048.019-.086.056-.112.038-.027.091-.04.16-.04.066 0 .13.014.192.043l-.045.107c-.027-.011-.053-.021-.076-.029-.024-.007-.048-.011-.073-.011-.044 0-.066.012-.066.036 0 .013.007.025.021.035.014.009.045.024.093.043.043.017.074.033.094.048s.034.033.044.052c.009.02.014.043.014.07z" transform="matrix(229.60224 0 0 229.60224 46.85469042 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.304-.45c-.031 0-.056.01-.074.03s-.028.048-.031.085h.209c0-.037-.01-.065-.029-.085-.018-.02-.043-.03-.075-.03zm.021.46c-.088 0-.156-.024-.206-.073-.049-.048-.074-.117-.074-.206 0-.092.023-.162.069-.212.045-.05.108-.075.189-.075.077 0 .137.022.18.066s.065.104.065.182v.072h-.352c.001.042.014.076.037.099.024.024.057.036.099.036.033 0 .064-.003.093-.01.03-.007.06-.018.092-.033v.115c-.026.013-.054.023-.083.029-.03.007-.066.01-.109.01z" transform="matrix(229.60224 0 0 229.60224 151.7988587 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.382-.556c.064 0 .115.025.151.075.037.051.055.12.055.207 0 .09-.019.16-.057.21-.037.049-.088.074-.153.074-.064 0-.114-.024-.151-.07h-.01l-.025.06h-.114v-.76h.149v.177c0 .022-.002.058-.006.108h.006c.035-.054.086-.081.155-.081zm-.048.119c-.037 0-.064.011-.081.034s-.025.06-.026.112v.016c0 .059.009.101.026.126.018.025.045.038.083.038.031 0 .055-.014.073-.042s.027-.069.027-.123-.009-.094-.027-.121c-.019-.027-.043-.04-.075-.04z" transform="matrix(229.60224 0 0 229.60224 278.26823698 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.425 0-.029-.074h-.004c-.025.031-.051.053-.077.065-.027.013-.061.019-.104.019-.052 0-.094-.015-.124-.045s-.045-.073-.045-.128c0-.058.02-.101.061-.128.04-.028.101-.043.183-.046l.095-.003v-.024c0-.055-.028-.083-.085-.083-.044 0-.095.013-.154.04l-.049-.101c.063-.033.132-.049.209-.049.073 0 .129.016.168.048s.059.08.059.145v.364zm-.044-.253-.058.002c-.043.001-.075.009-.096.023-.022.015-.032.037-.032.066 0 .042.024.063.072.063.035 0 .062-.01.083-.03s.031-.046.031-.079z" transform="matrix(229.60224 0 0 229.60224 414.37931488 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.459-.162c0 .056-.019.099-.058.128-.039.029-.097.044-.175.044-.04 0-.073-.003-.101-.008-.028-.006-.055-.014-.079-.024v-.123c.028.013.059.024.093.033.035.008.066.013.092.013.054 0 .081-.016.081-.047 0-.012-.004-.021-.011-.029-.007-.007-.019-.015-.037-.024-.017-.01-.041-.021-.07-.033-.042-.018-.073-.034-.093-.049-.019-.015-.034-.032-.043-.051-.009-.02-.013-.043-.013-.072 0-.048.019-.086.056-.112.038-.027.091-.04.16-.04.066 0 .13.014.192.043l-.045.107c-.027-.011-.053-.021-.076-.029-.024-.007-.048-.011-.073-.011-.044 0-.066.012-.066.036 0 .013.007.025.021.035.014.009.045.024.093.043.043.017.074.033.094.048s.034.033.044.052c.009.02.014.043.014.07z" transform="matrix(229.60224 0 0 229.60224 543.8765727 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.308-.109c.026 0 .057-.006.094-.017v.111c-.037.016-.083.025-.137.025-.059 0-.103-.015-.13-.045-.027-.031-.041-.076-.041-.136v-.263h-.071v-.063l.082-.05.043-.115h.095v.116h.153v.112h-.153v.263c0 .021.006.037.018.047s.028.015.047.015z" transform="matrix(229.60224 0 0 229.60224 648.82074098 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.072-.687c0-.049.027-.073.081-.073s.081.024.081.073c0 .023-.007.041-.02.054-.014.013-.034.019-.061.019-.054 0-.081-.024-.081-.073zm.155.687h-.149v-.546h.149z" transform="matrix(229.60224 0 0 229.60224 739.30315706 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.304-.45c-.031 0-.056.01-.074.03s-.028.048-.031.085h.209c0-.037-.01-.065-.029-.085-.018-.02-.043-.03-.075-.03zm.021.46c-.088 0-.156-.024-.206-.073-.049-.048-.074-.117-.074-.206 0-.092.023-.162.069-.212.045-.05.108-.075.189-.075.077 0 .137.022.18.066s.065.104.065.182v.072h-.352c.001.042.014.076.037.099.024.024.057.036.099.036.033 0 .064-.003.093-.01.03-.007.06-.018.092-.033v.115c-.026.013-.054.023-.083.029-.03.007-.066.01-.109.01z" transform="matrix(229.60224 0 0 229.60224 800.18761216 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.582 0h-.149v-.319c0-.039-.007-.069-.021-.088-.014-.02-.036-.03-.067-.03-.041 0-.072.014-.09.042-.019.028-.028.074-.028.138v.257h-.149v-.546h.114l.02.07h.008c.017-.026.04-.046.069-.06.029-.013.062-.02.099-.02.064 0 .112.017.145.051.033.035.049.084.049.149z" transform="matrix(229.60224 0 0 229.60224 926.65699044 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.382-.556c.064 0 .115.025.151.075.037.051.055.12.055.207 0 .09-.019.16-.057.21-.037.049-.088.074-.153.074-.064 0-.114-.024-.151-.07h-.01l-.025.06h-.114v-.76h.149v.177c0 .022-.002.058-.006.108h.006c.035-.054.086-.081.155-.081zm-.048.119c-.037 0-.064.011-.081.034s-.025.06-.026.112v.016c0 .059.009.101.026.126.018.025.045.038.083.038.031 0 .055-.014.073-.042s.027-.069.027-.123-.009-.094-.027-.121c-.019-.027-.043-.04-.075-.04z" transform="matrix(229.60224 0 0 229.60224 1068.3741897 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.425 0-.029-.074h-.004c-.025.031-.051.053-.077.065-.027.013-.061.019-.104.019-.052 0-.094-.015-.124-.045s-.045-.073-.045-.128c0-.058.02-.101.061-.128.04-.028.101-.043.183-.046l.095-.003v-.024c0-.055-.028-.083-.085-.083-.044 0-.095.013-.154.04l-.049-.101c.063-.033.132-.049.209-.049.073 0 .129.016.168.048s.059.08.059.145v.364zm-.044-.253-.058.002c-.043.001-.075.009-.096.023-.022.015-.032.037-.032.066 0 .042.024.063.072.063.035 0 .062-.01.083-.03s.031-.046.031-.079z" transform="matrix(229.60224 0 0 229.60224 1204.4852676 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.383-.556c.02 0 .037.001.05.004l-.011.14c-.012-.003-.027-.005-.044-.005-.048 0-.085.012-.111.037-.027.024-.04.058-.04.102v.278h-.149v-.546h.113l.022.092h.007c.017-.031.04-.055.069-.074s.06-.028.094-.028z" transform="matrix(229.60224 0 0 229.60224 1333.98093096 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.382-.556c.064 0 .115.025.151.075.037.051.055.12.055.207 0 .09-.019.16-.057.21-.037.049-.088.074-.153.074-.064 0-.114-.024-.151-.07h-.01l-.025.06h-.114v-.76h.149v.177c0 .022-.002.058-.006.108h.006c.035-.054.086-.081.155-.081zm-.048.119c-.037 0-.064.011-.081.034s-.025.06-.026.112v.016c0 .059.009.101.026.126.018.025.045.038.083.038.031 0 .055-.014.073-.042s.027-.069.027-.123-.009-.094-.027-.121c-.019-.027-.043-.04-.075-.04z" transform="matrix(229.60224 0 0 229.60224 1429.0649586 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.072-.687c0-.049.027-.073.081-.073s.081.024.081.073c0 .023-.007.041-.02.054-.014.013-.034.019-.061.019-.054 0-.081-.024-.081-.073zm.155.687h-.149v-.546h.149z" transform="matrix(229.60224 0 0 229.60224 1565.1680642 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.304-.45c-.031 0-.056.01-.074.03s-.028.048-.031.085h.209c0-.037-.01-.065-.029-.085-.018-.02-.043-.03-.075-.03zm.021.46c-.088 0-.156-.024-.206-.073-.049-.048-.074-.117-.074-.206 0-.092.023-.162.069-.212.045-.05.108-.075.189-.075.077 0 .137.022.18.066s.065.104.065.182v.072h-.352c.001.042.014.076.037.099.024.024.057.036.099.036.033 0 .064-.003.093-.01.03-.007.06-.018.092-.033v.115c-.026.013-.054.023-.083.029-.03.007-.066.01-.109.01z" transform="matrix(229.60224 0 0 229.60224 1626.0604916 206.9809037)" class="ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="m.383-.556c.02 0 .037.001.05.004l-.011.14c-.012-.003-.027-.005-.044-.005-.048 0-.085.012-.111.037-.027.024-.04.058-.04.102v.278h-.149v-.546h.113l.022.092h.007c.017-.031.04-.055.069-.074s.06-.028.094-.028z" transform="matrix(229.60224 0 0 229.60224 1752.5330588 206.9809037)" class="ng-tns-c3176532230-0"/></g></svg></a><button _ngcontent-ng-c3176532230 type="button" class="theme ng-tns-c3176532230-0 hidden" aria-label="Switch to the dark theme"><svg _ngcontent-ng-c3176532230="" viewBox="0 0 24 24" aria-hidden="true" class="ng-tns-c3176532230-0"><path _ngcontent-ng-c3176532230="" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" class="sun ng-tns-c3176532230-0"/><path _ngcontent-ng-c3176532230="" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" class="moon ng-tns-c3176532230-0"/></svg></button><button _ngcontent-ng-c3176532230 type="button" aria-label="Menu" aria-controls="navigation" class="menu ng-tns-c3176532230-0" aria-expanded="false"><span _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"></span><span _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"></span></button><nav _ngcontent-ng-c3176532230 id="navigation" aria-label="Main" class="ng-tns-c3176532230-0"><ul _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><li _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/" routerlinkactive="active" class="ng-tns-c3176532230-0" href="/">Home</a></li><li _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/projects" routerlinkactive="active" class="ng-tns-c3176532230-0" href="/projects">Projects</a></li><li _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/resume" routerlinkactive="active" class="ng-tns-c3176532230-0" href="/resume">Resume</a></li><li _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/photos" routerlinkactive="active" class="ng-tns-c3176532230-0 active" href="/photos">Photos</a></li><li _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"><a _ngcontent-ng-c3176532230 routerlink="/contact" routerlinkactive="active" class="ng-tns-c3176532230-0" href="/contact">Contact</a></li></ul></nav></header><main _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0 ng-trigger ng-trigger-routerTransition"><router-outlet _ngcontent-ng-c3176532230 class="ng-tns-c3176532230-0"></router-outlet><app-photo _nghost-ng-c2364071842 class="ng-star-inserted" style><div _ngcontent-ng-c2364071842 class="wrapper viewer"><div _ngcontent-ng-c2364071842 aria-hidden="true" class="ambience"><div _ngcontent-ng-c2364071842 style="--image: url(&quot;data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoLABAAAoBCJZgC7AEO4z6UAAD+/DVLrDVGowafPRv/ONDAALt7IyXBkk+VmN0+0ScLqh1X9duAAA==&quot;);" class="ng-star-inserted"></div><!----></div><figure _ngcontent-ng-c2364071842 style="--from: -1;"><app-photo-image _ngcontent-ng-c2364071842 _nghost-ng-c3335471969 style="--ratio: 0.6667515923566879;" class="ng-star-inserted"><img _ngcontent-ng-c3335471969 style="background-image: url(&quot;data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoQABgAPrVInkmnJCKhMAgA4BaJYwAAW+D5V9UOUIANn8AA/rfiDlEIpGx4WpPN/m9jzaqK6g3RAfnlf/PkENFUPdDHPTjOiuqRBIeHna1ewkrLiNI/b3dwAAA=&quot;);" class alt="A polished ring-shaped sculpture in front of a mirrored facade reflecting trees." fetchpriority="high" decoding="sync" width="2617" height="3925" sizes="min(96vw, calc((100vh - 172px) * 0.667))" srcset="/assets/photos/maiiam-480.webp 480w, /assets/photos/maiiam-960.webp 960w, /assets/photos/maiiam-1600.webp 1600w, /assets/photos/maiiam-2400.webp 2400w" src="/assets/photos/maiiam-960.webp"><!----></app-photo-image><!----><figcaption _ngcontent-ng-c2364071842><div _ngcontent-ng-c2364071842 class="names"><div _ngcontent-ng-c2364071842 class="ng-star-inserted"><h1 _ngcontent-ng-c2364071842>MAIIAM</h1><p _ngcontent-ng-c2364071842 class="ng-star-inserted">Chiang Mai, Thailand</p><!----></div><!----></div><nav _ngcontent-ng-c2364071842 aria-label="Pictures"><a _ngcontent-ng-c2364071842 class="all" aria-label="All photos" href="/photos"><svg _ngcontent-ng-c2364071842="" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2364071842="" d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span _ngcontent-ng-c2364071842>All photos</span></a><a _ngcontent-ng-c2364071842 replaceurl aria-label="Previous picture" class="arrow ng-star-inserted" href="/photos/maiiam-boats"><svg _ngcontent-ng-c2364071842="" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2364071842="" d="M20 12H4m6 6-6-6 6-6"/></svg></a><!----><!----><a _ngcontent-ng-c2364071842 replaceurl aria-label="Next picture" class="arrow ng-star-inserted" href="/photos/sunrise-in-chiang-mai"><svg _ngcontent-ng-c2364071842="" viewBox="0 0 24 24" aria-hidden="true"><path _ngcontent-ng-c2364071842="" d="M4 12h16m-6-6 6 6-6 6"/></svg></a><!----><!----></nav></figcaption></figure></div></app-photo><!----></main></div></app-root>
+  <script src="runtime.65afcbeb388d9fc1.js" type="module"></script><script src="polyfills.b3d314fa5be6caf0.js" type="module"></script><script src="main.244b17fcd682796f.js" type="module"></script>
+
+<script>document.querySelectorAll('link[data-beasties-media]').forEach(function(l){l.media=l.getAttribute('data-beasties-media');l.removeAttribute('data-beasties-media')})</script></body></html>
